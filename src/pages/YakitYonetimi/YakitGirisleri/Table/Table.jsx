@@ -13,32 +13,13 @@ import ContextMenu from "../components/ContextMenu/ContextMenu";
 import EditDrawer1 from "../../../YardimMasasi/IsTalepleri/Update/EditDrawer";
 import Filters from "./filter/Filters";
 import YakitIslemleri from "./YakitIslemleri/YakitIslemleri";
+import YakitIslemleriExcelButonu from "./YakitIslemleriExcelButonu";
 import useDebounce from "../../../../hooks/useDebounce";
 import { useFormContext } from "react-hook-form";
 import { useLocation } from "react-router-dom";
-import { SiMicrosoftexcel } from "react-icons/si";
-import * as XLSX from "xlsx";
 import { t } from "i18next";
-import dayjs from "dayjs";
 
 const { Text } = Typography;
-
-// Function to extract text from React elements
-import { isValidElement } from "react";
-
-function extractTextFromElement(element) {
-  let text = "";
-  if (typeof element === "string") {
-    text = element;
-  } else if (Array.isArray(element)) {
-    text = element.map((child) => extractTextFromElement(child)).join("");
-  } else if (isValidElement(element)) {
-    text = extractTextFromElement(element.props.children);
-  } else if (element !== null && element !== undefined) {
-    text = element.toString();
-  }
-  return text;
-}
 
 const ResizableTitle = (props) => {
   const { onResize, width, ...restProps } = props;
@@ -136,7 +117,6 @@ const MainTable = () => {
   const [editDrawer1Data, setEditDrawer1Data] = useState(null);
   const [drawer, setDrawer] = useState({ visible: false, data: null });
   const [selectedRows, setSelectedRows] = useState([]);
-  const [xlsxLoading, setXlsxLoading] = useState(false);
   const [status, setStatus] = useState(-1);
   const [cardsData, setCardsData] = useState({});
   const [yakitModalVisible, setYakitModalVisible] = useState(false);
@@ -152,6 +132,7 @@ const MainTable = () => {
   });
 
   // Arama, yazma bitince (500 ms) gövdedeki Arama alanına yazılır; sonuç sayısı değiştiği için 1. sayfaya dönülür.
+  // Liste isteği ve Excel düğmesi aynı gövdeyi (AracYakitListeFiltreDTO) kullanır.
   const aramaGecikmeli = useDebounce(searchTerm, 500);
   useEffect(() => {
     setBody((prev) => (prev.Arama === aramaGecikmeli ? prev : { ...prev, Arama: aramaGecikmeli }));
@@ -184,19 +165,6 @@ const MainTable = () => {
   const ozelAlanlar = JSON.parse(localStorage.getItem("ozelAlanlar"));
 
   // Özel Alanların nameleri backend çekmek için api isteği sonu
-
-  const statusTag = (statusId) => {
-    switch (statusId) {
-      case 1:
-        return { color: "#ff5e00", text: "Onay Bekliyor" };
-      case 2:
-        return { color: "#00d300", text: "Onaylandı" };
-      case 3:
-        return { color: "#d10000", text: "Onaylanmadı" };
-      default:
-        return { color: "", text: "" }; // Diğer durumlar için boş değer
-    }
-  };
 
   const initialColumns = [
     {
@@ -379,61 +347,6 @@ const MainTable = () => {
       visible: false,
     },
   ];
-
-  // Intl.DateTimeFormat kullanarak tarih formatlama
-  const formatDate = (date) => {
-    if (!date) return "";
-
-    const sampleDate = new Date(2021, 0, 21); 
-    const sampleFormatted = new Intl.DateTimeFormat(navigator.language).format(sampleDate);
-
-    let monthFormat;
-    if (sampleFormatted.includes("January")) {
-      monthFormat = "long"; 
-    } else if (sampleFormatted.includes("Jan")) {
-      monthFormat = "short"; 
-    } else {
-      monthFormat = "2-digit"; 
-    }
-
-    const formatter = new Intl.DateTimeFormat(navigator.language, {
-      year: "numeric",
-      month: monthFormat,
-      day: "2-digit",
-    });
-    return formatter.format(new Date(date));
-  };
-
-  const formatTime = (time) => {
-    if (!time || time.trim() === "") return ""; 
-
-    try {
-      const [hours, minutes] = time
-        .trim()
-        .split(":")
-        .map((part) => part.trim());
-
-      const hoursInt = parseInt(hours, 10);
-      const minutesInt = parseInt(minutes, 10);
-      if (isNaN(hoursInt) || isNaN(minutesInt) || hoursInt < 0 || hoursInt > 23 || minutesInt < 0 || minutesInt > 59) {
-        console.error("Invalid time format:", time);
-        return ""; 
-      }
-
-      const date = new Date();
-      date.setHours(hoursInt, minutesInt, 0);
-
-      const formatter = new Intl.DateTimeFormat(navigator.language, {
-        hour: "numeric",
-        minute: "2-digit",
-      });
-
-      return formatter.format(date);
-    } catch (error) {
-      console.error("Error formatting time:", error);
-      return ""; 
-    }
-  };
 
   const handleBodyChange = useCallback((type, newIds) => {
     setBody((prev) => ({
@@ -634,103 +547,6 @@ const MainTable = () => {
     window.location.reload();
   }
 
-  const handleDownloadXLSX = async () => {
-    try {
-      setXlsxLoading(true);
-      const { filters = {} } = body || {};
-
-      const response = await AxiosInstance.post("GetMalzemeTalepleriExcel", filters);
-
-      const dataToProcess = Array.isArray(response) 
-        ? response 
-        : (response?.talep_listesi || response?.items || []);
-
-      if (dataToProcess.length > 0) {
-        const xlsxData = dataToProcess.map((row) => {
-          let xlsxRow = {};
-          filteredColumns.forEach((col) => {
-            const key = col.dataIndex;
-            if (key) {
-              let value = row[key];
-
-              if (col.render) {
-                if (key === "DUZENLEME_TARIH" || key.endsWith("_TARIH") || key === "SFS_TARIH") {
-                  value = formatDate(value);
-                } else if (key === "DUZENLEME_SAAT" || key.endsWith("_SAAT") || key === "SFS_SAAT") {
-                  value = formatTime(value);
-                } else if (key === "GARANTI") {
-                  value = row.GARANTI ? "Evet" : "Hayır";
-                } else if (key === "TAMAMLANMA") {
-                  value = `${row.TAMAMLANMA}%`;
-                } else if (key === "SFS_DURUM") { 
-                  value = row.SFS_DURUM; 
-                } else if (key === "ISM_ONAY_DURUM") {
-                  const { text } = statusTag(row.ISM_ONAY_DURUM);
-                  value = text;
-                } else if (key.startsWith("OZEL_ALAN_")) {
-                  value = row[key];
-                } else {
-                  value = extractTextFromElement(col.render(row[key], row));
-                }
-              }
-
-              xlsxRow[extractTextFromElement(col.title)] = value;
-            }
-          });
-          return xlsxRow;
-        });
-
-        const worksheet = XLSX.utils.json_to_sheet(xlsxData);
-        const workbook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(workbook, worksheet, "Yakıt Tanımları Listesi");
-
-        const headers = filteredColumns
-          .map((col) => {
-            let label = extractTextFromElement(col.title);
-            return {
-              label: label,
-              key: col.dataIndex,
-              width: col.width, 
-            };
-          })
-          .filter((col) => col.key);
-
-        const scalingFactor = 0.8; 
-
-        worksheet["!cols"] = headers.map((header) => ({
-          wpx: header.width ? header.width * scalingFactor : 100, 
-        }));
-
-        const excelBuffer = XLSX.write(workbook, {
-          bookType: "xlsx",
-          type: "array",
-        });
-        const blob = new Blob([excelBuffer], { type: "application/octet-stream" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.setAttribute("href", url);
-        link.setAttribute("download", `Malzeme_Talepleri_${dayjs().format("DD_MM_YYYY")}.xlsx`); 
-        link.style.visibility = "hidden";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        setXlsxLoading(false);
-      } else {
-        message.warning("İndirilecek veri bulunamadı.");
-        setXlsxLoading(false);
-      }
-    } catch (error) {
-      setXlsxLoading(false);
-      console.error("XLSX indirme hatası:", error);
-      if (navigator.onLine) {
-        message.error("Hata Mesajı: " + error.message);
-      } else {
-        message.error("Internet Bağlantısı Mevcut Değil.");
-      }
-    }
-  };
-
   return (
     <>
       <Modal title="Sütunları Yönet" centered width={800} open={isModalVisible} onOk={() => setIsModalVisible(false)} onCancel={() => setIsModalVisible(false)}>
@@ -841,9 +657,7 @@ const MainTable = () => {
           <Filters kelime={searchTerm} onChange={handleBodyChange} />
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
-          <Button style={{ display: "flex", alignItems: "center" }} onClick={handleDownloadXLSX} loading={xlsxLoading} icon={<SiMicrosoftexcel />}>
-            İndir
-          </Button>
+          <YakitIslemleriExcelButonu govde={body} kolonlar={filteredColumns} />
           <ContextMenu selectedRows={selectedRows} refreshTableData={refreshTableData} />
           <CreateDrawer selectedLokasyonId={selectedRowKeys[0]} onRefresh={refreshTableData} />
         </div>
