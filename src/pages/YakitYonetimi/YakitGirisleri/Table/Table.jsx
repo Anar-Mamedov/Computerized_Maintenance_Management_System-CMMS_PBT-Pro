@@ -432,6 +432,8 @@ const MainTable = () => {
       ...prev,
       [type]: newIds,
     }));
+    // Filtre değişince sonuç sayısı değişir; eski sayfa numarası filtreli listede olmayabilir.
+    setCurrentPage(1);
   }, []);
 
   useEffect(() => {
@@ -492,9 +494,10 @@ const MainTable = () => {
     );
   }, [data, searchTerm]);
 
-  const handleTableChange = (pagination) => {
-    setCurrentPage(pagination.current);
-    setPageSize(pagination.pageSize);
+  // antd pagination.onChange (page, pageSize) sayılarıyla çağrılır.
+  const handlePaginationChange = (page, size) => {
+    setCurrentPage(page);
+    setPageSize(size);
   };
 
   const onSelectChange = (newSelectedRowKeys) => {
@@ -868,7 +871,7 @@ const MainTable = () => {
             showSizeChanger: true,
             pageSizeOptions: ["10", "20", "50", "100"],
             position: ["bottomRight"],
-            onChange: handleTableChange,
+            onChange: handlePaginationChange,
             showTotal: (total) => `Toplam ${total}`,
             showQuickJumper: true,
           }}
