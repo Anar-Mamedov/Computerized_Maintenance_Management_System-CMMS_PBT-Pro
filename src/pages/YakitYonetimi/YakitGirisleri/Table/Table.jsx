@@ -13,6 +13,7 @@ import ContextMenu from "../components/ContextMenu/ContextMenu";
 import EditDrawer1 from "../../../YardimMasasi/IsTalepleri/Update/EditDrawer";
 import Filters from "./filter/Filters";
 import YakitIslemleri from "./YakitIslemleri/YakitIslemleri";
+import useDebounce from "../../../../hooks/useDebounce";
 import { useFormContext } from "react-hook-form";
 import { useLocation } from "react-router-dom";
 import { SiMicrosoftexcel } from "react-icons/si";
@@ -149,6 +150,13 @@ const MainTable = () => {
     BitisTarihi: null,
     ...(Array.isArray(gelenEkipmanIds) && gelenEkipmanIds.length > 0 ? { EkipmanIds: gelenEkipmanIds } : {}),
   });
+
+  // Arama, yazma bitince (500 ms) gövdedeki Arama alanına yazılır; sonuç sayısı değiştiği için 1. sayfaya dönülür.
+  const aramaGecikmeli = useDebounce(searchTerm, 500);
+  useEffect(() => {
+    setBody((prev) => (prev.Arama === aramaGecikmeli ? prev : { ...prev, Arama: aramaGecikmeli }));
+    setCurrentPage(1);
+  }, [aramaGecikmeli]);
 
   const cardItems = useMemo(() => [
     { title: "Toplam Çıkış", value: `${cardsData.ToplamCikisLitre || 0} Lt`, subText: cardsData.SeciliZaman },
@@ -443,15 +451,10 @@ const MainTable = () => {
   const fetchEquipmentData = async () => {
     try {
       setLoading(true);
-      
-      const payload = {
-        ...body,
-        Arama: searchTerm, 
-      };
 
       const response = await AxiosInstance.post(
-        `GetAracYakitListesi?page=${currentPage}&pageSize=${pageSize}`, 
-        payload
+        `GetAracYakitListesi?page=${currentPage}&pageSize=${pageSize}`,
+        body
       );
 
       if (response && !response.has_error && response.data) {
@@ -482,17 +485,6 @@ const MainTable = () => {
       setLoading(false);
     }
   };
-
-  const filteredData = useMemo(() => {
-    if (!searchTerm) return data;
-    const lowerSearch = searchTerm.toLowerCase();
-    return data.filter(
-      (item) =>
-        (item.DEP_KOD && item.DEP_KOD.toLowerCase().includes(lowerSearch)) ||
-        (item.DEP_TANIM && item.DEP_TANIM.toLowerCase().includes(lowerSearch)) ||
-        (item.LOKASYON && item.LOKASYON.toLowerCase().includes(lowerSearch))
-    );
-  }, [data, searchTerm]);
 
   // antd pagination.onChange (page, pageSize) sayılarıyla çağrılır.
   const handlePaginationChange = (page, size) => {
@@ -862,7 +854,7 @@ const MainTable = () => {
           components={components}
           rowSelection={rowSelection}
           columns={filteredColumns}
-          dataSource={filteredData}
+          dataSource={data}
           pagination={{
             current: currentPage,
             total: totalDataCount,
