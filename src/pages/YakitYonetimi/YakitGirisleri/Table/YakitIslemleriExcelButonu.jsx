@@ -6,17 +6,17 @@ import { t } from "i18next";
 import AxiosInstance from "../../../../api/http";
 import { tabloyuExceleYaz, varsayilanHucreDegeri } from "../../../../utils/tabloExceli";
 
-// Tabloda obje, iki satır ya da ikonla gösterilen alanlar Excel'e metin olarak yazılır.
+// Excel ucunun satırları liste ucundan farklıdır: obje yerine düz alanlar gelir (EkipmanKodu/EkipmanAdi, Tarih/Saat,
+// LokasyonAdi/LokasyonTamyol). Tablo kolonları liste satırına göre tanımlı olduğu için bu kolonlar Excel satırından
+// metne çevrilir; aynı adı taşıyan diğer alanlar (YakitTipi, Miktar, Operator...) varsayılan yolla yazılır.
 const hucreDegeri = (kolon, satir) => {
   switch (kolon.dataIndex) {
     case "Ekipman":
-      return [satir.Ekipman?.Kod, satir.Ekipman?.Adi].filter(Boolean).join(" - ");
+      return [satir.EkipmanKodu, satir.EkipmanAdi].filter(Boolean).join(" - ");
     case "Lokasyon":
-      return satir.Lokasyon?.Yol || satir.Lokasyon?.Adi || "";
-    case "TarihSaat": {
-      const [tarih = "", saat = ""] = (satir.TarihSaat || "").split("\n");
-      return `${tarih} ${saat.substring(0, 5)}`.trim();
-    }
+      return satir.LokasyonTamyol || satir.LokasyonAdi || "";
+    case "TarihSaat":
+      return [satir.Tarih, satir.Saat].filter(Boolean).join(" ");
     case "StoktanKullanim":
       return satir.StoktanKullanim ? t("evet") : t("hayir");
     default:
@@ -24,8 +24,8 @@ const hucreDegeri = (kolon, satir) => {
   }
 };
 
-// Yanıt liste ucuyla aynı biçimdeyse (data.Liste) ya da doğrudan dizi döndüyse (data) satırlar alınır.
-const excelSatirlari = (yanit) => (Array.isArray(yanit?.data) ? yanit.data : yanit?.data?.Liste);
+// AxiosInstance yanıt gövdesini döndürür; bu uç gövdeyi sarmalamadan doğrudan satır dizisi olarak gönderir.
+const excelSatirlari = (yanit) => (Array.isArray(yanit) ? yanit : null);
 
 /**
  * Yakıt İşlemleri Excel düğmesi. GetAracYakitListesi sayfalı çalıştığı için listeyle aynı gövde (AracYakitListeFiltreDTO)
@@ -39,7 +39,7 @@ export default function YakitIslemleriExcelButonu({ govde, kolonlar }) {
     try {
       const yanit = await AxiosInstance.post("GetAracYakitListesiExcel", govde);
       const satirlar = excelSatirlari(yanit);
-      if (yanit?.has_error || !Array.isArray(satirlar)) {
+      if (!satirlar) {
         message.error(t("hataOlustu"));
         return;
       }
