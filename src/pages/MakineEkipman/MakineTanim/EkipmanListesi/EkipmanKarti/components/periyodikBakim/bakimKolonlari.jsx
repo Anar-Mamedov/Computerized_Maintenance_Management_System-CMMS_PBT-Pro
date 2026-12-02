@@ -85,6 +85,13 @@ export const bakimKolonlari = ({ t, dil, onIsEmriAc }) => {
       className: "tabular-nums",
       render: (_, kayit) => <span className="ek-kart-soluk">{bosIse(sayiMetni(sonSayac(kayit), dil))}</span>,
     }),
+    kolon("hedefSayac", "ekipmanKarti.bakim.hedefSayac", {
+      width: 104,
+      responsive: ["xl"],
+      align: "right",
+      className: "tabular-nums",
+      render: (_, kayit) => <span className="ek-kart-soluk">{bosIse(sayiMetni(kayit.PBM_HEDEF_SAYAC, dil))}</span>,
+    }),
     kolon("kalan", "ekipmanKarti.bakim.kalan", { width: 144, render: (_, kayit) => kalanHucresi(kayit, t, dil) }),
     kolon("durum", "ekipmanKarti.bakim.durum", { width: 128, render: (_, kayit) => durumHucresi(kayit, onIsEmriAc) }),
   ];

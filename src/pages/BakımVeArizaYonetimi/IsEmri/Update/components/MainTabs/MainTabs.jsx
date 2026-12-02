@@ -11,6 +11,7 @@ import IsEmriTipiSelect from "./components/IsEmriTipiSelect";
 import MakineDurumu from "./components/MakineDurumu";
 import MakineTablo from "../../../../../../utils/components/Machina/MakineTablo";
 import EkipmanTablo from "../../../../../../utils/components/EkipmanTablo";
+import MakineSayacSecimi from "../../../../../../utils/components/MakineSayacSecimi";
 import ResimCarousel from "./components/ResimCarousel";
 import FullDatePicker from "../../../../../../utils/components/FullDatePicker";
 import FullTimePicker from "../../../../../../utils/components/FullTimePicker";
@@ -95,6 +96,7 @@ export default function MainTabs({ drawerOpen, isDisabled, fieldRequirements }) 
   const kapali = watch("kapali"); // Assuming 'kapali' is the name of the field in your form
 
   const otonomBakimValue = watch("otonomBakim");
+  const makineID = watch("makineID");
 
   const handleIsEmriDurumMinusClick = () => {
     setValue("isEmriDurum", "");
@@ -670,6 +672,7 @@ export default function MainTabs({ drawerOpen, isDisabled, fieldRequirements }) 
                         status={errors.sayac ? "error" : ""}
                         type="number" // Set the type to "text" for name input
                         style={{ width: "225px" }}
+                        suffix={<MakineSayacSecimi makineId={makineID} onSelect={(sayac) => setValue("sayac", sayac.MES_GUNCEL_DEGER, { shouldDirty: true, shouldValidate: true })} />}
                       />
                     )}
                   />
