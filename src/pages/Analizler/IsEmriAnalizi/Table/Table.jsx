@@ -192,6 +192,8 @@ const isEmriMenuSatiri = (row) => ({
   ISEMRI_NO: row.ISM_ISEMRI_NO,
   KAPALI: Boolean(row.ISM_KAPATILDI),
   KONU: row.ISM_KONU,
+  LOKASYON: row.ISM_LOKASYON,
+  ISEMRI_TIP: row.ISM_TIP,
   MAKINE_KODU: row.MKN_KOD,
   MAKINE_TANIMI: row.MKN_TANIM,
   ATOLYE: row.ISM_ATOLYE,
