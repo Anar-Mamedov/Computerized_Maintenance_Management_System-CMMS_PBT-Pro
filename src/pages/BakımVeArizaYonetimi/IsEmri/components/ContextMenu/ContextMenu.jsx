@@ -12,6 +12,7 @@ import OnayaGonderOnaylayiciList from "./components/OnayaGonderOnaylayiciList.js
 import NotEkle from "./components/NotEkle.jsx";
 import IleriTarihePlanla from "./components/IleriTarihePlanla.jsx";
 import AtolyeTransferi from "./components/AtolyeTransferi.jsx";
+import IsEmriCogalt from "./components/IsEmriCogalt/IsEmriCogalt";
 
 const { Text } = Typography;
 
@@ -67,9 +68,10 @@ export default function ContextMenu({ selectedRows, refreshTableData, onayCheck,
   const showTarihce = selectedRows.length === 1;
   const showIleriTarihePlanla = selectedRows.length === 1 && selectedRows.every((row) => row.KAPALI === false);
   const showAtolyeTransferi = selectedRows.length === 1 && selectedRows.every((row) => row.KAPALI === false);
+  const showCogalt = selectedRows.length === 1;
 
   const hasTransferSection = showForm || showIleriTarihePlanla || showAtolyeTransferi || showNotEkle || showKapat;
-  const hasExtraSection = showAc || showOnayaGonder || showOnayaGonderManuel || showSil;
+  const hasExtraSection = showCogalt || showAc || showOnayaGonder || showOnayaGonderManuel || showSil;
   const hasInfoSection = showTarihce;
 
   const selectedKod = selectedRows.length === 1 ? selectedRows[0]?.ISEMRI_NO : `${selectedRows.length} kayıt`;
@@ -109,6 +111,7 @@ export default function ContextMenu({ selectedRows, refreshTableData, onayCheck,
         {hasExtraSection && (
           <>
             <SectionLabel>Ek İşlemler</SectionLabel>
+            {showCogalt && <IsEmriCogalt selectedRows={selectedRows} refreshTableData={refreshTableData} hidePopover={hidePopover} />}
             {showAc && <Ac selectedRows={selectedRows} refreshTableData={refreshTableData} disabled={isDisabled} hidePopover={hidePopover} />}
             {showOnayaGonder && <OnayaGonder selectedRows={selectedRows} refreshTableData={refreshTableData} hidePopover={hidePopover} />}
             {showOnayaGonderManuel && (
