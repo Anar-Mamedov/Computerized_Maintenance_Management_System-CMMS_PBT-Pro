@@ -6,6 +6,8 @@ import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import AxiosInstance from "../../../../../../../../api/http";
+import useParaBirimi from "../../../../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../../../../utils/paraBirimi";
 import CreateModal from "./Insert/CreateModal";
 import MalzemeTablo from "./Insert/Stoklu/MalzemeTablo";
 import EditModal from "./Update/EditModal";
@@ -207,6 +209,7 @@ const normalizeMaterialItem = (item, index) => {
 
 export default function MalzemeListesiTablo({ isActive }) {
   const { t } = useTranslation();
+  const paraBirimi = useParaBirimi();
   const [loading, setLoading] = useState(false);
   const [actionVisible, setActionVisible] = useState(false);
   const { watch } = useFormContext();
@@ -231,7 +234,7 @@ export default function MalzemeListesiTablo({ isActive }) {
       maximumFractionDigits: 2,
     }).format(amount);
 
-    return `${formattedAmount} TL`;
+    return paraBirimiEkle(formattedAmount, paraBirimi);
   };
 
   const columns = [

@@ -1,16 +1,18 @@
 import React from "react";
 import { Typography, Tag } from "antd";
 import { ShopOutlined, TrophyOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
 // Mock Veri: En Büyük 5 Tedarikçi
 const supplierData = [
-  { name: "Atlas Makina", amount: "₺1.140.000", orders: 24, otif: 92 },
-  { name: "Bursa Hidrolik", amount: "₺980.000", orders: 18, otif: 89 },
-  { name: "Kuzey Lastik", amount: "₺860.000", orders: 31, otif: 85 },
-  { name: "Delta Yağlama", amount: "₺740.000", orders: 15, otif: 94 },
-  { name: "Orion Elektrik", amount: "₺690.000", orders: 12, otif: 88 },
+  { name: "Atlas Makina", amount: "1.140.000", orders: 24, otif: 92 },
+  { name: "Bursa Hidrolik", amount: "980.000", orders: 18, otif: 89 },
+  { name: "Kuzey Lastik", amount: "860.000", orders: 31, otif: 85 },
+  { name: "Delta Yağlama", amount: "740.000", orders: 15, otif: 94 },
+  { name: "Orion Elektrik", amount: "690.000", orders: 12, otif: 88 },
 ];
 
 // OTIF değerine göre renk belirleme
@@ -21,6 +23,7 @@ const getOtifColor = (val) => {
 };
 
 function AylikBakimMaliyetleri() { 
+  const paraBirimi = useParaBirimi();
   return (
     <div
       style={{
@@ -99,7 +102,7 @@ function AylikBakimMaliyetleri() {
             {/* Değerler */}
             <div style={{ flex: 3, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <Text strong style={{ fontSize: "13px", color: "#262626", width: "80px", textAlign: "right" }}>
-                  {item.amount}
+                  {paraBirimiEkle(item.amount, paraBirimi)}
               </Text>
               <Text type="secondary" style={{ fontSize: "13px", width: "50px", textAlign: "center" }}>
                   {item.orders}

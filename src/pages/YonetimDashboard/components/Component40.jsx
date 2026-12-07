@@ -1,6 +1,8 @@
 import React from "react";
 import { Typography, Progress } from "antd";
 import { DollarCircleOutlined, CarOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -42,7 +44,8 @@ const topCostEquipment = [
 ];
 
 function Component4() {
-  
+  const paraBirimi = useParaBirimi();
+
   return (
     <div style={{ width: "100%", height: "100%", backgroundColor: "white", borderRadius: "10px", padding: "20px", display: "flex", flexDirection: "column", border: "1px solid #f0f0f0", gap: "15px" }}>
       
@@ -79,7 +82,7 @@ function Component4() {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <Text strong style={{ fontSize: "13px", color: "#262626" }}>{item.name}</Text>
                         <Text strong style={{ fontSize: "14px", color: "#262626" }}>
-                             ₺{item.cost.toLocaleString("tr-TR")}
+                             {paraBirimiEkle(item.cost.toLocaleString("tr-TR"), paraBirimi)}
                         </Text>
                     </div>
 

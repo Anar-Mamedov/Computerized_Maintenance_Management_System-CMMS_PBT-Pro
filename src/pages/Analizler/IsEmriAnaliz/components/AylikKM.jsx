@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Table, Spin, Typography, Tag, Button, Dropdown, Modal } from "antd";
 import { PartitionOutlined, MoreOutlined, FileExcelOutlined, FullscreenOutlined, InfoCircleOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -43,11 +45,13 @@ function MakineArizaVeOncelikAnalizi({
     return totalItems;
   }, [data.length, totalItems, pageSize, page]);
 
+  const paraBirimi = useParaBirimi();
+
   // Para birimi formatlama helper'ı
   const formatCurrencyString = (val) => {
-    if (!val) return "₺0,00";
-    if (String(val).includes("₺")) return val;
-    return `₺${val}`;
+    if (!val) return paraBirimiEkle("0,00", paraBirimi);
+    if (paraBirimi && String(val).includes(paraBirimi)) return val;
+    return paraBirimiEkle(val, paraBirimi);
   };
 
   // Öncelik durumuna göre renk dönecek minik fonksiyon

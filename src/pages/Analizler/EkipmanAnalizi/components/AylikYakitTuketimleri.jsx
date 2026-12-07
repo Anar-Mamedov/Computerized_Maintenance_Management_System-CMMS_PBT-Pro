@@ -2,10 +2,13 @@ import React, { useState, useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Spin, Typography, Select, Dropdown, Button, Modal } from "antd";
 import { MoreOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
 function EkipmanBazliMaliyetDagilimi({ maliyetDagilimi, loading }) {
+  const paraBirimi = useParaBirimi();
   // Görseldeki sağ üst seçici: "Ekipman" veya "Ekipman Tipi"
   const [breakdownType, setBreakdownType] = useState("Ekipman");
   const [isFullModalVisible, setIsFullModalVisible] = useState(false);
@@ -24,7 +27,7 @@ function EkipmanBazliMaliyetDagilimi({ maliyetDagilimi, loading }) {
   }, [maliyetDagilimi]);
 
   // Yatay grafikte değerleri barların sağ tarafında veya Tooltip'te formatlamak için yardımcı fonksiyon
-  const formatMaliyet = (value) => `₺${value.toLocaleString("tr-TR")}`;
+  const formatMaliyet = (value) => paraBirimiEkle(value.toLocaleString("tr-TR"), paraBirimi);
 
   const renderChart = () => (
     <ResponsiveContainer width="100%" height="100%">

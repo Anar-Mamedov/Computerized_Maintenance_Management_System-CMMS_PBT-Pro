@@ -3,12 +3,15 @@ import bg from "../../../assets/images/bg-card.png";
 import { Modal, Typography } from "antd";
 import { RiseOutlined } from "@ant-design/icons"; // Artış ikonu
 import ModalTablo from "../../YardimMasasi/IsTalepleri/Table/ModalTablo/ModalTablo.jsx";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
 const DEFAULT_STATUS_FILTER = [0, 1];
 
 function Component6() {
+  const paraBirimi = useParaBirimi();
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   // API ve Loading state'leri kaldırıldı.
@@ -58,7 +61,7 @@ function Component6() {
           <Text
             style={{ fontWeight: "600", fontSize: "28px", color: "white", lineHeight: "1.2" }}
           >
-            ₺5.150.000
+            {paraBirimiEkle("5.150.000", paraBirimi)}
           </Text>
 
           <Text

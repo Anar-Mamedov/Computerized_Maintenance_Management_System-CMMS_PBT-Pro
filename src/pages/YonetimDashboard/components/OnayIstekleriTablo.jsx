@@ -3,11 +3,14 @@ import { Typography, Spin, message } from "antd";
 import { ShopOutlined, WarningOutlined } from "@ant-design/icons";
 import AxiosInstance from "../../../api/http";
 import useDashboardFilters from "./useDashboardFilters";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
 const LokasyonBazindaIsTalepleri = () => {
   const { baslangicTarihi, bitisTarihi, lokasyonIds, giderTipi } = useDashboardFilters();
+  const paraBirimi = useParaBirimi();
   const [apiData, setApiData] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -70,14 +73,14 @@ const LokasyonBazindaIsTalepleri = () => {
     const formattedList = sortedData.map((item, index) => ({
       key: index + 1,
       name: item.FirmaAdi || "Bilinmeyen Tedarikçi",
-      amount: `₺${(item.ToplamTutar || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`,
+      amount: paraBirimiEkle((item.ToplamTutar || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 }), paraBirimi),
     }));
 
     return {
       suppliersList: formattedList,
       riskPercentage: calculatedRisk,
     };
-  }, [apiData]);
+  }, [apiData, paraBirimi]);
 
   if (loading) {
     return (

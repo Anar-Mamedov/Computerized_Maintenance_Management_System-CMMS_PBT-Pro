@@ -3,6 +3,7 @@ import bg from "../../../assets/images/bg-card.png";
 import { Typography, Spin } from "antd";
 // --- react-hook-form IMPORTU ---
 import { useFormContext, useWatch } from "react-hook-form";
+import useParaBirimi from "../../../hooks/useParaBirimi";
 
 const { Text } = Typography;
 
@@ -11,6 +12,7 @@ function Component1() {
   const { control } = useFormContext();
   const summaryData = useWatch({ control, name: "summaryData" });
   const paraBirimi = useWatch({ control, name: "paraBirimi" });
+  const aktifParaBirimi = useParaBirimi();
 
   return (
     <div
@@ -32,7 +34,7 @@ function Component1() {
           <Spin size="small" style={{ alignSelf: "flex-start", margin: "5px 0" }} />
         ) : (
           <Text style={{ fontWeight: "600", fontSize: "24px", color: "white", lineHeight: "1.2" }}>
-            {paraBirimi?.Symbol || "TL"}{" "}
+            {paraBirimi?.Symbol || aktifParaBirimi}{" "}
             {summaryData.ToplamMaliyet 
               ? summaryData.ToplamMaliyet.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) 
               : "0,00"}

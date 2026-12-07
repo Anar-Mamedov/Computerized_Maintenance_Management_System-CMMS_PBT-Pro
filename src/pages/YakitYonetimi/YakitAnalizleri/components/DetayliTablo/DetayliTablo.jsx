@@ -7,6 +7,8 @@ import { hataMetni } from "../../../ortak/yakitApi";
 import { ondalikli, sayi, yuzde } from "../../../ortak/yakitBicim";
 import { exceleAktar } from "../../../ortak/exceleAktar";
 import { getYakitDetayliTablo } from "../../yakitAnalizService";
+import useParaBirimi from "../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../utils/paraBirimi";
 import { GORUNUMLER, GRUPLAMALAR, detayliTabloKolonlari, gruplamaAktifMi } from "./detayliTabloKolonlari";
 
 const SAYFA_BOYUTLARI = [10, 25, 50];
@@ -26,6 +28,7 @@ const kayitBirimiAnahtari = (gorunum, gruplama) => {
 export default function DetayliTablo({ filtre }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
+  const paraBirimi = useParaBirimi();
   const [gorunum, setGorunum] = useState("filo");
   const [gruplama, setGruplama] = useState("ekipman");
   const [sayfaBoyutu, setSayfaBoyutu] = useState(SAYFA_BOYUTLARI[0]);
@@ -60,7 +63,7 @@ export default function DetayliTablo({ filtre }) {
     };
   }, [govde, t]);
 
-  const kolonlar = useMemo(() => detayliTabloKolonlari({ gorunum, gruplama, t, dil }), [gorunum, gruplama, t, dil]);
+  const kolonlar = useMemo(() => detayliTabloKolonlari({ gorunum, gruplama, t, dil, paraBirimi }), [gorunum, gruplama, t, dil, paraBirimi]);
   // Kolonlar istek tamamlanmadan degisir; satirlar yeni gorunume ait degilse eski satirlar gosterilmez.
   const satirlar = useMemo(() => (veri?.Liste ?? []).map((satir, index) => ({ ...satir, clientKey: `${gorunum}-${gruplama}-${index}` })), [veri, gorunum, gruplama]);
   const toplam = Number(veri?.ToplamKayit ?? satirlar.length) || 0;
@@ -99,7 +102,7 @@ export default function DetayliTablo({ filtre }) {
   }
   if (altOzet && gorunum !== "performans") {
     ozetParcalari.push(t("yakitAnalizleri.detay.ozet.toplamYakit", { deger: `${ondalikli(altOzet.ToplamYakit, dil)} ${t("yakitOrtak.litreKisa")}` }));
-    ozetParcalari.push(t("yakitAnalizleri.detay.ozet.toplamTutar", { deger: `${ondalikli(altOzet.ToplamTutar, dil)} ${t("yakitOrtak.tl")}` }));
+    ozetParcalari.push(t("yakitAnalizleri.detay.ozet.toplamTutar", { deger: paraBirimiEkle(ondalikli(altOzet.ToplamTutar, dil), paraBirimi) }));
   }
 
   return (

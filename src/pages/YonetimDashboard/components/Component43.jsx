@@ -9,6 +9,8 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -22,7 +24,8 @@ const costDistributionData = [
 ];
 
 function Component4() {
-  
+  const paraBirimi = useParaBirimi();
+
   // Custom Tooltip
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
@@ -36,7 +39,7 @@ function Component4() {
         }}>
           <p style={{ margin: 0, fontWeight: "600", fontSize: "12px" }}>{label}</p>
           <p style={{ margin: 0, color: "#000000", fontSize: "12px" }}>
-            ₺{payload[0].value.toLocaleString("tr-TR")}
+            {paraBirimiEkle(payload[0].value.toLocaleString("tr-TR"), paraBirimi)}
           </p>
         </div>
       );

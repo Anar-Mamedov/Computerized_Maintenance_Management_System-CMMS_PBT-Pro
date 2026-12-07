@@ -1,5 +1,7 @@
 import React from "react";
 import { Spin, Typography, Card, Tooltip } from "antd";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -11,6 +13,7 @@ function IsEmriOzetPaneli({
   enUzunSurenIsEmriAd,
   loading
 }) {
+  const paraBirimi = useParaBirimi();
 
   const stats = [
     {
@@ -36,8 +39,8 @@ function IsEmriOzetPaneli({
     {
       title: "En Yüksek Maliyetli İş Emri",
       value: enYuksekMaliyetliTutar 
-        ? `₺${new Intl.NumberFormat('tr-TR').format(enYuksekMaliyetliTutar)}`
-        : "₺28.400", 
+        ? paraBirimiEkle(new Intl.NumberFormat('tr-TR').format(enYuksekMaliyetliTutar), paraBirimi)
+        : paraBirimiEkle("28.400", paraBirimi), 
       subText: enYuksekMaliyetliIsEmriAd || "Mekanik revizyon",
     },
     {

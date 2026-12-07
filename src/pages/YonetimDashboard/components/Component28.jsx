@@ -9,6 +9,8 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -24,7 +26,8 @@ const operationTrendData = [
 ];
 
 function AylikBakimMaliyetleri() { // Dosya ismini bozmadım, "Operasyon Trendleri" olarak içerik değişti
-  
+  const paraBirimi = useParaBirimi();
+
   // Custom Tooltip
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
@@ -138,7 +141,7 @@ function AylikBakimMaliyetleri() { // Dosya ismini bozmadım, "Operasyon Trendle
         {/* Kutu 3 */}
         <div style={{ flex: 1, border: "1px solid #f0f0f0", borderRadius: "12px", padding: "12px" }}>
             <Text type="secondary" style={{ fontSize: "11px" }}>Duruş Etkisi (Tahmini)</Text>
-            <div style={{ fontSize: "18px", fontWeight: "700", color: "#262626", marginTop: "4px" }}>₺310.000</div>
+            <div style={{ fontSize: "18px", fontWeight: "700", color: "#262626", marginTop: "4px" }}>{paraBirimiEkle("310.000", paraBirimi)}</div>
         </div>
 
       </div>

@@ -5,6 +5,8 @@ import { t } from "i18next";
 import KodIDSelectbox from "../../../../../../utils/components/KodIDSelectbox";
 import MakineTablo from "../../../Insert/components/SecondTabs/components/FisIcerigi/MakineTablo";
 import AxiosInstance from "../../../../../../api/http";
+import useParaBirimi from "../../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../../utils/paraBirimi";
 import FirmaTablo from "../../../../../../utils/components/FirmaTablo";
 import LokasyonSelect from "../../../../../../utils/components/LokasyonSelectbox";
 import PersonelSelect from "../../../../../../utils/components/PersonelSelectbox";
@@ -14,6 +16,7 @@ const { Text, Title } = Typography;
 const { TextArea } = Input;
 
 export default function SecondTabs() {
+  const paraBirimi = useParaBirimi();
   const { control, watch, setValue } = useFormContext();
 
   const watchStokKullanim = watch("StokKullanim");
@@ -108,7 +111,7 @@ export default function SecondTabs() {
   const tutar = Number(watchTutar) || 0;
   const miktar = Number(watchMiktar) || 0;
 
-  const kmBasiMaliyet = fark > 0 && tutar > 0 ? (tutar / fark).toFixed(2) + " ₺" : "—";
+  const kmBasiMaliyet = fark > 0 && tutar > 0 ? paraBirimiEkle((tutar / fark).toFixed(2), paraBirimi) : "—";
   const ortTuketim = fark > 0 && miktar > 0 ? ((miktar / fark) * 100).toFixed(2) + " Lt" : "—";
   const tuketimDegeri = fark > 0 && miktar > 0 ? ((miktar / fark) * 100) : 0;
   const isAnomali = tuketimDegeri > 20;

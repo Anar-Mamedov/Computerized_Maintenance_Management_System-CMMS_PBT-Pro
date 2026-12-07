@@ -10,6 +10,8 @@ import {
   ResponsiveContainer,
   Legend
 } from "recharts";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -24,7 +26,8 @@ const costData = [
 ];
 
 function AylikBakimMaliyetleri() {
-  
+  const paraBirimi = useParaBirimi();
+
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
@@ -34,7 +37,7 @@ function AylikBakimMaliyetleri() {
             <div key={index} style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", marginBottom: "2px" }}>
               <div style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: entry.fill }}></div>
               <span style={{ color: "#595959" }}>{entry.name}:</span>
-              <span style={{ fontWeight: "600" }}>₺{(entry.value * 1000000).toLocaleString("tr-TR")}</span>
+              <span style={{ fontWeight: "600" }}>{paraBirimiEkle((entry.value * 1000000).toLocaleString("tr-TR"), paraBirimi)}</span>
             </div>
           ))}
         </div>
@@ -80,7 +83,7 @@ function AylikBakimMaliyetleri() {
         {/* Kutu 1 */}
         <div style={{ flex: 1, border: "1px solid #f0f0f0", borderRadius: "8px", padding: "10px" }}>
             <Text type="secondary" style={{ fontSize: "11px" }}>Bu Ay Toplam</Text>
-            <div style={{ fontSize: "18px", fontWeight: "700", color: "#262626", marginTop: "2px" }}>₺4.610.000</div>
+            <div style={{ fontSize: "18px", fontWeight: "700", color: "#262626", marginTop: "2px" }}>{paraBirimiEkle("4.610.000", paraBirimi)}</div>
             <Text type="secondary" style={{ fontSize: "10px" }}>Tüm şantiyeler</Text>
         </div>
 
@@ -90,7 +93,7 @@ function AylikBakimMaliyetleri() {
                 <div style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#FAAD14" }}></div>
                 <Text type="secondary" style={{ fontSize: "11px" }}>Yakıt</Text>
             </div>
-            <div style={{ fontSize: "16px", fontWeight: "700", color: "#262626", marginTop: "2px" }}>₺2.020.000</div>
+            <div style={{ fontSize: "16px", fontWeight: "700", color: "#262626", marginTop: "2px" }}>{paraBirimiEkle("2.020.000", paraBirimi)}</div>
             <Text type="secondary" style={{ fontSize: "10px" }}>Aktarılan + manuel</Text>
         </div>
 
@@ -100,7 +103,7 @@ function AylikBakimMaliyetleri() {
                 <div style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#00B96B" }}></div>
                 <Text type="secondary" style={{ fontSize: "11px" }}>Bakım/Onarım</Text>
             </div>
-            <div style={{ fontSize: "16px", fontWeight: "700", color: "#262626", marginTop: "2px" }}>₺1.640.000</div>
+            <div style={{ fontSize: "16px", fontWeight: "700", color: "#262626", marginTop: "2px" }}>{paraBirimiEkle("1.640.000", paraBirimi)}</div>
             <Text type="secondary" style={{ fontSize: "10px" }}>İş emri maliyetleri</Text>
         </div>
 

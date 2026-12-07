@@ -2,6 +2,7 @@ import React from "react";
 import EkipmanGorseli from "./EkipmanGorseli";
 import { SapmaDurumRozeti } from "../Rozetler";
 import { ondalikli, sayi } from "../../../ortak/yakitBicim";
+import { paraBirimiEkle } from "../../../../../utils/paraBirimi";
 
 /** Hazir gorunumler (GorunumTipi) ve gruplama turleri (GruplamaTuru; yalnizca filo ve performansta aktif). */
 export const GORUNUMLER = [
@@ -32,9 +33,9 @@ const bas = (ad) =>
  * Gorunume gore kolonlar (dokuman 3.4 satir semalari). Her kolon tabloda `render`, Excel'de `deger` (ham sayi) kullanir;
  * `birim` olan kolonun birimi Excel'de ayri sutuna yazilir, gorsel kolonu Excel'e yazilmaz.
  */
-export function detayliTabloKolonlari({ gorunum, gruplama, t, dil }) {
+export function detayliTabloKolonlari({ gorunum, gruplama, t, dil, paraBirimi }) {
   const litre = (deger) => `${ondalikli(deger, dil)} ${t("yakitOrtak.litreKisa")}`;
-  const tl = (deger) => `${ondalikli(deger, dil)} ${t("yakitOrtak.tl")}`;
+  const paraTutari = (deger) => paraBirimiEkle(ondalikli(deger, dil), paraBirimi);
   const metin = (deger) => (deger === null || deger === undefined || deger === "" ? "–" : deger);
   const kolon = (key, baslikKey, deger, render, secenekler = {}) => ({ key, title: t(baslikKey), deger, render: (_, satir) => render(satir), ...secenekler });
   const sag = { align: "right" };
@@ -63,7 +64,7 @@ export function detayliTabloKolonlari({ gorunum, gruplama, t, dil }) {
     "tutar",
     "yakitAnalizleri.detay.kolon.yakitTutari",
     (s) => s.YakitTutari,
-    (s) => <span className="font-semibold">{tl(s.YakitTutari)}</span>,
+    (s) => <span className="font-semibold">{paraTutari(s.YakitTutari)}</span>,
     sag
   );
   const ortTuketim = kolon(
@@ -114,7 +115,7 @@ export function detayliTabloKolonlari({ gorunum, gruplama, t, dil }) {
         "toplamTutar",
         "yakitAnalizleri.detay.kolon.toplamTutar",
         (s) => s.ToplamTutar,
-        (s) => <span className="font-semibold">{tl(s.ToplamTutar)}</span>,
+        (s) => <span className="font-semibold">{paraTutari(s.ToplamTutar)}</span>,
         sag
       ),
       ortTuketim,

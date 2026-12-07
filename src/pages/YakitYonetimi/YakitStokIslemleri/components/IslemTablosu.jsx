@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import LocalizedDateText from "../../../../utils/components/LocalizedDateText";
 import useAutoTableScroll, { TABLE_FILL_INNER } from "../../../Dashboard1/components/useAutoTableScroll";
 import { ondalikli } from "../../ortak/yakitBicim";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 /** Liste satirindaki GC -> islem tipi (rozet rengi ve metni). */
 const GC_ISLEM_TIPI = { G: "GIRIS", C: "CIKIS", T: "TRANSFER" };
@@ -22,6 +24,7 @@ const SECIM_KOLONU_GENISLIGI = 44;
 export default function IslemTablosu({ satirlar, yukleniyor, seciliAnahtarlar, onSecimDegistir, siralama, onSirala, onDetay, govdeKayar }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
+  const paraBirimi = useParaBirimi();
   const { containerRef, scrollY, wrapperStyle } = useAutoTableScroll(DOGAL_TABLO_YUKSEKLIGI, 0);
   const tabloKutusu = useRef(null);
   const [asgariYukseklik, setAsgariYukseklik] = useState(0);
@@ -80,14 +83,14 @@ export default function IslemTablosu({ satirlar, yukleniyor, seciliAnahtarlar, o
       kolon("yakitTipi", "yakitStokIslemleri.kolon.yakitTipi", 110, (satir) => metin(satir.YakitTipi)),
       kolon("yakitTanimi", "yakitStokIslemleri.kolon.yakitTanimi", 140, (satir) => metin(satir.YakitTanimi)),
       kolon("miktar", "yakitStokIslemleri.kolon.miktar", 120, (satir) => `${ondalikli(satir.Miktar, dil)} ${t("yakitOrtak.lt")}`, true),
-      kolon("birimFiyat", "yakitStokIslemleri.kolon.birimFiyat", 110, (satir) => `${ondalikli(satir.BirimFiyat, dil)} ${t("yakitOrtak.tl")}`, true),
-      kolon("tutar", "yakitStokIslemleri.kolon.tutar", 130, (satir) => `${ondalikli(satir.Tutar, dil)} ${t("yakitOrtak.tl")}`, true),
+      kolon("birimFiyat", "yakitStokIslemleri.kolon.birimFiyat", 110, (satir) => paraBirimiEkle(ondalikli(satir.BirimFiyat, dil), paraBirimi), true),
+      kolon("tutar", "yakitStokIslemleri.kolon.tutar", 130, (satir) => paraBirimiEkle(ondalikli(satir.Tutar, dil), paraBirimi), true),
       kolon("lokasyon", "yakitStokIslemleri.kolon.lokasyon", 120, (satir) => metin(satir.Lokasyon)),
       kolon("kaynakDepo", "yakitStokIslemleri.kolon.kaynakDepo", 150, (satir) => metin(satir.KaynakDepo)),
       kolon("hedefDepo", "yakitStokIslemleri.kolon.hedefDepo", 150, (satir) => metin(satir.HedefDepo)),
       kolon("aciklama", "yakitStokIslemleri.kolon.aciklama", 180, (satir) => metin(satir.Aciklama)),
     ];
-  }, [dil, siralama, t]);
+  }, [dil, paraBirimi, siralama, t]);
 
   const tabloGenisligi = kolonlar.reduce((toplam, item) => toplam + item.width, SECIM_KOLONU_GENISLIGI);
 

@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { Button, Table } from "antd";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import useParaBirimi from "../../../hooks/useParaBirimi";
 import { formatNumberWithSeparators } from "../../../utils/numberLocale";
 import useWidgetData from "./useWidgetData";
 import { useDashboard } from "./dashboardContext";
@@ -43,7 +44,7 @@ export default function WorkOrderTypePerformance({ onHide }) {
   const navigate = useNavigate();
   const { filters } = useDashboard();
   const { data, loading, hasError, reload } = useWidgetData("GetDashboardV2WorkOrderTypePerformance");
-  const paraBirimi = t("paraBirimi");
+  const paraBirimi = useParaBirimi();
 
   const rows = useMemo(() => (data?.data || []).map((row, index) => ({ ...row, clientKey: `tip-${row.IsEmriTipId}-${index}` })), [data]);
   const genelToplam = data?.genel_toplam;

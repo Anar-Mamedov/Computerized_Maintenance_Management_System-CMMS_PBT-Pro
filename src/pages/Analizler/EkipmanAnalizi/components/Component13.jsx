@@ -3,10 +3,12 @@ import bg from "/images/bg-card.png";
 import { Spin, Typography, Tooltip } from "antd";
 import { WarningOutlined } from "@ant-design/icons";
 import { t } from "i18next";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
 
 const { Text } = Typography;
 
 function Component5({ apiData, isEmriAd, loading }) {
+  const paraBirimi = useParaBirimi();
 
   const renderCard = (value, subValue, label, backgroundColor, unit, isLoading) => (
     <div
@@ -117,7 +119,7 @@ function Component5({ apiData, isEmriAd, loading }) {
         isEmriAd, 
         t("En Yüksek Maliyetli İş Emri"), 
         null, 
-        t("₺"), // Birim TL olarak kalıyor
+        paraBirimi, // Birim: ayarlardaki para birimi sembolü
         loading 
       )}
     </div>

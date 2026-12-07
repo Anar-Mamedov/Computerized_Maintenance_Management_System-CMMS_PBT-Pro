@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Table, Spin, Typography, Select, Dropdown, Button, Tag, Modal } from "antd";
 import { MoreOutlined, PartitionOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -42,11 +44,12 @@ function IsEmriDagilimVePerformansListesi({
     return totalItems;
   }, [data.length, totalItems]);
 
+  const paraBirimi = useParaBirimi();
   const formatCurrencyString = (val) => {
-    if (!val) return "₺0";
-    if (String(val).includes("₺")) return val;
-    // Gelen veri 58.600 formatında değilse bile başına para birimi koyuyoruz
-    return `₺${val}`;
+    if (!val) return paraBirimiEkle("0", paraBirimi);
+    if (paraBirimi && String(val).includes(paraBirimi)) return val;
+    // Gelen veri 58.600 formatında değilse bile sonuna para birimi sembolünü koyuyoruz
+    return paraBirimiEkle(val, paraBirimi);
   };
   
   const getBreakdownLabel = () => {

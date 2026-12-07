@@ -3,11 +3,13 @@ import bg from "/images/bg-card.png";
 import { Spin, Typography } from "antd";
 import { DashboardOutlined } from "@ant-design/icons";
 import { t } from "i18next";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
 
 const { Text } = Typography;
 
 // Ana ekrandan gelen apiData (yani ToplamIsEmri) ve loading proplarını yakalıyoruz
 function Component4({ apiData, loading }) {
+  const paraBirimi = useParaBirimi();
 
   const renderCard = (value, label, backgroundColor, unit, isLoading) => (
     <div
@@ -80,7 +82,7 @@ function Component4({ apiData, loading }) {
         apiData, // Ana ekrandan gelen doğrudan ToplamIsEmri değeri
         t("Ortalama Arıza Maliyeti"), 
         null, 
-        t("₺"), 
+        paraBirimi, 
         loading // Ana ekrandan gelen yükleniyor state'i
       )}
     </div>

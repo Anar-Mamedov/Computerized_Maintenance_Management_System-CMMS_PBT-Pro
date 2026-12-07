@@ -240,7 +240,7 @@ function MainDashboard() {
     defaultValues: {
       summaryData: null,
       selectedYoneticiDashboard: null,
-      paraBirimi: "TL",
+      paraBirimi: null,
       // Yeni eklenen filtrelerin state yönetimi form içerisine gömüldü
       filtreBaslangicTarihi: "2026-01-01T00:00:00",
       filtreBitisTarihi: "2026-06-26T23:59:59",
@@ -289,7 +289,7 @@ function MainDashboard() {
       if (resData && resData.Kartlar) {
         console.log("API'den gelen veri:", resData.Kartlar);
         setValue("summaryData", resData.Kartlar);
-        setValue("paraBirimi", resData.ParaBirimi || "TL");
+        setValue("paraBirimi", resData.ParaBirimi || null);
       }
     } catch (error) {
       console.error("Özet verileri çekilirken hata oluştu kanka:", error);

@@ -3,6 +3,8 @@ import { Typography, Progress, Tooltip, Spin, message } from "antd";
 import { RightCircleOutlined, PieChartOutlined } from "@ant-design/icons";
 import AxiosInstance from "../../../api/http";
 import useDashboardFilters from "./useDashboardFilters";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -26,6 +28,7 @@ const categoryLabels = {
 
 const PersonelKPITablosu = () => {
   const { baslangicTarihi, bitisTarihi, lokasyonIds, giderTipi } = useDashboardFilters();
+  const paraBirimi = useParaBirimi();
   const [apiData, setApiData] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -83,12 +86,12 @@ const PersonelKPITablosu = () => {
 
       return {
         name: categoryLabels[gTip] || item.GiderTipi,
-        amount: `₺${item.ToplamTutar.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`,
+        amount: paraBirimiEkle(item.ToplamTutar.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 }), paraBirimi),
         percentage: parseFloat(pct),
         color: categoryColors[gTip] || "#8c8c8c",
       };
     }).sort((a, b) => b.percentage - a.percentage); // En yüksek paya sahip olanı en üste getirir
-  }, [apiData]);
+  }, [apiData, paraBirimi]);
 
   if (loading) {
     return (

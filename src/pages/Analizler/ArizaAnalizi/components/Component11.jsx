@@ -1,11 +1,13 @@
 import React from "react";
 import { Spin, Typography } from "antd";
 import { useTranslation } from "react-i18next";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
 
 const { Text } = Typography;
 
 function Component1({ apiData, arizaSayi, loading }) {
   const { t } = useTranslation();
+  const paraBirimi = useParaBirimi();
 
   const renderCard = (equipmentName, totalFailures, backgroundColor, isLoading) => (
     <div
@@ -76,7 +78,7 @@ function Component1({ apiData, arizaSayi, loading }) {
             title={equipmentName} // Mouse ile üzerine gelindiğinde tam ismi gösterir
           >
             {equipmentName || t("Bilinmeyen Ekipman")}
-            ₺
+            {paraBirimi}
           </Text>
 
           {/* 3. ALT KISIM: Arıza Sayısı */}

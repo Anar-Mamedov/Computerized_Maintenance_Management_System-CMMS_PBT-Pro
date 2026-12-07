@@ -47,7 +47,7 @@ function GenelBilgiler({ selectedRowID }) {
 
   // Para birimi formatlayıcı
   const currencyFormatter = (value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  const currencyParser = (value) => value.replace(/\s?₺|(,*)/g, "");
+  const currencyParser = (value) => value.replace(/,/g, "");
 
   return (
     <div style={{ display: "flex", flexDirection: "row", gap: "20px", flexWrap: "wrap" }}>

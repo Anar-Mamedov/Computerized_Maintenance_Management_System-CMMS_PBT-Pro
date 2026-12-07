@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Table, Spin, Typography, Select, Dropdown, Button, Tag, Modal } from "antd";
 import { MoreOutlined, PartitionOutlined, FullscreenOutlined, InfoCircleOutlined, FileExcelOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -48,10 +50,11 @@ function IsEmriDagilimVePerformansListesi({
     return totalItems;
   }, [data.length, totalItems, pageSize]);
 
+  const paraBirimi = useParaBirimi();
   const formatCurrencyString = (val) => {
-    if (!val) return "₺0,00";
-    if (String(val).includes("₺")) return val;
-    return `₺${val}`;
+    if (!val) return paraBirimiEkle("0,00", paraBirimi);
+    if (paraBirimi && String(val).includes(paraBirimi)) return val;
+    return paraBirimiEkle(val, paraBirimi);
   };
   
   const getBreakdownLabel = () => {

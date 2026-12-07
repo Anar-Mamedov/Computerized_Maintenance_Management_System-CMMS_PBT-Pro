@@ -9,6 +9,8 @@ import EditModal from "./Update/EditModal";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { formatNumberWithSeparators } from "../../../../../../../../utils/numberLocale";
+import useParaBirimi from "../../../../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../../../../utils/paraBirimi";
 
 const DowntimeListWrapper = styled.div`
   margin-bottom: 25px;
@@ -153,6 +155,7 @@ export default function DuruslarListesiTablo({ isActive }) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedRow, setSelectedRow] = useState(null);
   const { t } = useTranslation();
+  const paraBirimi = useParaBirimi();
   const currentLang = localStorage.getItem("i18nextLng") || "en";
   const calismaSaat = Number(watch("calismaSaat") || 0);
   const calismaDakika = Number(watch("calismaDakika") || 0);
@@ -304,7 +307,7 @@ export default function DuruslarListesiTablo({ isActive }) {
       width: 170,
       ellipsis: true,
       render: (text) => (
-        <div className="downtime-list-field downtime-list-cost">{`${formatNumberWithSeparators(text || 0, currentLang)} TL`}</div>
+        <div className="downtime-list-field downtime-list-cost">{paraBirimiEkle(formatNumberWithSeparators(text || 0, currentLang), paraBirimi)}</div>
       ),
     },
   ];

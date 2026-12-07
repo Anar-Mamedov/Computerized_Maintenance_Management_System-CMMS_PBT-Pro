@@ -19,12 +19,14 @@ import {
   Tour,
 } from "antd";
 import AxiosInstance from "../../../../api/http.jsx";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { MoreOutlined, PrinterOutlined } from "@ant-design/icons";
 import html2pdf from "html2pdf.js";
 
 const { Text } = Typography;
 
 function MalzemeTipSiparisGrafigi(props = {}) {
+  const paraBirimi = useParaBirimi();
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isExpandedModalVisible, setIsExpandedModalVisible] = useState(false);
@@ -87,7 +89,7 @@ function MalzemeTipSiparisGrafigi(props = {}) {
   const CustomLegend = ({ payload }) => {
     const customNames = {
       SiparisAdedi: "Sipariş Adedi",
-      ToplamTutar: "Toplam Tutar (₺)",
+      ToplamTutar: `Toplam Tutar (${paraBirimi})`,
     };
 
     return (
@@ -131,7 +133,7 @@ function MalzemeTipSiparisGrafigi(props = {}) {
               <XAxis dataKey="name" angle={-45} textAnchor="end" interval={0} height={80} tick={{ fontSize: 11 }} />
               <YAxis yAxisId="left" orientation="left" stroke="#8884d8" />
               <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" tickFormatter={(val) => val.toLocaleString('tr-TR')} />
-              <Tooltip formatter={(value, name) => [value.toLocaleString('tr-TR'), name === "ToplamTutar" ? "Toplam Tutar (₺)" : "Sipariş Adedi"]} />
+              <Tooltip formatter={(value, name) => [value.toLocaleString('tr-TR'), name === "ToplamTutar" ? `Toplam Tutar (${paraBirimi})` : "Sipariş Adedi"]} />
               <Legend content={<CustomLegend />} />
               <Bar yAxisId="left" dataKey="SiparisAdedi" fill="#8884d8" hide={!visibleSeries.SiparisAdedi} name="Sipariş Adedi" />
               <Bar yAxisId="right" dataKey="ToplamTutar" fill="#82ca9d" hide={!visibleSeries.ToplamTutar} name="Toplam Tutar">
@@ -164,7 +166,7 @@ function MalzemeTipSiparisGrafigi(props = {}) {
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" angle={-45} textAnchor="end" interval={0} tick={{ fontSize: 12 }} />
               <YAxis yAxisId="left" stroke="#8884d8" label={{ value: 'Adet', angle: -90, position: 'insideLeft' }} />
-              <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" label={{ value: 'Tutar (₺)', angle: 90, position: 'insideRight' }} tickFormatter={(val) => val.toLocaleString('tr-TR')} />
+              <YAxis yAxisId="right" orientation="right" stroke="#82ca9d" label={{ value: `Tutar (${paraBirimi})`, angle: 90, position: 'insideRight' }} tickFormatter={(val) => val.toLocaleString('tr-TR')} />
               <Tooltip formatter={(val) => val.toLocaleString('tr-TR')} />
               <Legend content={<CustomLegend />} />
               <Bar yAxisId="left" dataKey="SiparisAdedi" fill="#8884d8" />

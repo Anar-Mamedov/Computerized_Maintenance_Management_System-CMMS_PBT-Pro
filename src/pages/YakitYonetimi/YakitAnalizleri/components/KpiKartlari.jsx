@@ -3,6 +3,8 @@ import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { LuCoins, LuFuel, LuGauge, LuWallet } from "react-icons/lu";
 import { isaretliYuzde, ondalikli, sayi } from "../../ortak/yakitBicim";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 /**
  * 3. KPI (dokuman 3.1): km varsa L / 1000 km ve toplam km; filo tamamen is makinesiyse (km 0, saat > 0) L / saat
@@ -26,6 +28,7 @@ const ortalamaTuketim = (kpi, dil, t) => {
 export default function KpiKartlari({ kpi }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
+  const paraBirimi = useParaBirimi();
   const tuketim = kpi ? ortalamaTuketim(kpi, dil, t) : null;
 
   const kartlar = [
@@ -43,9 +46,9 @@ export default function KpiKartlari({ kpi }) {
       Ikon: LuCoins,
       ton: "turuncu",
       baslik: t("yakitAnalizleri.kpi.toplamYakitTutari"),
-      deger: kpi && `${ondalikli(kpi.ToplamYakitTutari, dil)} ${t("yakitOrtak.tl")}`,
+      deger: kpi && paraBirimiEkle(ondalikli(kpi.ToplamYakitTutari, dil), paraBirimi),
       fark: kpi?.ToplamTutarFarkYuzde,
-      alt: kpi && t("yakitAnalizleri.kpi.ortalamaFiyat", { deger: ondalikli(kpi.OrtalamaBirimFiyat, dil) }),
+      alt: kpi && t("yakitAnalizleri.kpi.ortalamaFiyat", { deger: ondalikli(kpi.OrtalamaBirimFiyat, dil), paraBirimi }),
     },
     {
       key: "tuketim",
@@ -61,7 +64,7 @@ export default function KpiKartlari({ kpi }) {
       Ikon: LuWallet,
       ton: "mor",
       baslik: t("yakitAnalizleri.kpi.ekipmanBasinaMaliyet"),
-      deger: kpi && `${ondalikli(kpi.EkipmanBasinaMaliyet, dil)} ${t("yakitOrtak.tl")}`,
+      deger: kpi && paraBirimiEkle(ondalikli(kpi.EkipmanBasinaMaliyet, dil), paraBirimi),
       fark: kpi?.EkipmanBasinaMaliyetFarkYuzde,
       alt: kpi && t("yakitAnalizleri.kpi.ekipmanSayisi", { deger: sayi(kpi.EkipmanSayisi, dil) }),
     },

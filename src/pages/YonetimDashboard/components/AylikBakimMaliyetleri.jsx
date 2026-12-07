@@ -14,6 +14,8 @@ import {
 } from "recharts";
 import AxiosInstance from "../../../api/http";
 import useDashboardFilters from "./useDashboardFilters";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -36,6 +38,7 @@ const BAR_COLORS = ["#722ed1", "#ff4d4f", "#52c41a", "#1890ff", "#faad14", "#13c
 
 const AylikBakimMaliyetleri = () => {
   const { baslangicTarihi, bitisTarihi, lokasyonIds, giderTipi } = useDashboardFilters();
+  const paraBirimi = useParaBirimi();
   const [searchText, setSearchText] = useState("");
   const [activeFilter, setActiveFilter] = useState("Tümü");
   const [apiData, setApiData] = useState(null);
@@ -98,10 +101,10 @@ const AylikBakimMaliyetleri = () => {
       }));
   }, [apiData, searchText]);
 
-  // Grafik üzerindeki barların tepe değerlerini formatlama (Örn: 2.410.000 ₺)
+  // Grafik üzerindeki barların tepe değerlerini formatlama (Örn: 2.410.000 + para birimi sembolü)
   const renderCustomizedLabel = (props) => {
     const { x, y, width, value } = props;
-    const formattedValue = `${value.toLocaleString("tr-TR")} ₺`;
+    const formattedValue = paraBirimiEkle(value.toLocaleString("tr-TR"), paraBirimi);
     return (
       <text
         x={x + width / 2}
@@ -196,7 +199,7 @@ const AylikBakimMaliyetleri = () => {
         
         <Tooltip
           cursor={{ fill: "rgba(0,0,0,0.01)" }}
-          formatter={(value) => [`₺${value.toLocaleString("tr-TR")}`, "Maliyet"]}
+          formatter={(value) => [paraBirimiEkle(value.toLocaleString("tr-TR"), paraBirimi), "Maliyet"]}
           contentStyle={{ borderRadius: "8px", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.1)" }}
         />
         
@@ -209,7 +212,7 @@ const AylikBakimMaliyetleri = () => {
             dataKey="value" 
             position="top"
             offset={8} // Bar ile yazı arasındaki boşluk
-            formatter={(value) => `₺${value.toLocaleString("tr-TR")}`}
+            formatter={(value) => paraBirimiEkle(value.toLocaleString("tr-TR"), paraBirimi)}
             style={{ fontSize: "11px", fontWeight: "700", fill: "#1f1f1f" }}
           />
         </Bar>

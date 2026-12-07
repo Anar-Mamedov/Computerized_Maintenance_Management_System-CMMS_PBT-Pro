@@ -4,6 +4,8 @@ import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import AxiosInstance from "../../../../../../../../api/http";
+import useParaBirimi from "../../../../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../../../../utils/paraBirimi";
 import CreateModal from "./Insert/CreateModal";
 import EditModal from "./Update/EditModal";
 import ContextMenu from "./components/ContextMenu/ContextMenu.jsx";
@@ -173,6 +175,7 @@ const normalizePersonnelItem = (item, index) => ({
 
 export default function PersonelListesiTablo({ isActive, assignmentRequestKey }) {
   const { t } = useTranslation();
+  const paraBirimi = useParaBirimi();
   const [loading, setLoading] = useState(false);
   const { watch } = useFormContext();
   const [data, setData] = useState([]);
@@ -214,7 +217,7 @@ export default function PersonelListesiTablo({ isActive, assignmentRequestKey })
       maximumFractionDigits: 0,
     }).format(amount);
 
-    return `${formattedAmount} TL`;
+    return paraBirimiEkle(formattedAmount, paraBirimi);
   };
 
   const updateDurationValue = useCallback((rowKey, value) => {

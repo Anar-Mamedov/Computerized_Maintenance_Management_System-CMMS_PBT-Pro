@@ -4,6 +4,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { t } from "i18next";
 import AxiosInstance from "../../api/http";
 import { useAppContext } from "../../AppContext";
+import { useProgramParaBirimi } from "../../hooks/useParaBirimi";
 import { formatNumberWithSeparators } from "../numberLocale";
 
 const { Text } = Typography;
@@ -21,12 +22,13 @@ const { Text } = Typography;
  * - modalOpen: para birimi listesinin (GetCurrencies) ne zaman çekileceğini kontrol eder.
  *   Verilmezse true kabul edilir (bileşen mount olduğunda çeker).
  * - name: react-hook-form alan adı (varsayılan "paraBirimiID").
- * - showKur: Update ekranlarındaki kur / TL karşılığı gösterimini açar.
+ * - showKur: Update ekranlarındaki kur / ana (program) para birimi karşılığı gösterimini açar.
  */
 export default function ParaBirimiSecimi({ modalOpen = true, name = "paraBirimiID", showKur = false }) {
   const { control, watch, setValue } = useFormContext();
   const { activeCurrency } = useAppContext();
   const kurSistemiAktif = Boolean(activeCurrency?.KurSistemiAktif);
+  const programParaBirimi = useProgramParaBirimi();
 
   const [currencies, setCurrencies] = useState([]);
   const [loadingCurrencies, setLoadingCurrencies] = useState(false);
@@ -143,7 +145,7 @@ export default function ParaBirimiSecimi({ modalOpen = true, name = "paraBirimiI
         {showKur && Number(paraBirimiKur) > 0 && (
           <Text type="secondary" style={{ fontSize: "12px", marginTop: "4px" }}>
             {`${t("kur")}: 1 ${paraBirimiSymbol || ""} = ${formatNumberWithSeparators(paraBirimiKur, currentLang)}`}
-            {genelToplamDovizli != null && ` | ${t("genelToplamTL")}: ${formatNumberWithSeparators(Number(genelToplamDovizli).toFixed(2), currentLang)}`}
+            {genelToplamDovizli != null && ` | ${t("genelToplamParaBirimi", { paraBirimi: programParaBirimi })}: ${formatNumberWithSeparators(Number(genelToplamDovizli).toFixed(2), currentLang)}`}
           </Text>
         )}
       </div>

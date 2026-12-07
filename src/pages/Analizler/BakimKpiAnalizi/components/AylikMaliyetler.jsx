@@ -7,6 +7,8 @@ import { MoreOutlined, PrinterOutlined } from "@ant-design/icons";
 import { Controller, useFormContext } from "react-hook-form";
 import dayjs from "dayjs";
 import html2pdf from "html2pdf.js";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -14,6 +16,7 @@ const monthNames = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", 
 
 function AylikMaliyetler(props = {}) {
   const navigate = useNavigate(); // Initialize navigate
+  const paraBirimi = useParaBirimi();
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isExpandedModalVisible, setIsExpandedModalVisible] = useState(false); // Expanded modal visibility state
@@ -176,7 +179,7 @@ function AylikMaliyetler(props = {}) {
         >
           <p className="label">{`Ay: ${label}`}</p>
           {payload.map((entry, index) => (
-            <p key={`item-${index}`} style={{ color: entry.color }}>{`${entry.name}: ${entry.value.toLocaleString("tr-TR")} ₺`}</p>
+            <p key={`item-${index}`} style={{ color: entry.color }}>{`${entry.name}: ${paraBirimiEkle(entry.value.toLocaleString("tr-TR"), paraBirimi)}`}</p>
           ))}
         </div>
       );
@@ -343,10 +346,10 @@ function AylikMaliyetler(props = {}) {
               >
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="AY" name="Ay" />
-                <YAxis unit=" ₺" width={80} tickFormatter={(value) => value.toLocaleString("tr-TR")} />
+                <YAxis unit={` ${paraBirimi}`} width={80} tickFormatter={(value) => value.toLocaleString("tr-TR")} />
                 <Tooltip content={<CustomTooltip />} />
                 {/*<Legend content={<CustomLegend />} />*/}
-                <Bar dataKey="AYLIK_BAKIM_ISEMRI_MALIYET" stackId="a" fill="#FFB200" hide={!visibleSeries.AYLIK_BAKIM_ISEMRI_MALIYET} name="Aylık Maliyet" unit=" ₺">
+                <Bar dataKey="AYLIK_BAKIM_ISEMRI_MALIYET" stackId="a" fill="#FFB200" hide={!visibleSeries.AYLIK_BAKIM_ISEMRI_MALIYET} name="Aylık Maliyet" unit={` ${paraBirimi}`}>
                   <LabelList content={<CustomLabel />} style={{ fill: "white" }} dataKey="AYLIK_BAKIM_ISEMRI_MALIYET" position="top" />
                 </Bar>
               </BarChart>
@@ -441,10 +444,10 @@ function AylikMaliyetler(props = {}) {
                 //   dy: 10, // Etiketleri aşağı kaydırın
                 // }}
               />
-              <YAxis unit=" ₺" width={80} tickFormatter={(value) => value.toLocaleString("tr-TR")} />
+              <YAxis unit={` ${paraBirimi}`} width={80} tickFormatter={(value) => value.toLocaleString("tr-TR")} />
               <Tooltip content={<CustomTooltip />} />
               {/*<Legend content={<CustomLegend />} />*/}
-              <Bar dataKey="AYLIK_BAKIM_ISEMRI_MALIYET" stackId="a" fill="#FFB200" hide={!visibleSeries.AYLIK_BAKIM_ISEMRI_MALIYET} name="Aylık Maliyet" unit=" ₺">
+              <Bar dataKey="AYLIK_BAKIM_ISEMRI_MALIYET" stackId="a" fill="#FFB200" hide={!visibleSeries.AYLIK_BAKIM_ISEMRI_MALIYET} name="Aylık Maliyet" unit={` ${paraBirimi}`}>
                 <LabelList content={<CustomLabel />} style={{ fill: "white" }} dataKey="AYLIK_BAKIM_ISEMRI_MALIYET" position="top" />
               </Bar>
             </BarChart>

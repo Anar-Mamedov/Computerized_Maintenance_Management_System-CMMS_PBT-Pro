@@ -3,10 +3,13 @@ import bg from "../../../../assets/images/bg-card.png";
 import { Modal, Spin, Typography } from "antd";
 import { HistoryOutlined } from "@ant-design/icons";
 import AxiosInstance from "../../../../api/http.jsx";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
 function Component4() {
+  const paraBirimi = useParaBirimi();
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -69,7 +72,7 @@ function Component4() {
               style={{ fontWeight: "500", fontSize: "30px", color: "white" }}
             >
               {/* API'den dönen TOPLAM_TUTAR verisini buraya bastım */}
-              {data?.TOPLAM_TUTAR !== undefined ? `${data.TOPLAM_TUTAR} ₺` : "0 ₺"}
+              {paraBirimiEkle(data?.TOPLAM_TUTAR !== undefined ? data.TOPLAM_TUTAR : 0, paraBirimi)}
             </Text>
             <Text
               style={{ color: "white", fontSize: "15px", fontWeight: "400" }}

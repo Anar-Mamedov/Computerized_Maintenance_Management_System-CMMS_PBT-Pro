@@ -11,6 +11,8 @@ import {
   ResponsiveContainer,
   Cell
 } from "recharts";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -27,7 +29,8 @@ const failureData = [
 const BAR_COLOR = "#FF7A45"; // Turuncu tonu (Arıza çağrışımı)
 
 function AylikBakimMaliyetleri() { // Bileşen ismini değiştirmedim, mevcut yapıyı bozmamak için
-  
+  const paraBirimi = useParaBirimi();
+
   // Custom Tooltip
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
@@ -35,7 +38,7 @@ function AylikBakimMaliyetleri() { // Bileşen ismini değiştirmedim, mevcut ya
         <div style={{ backgroundColor: "white", padding: "8px 12px", border: "1px solid #f0f0f0", borderRadius: "4px", boxShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>
           <p style={{ margin: 0, fontWeight: "600", fontSize: "12px" }}>{label}</p>
           <p style={{ margin: 0, color: BAR_COLOR, fontSize: "12px" }}>
-            {`₺${(payload[0].value / 1000).toLocaleString("tr-TR")}k`}
+            {paraBirimiEkle(`${(payload[0].value / 1000).toLocaleString("tr-TR")}k`, paraBirimi)}
           </p>
         </div>
       );

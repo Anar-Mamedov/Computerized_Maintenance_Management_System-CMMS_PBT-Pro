@@ -2,6 +2,8 @@ import React, { useState, useMemo, useEffect } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Spin, Typography, Select, Dropdown, Button, Modal, DatePicker } from "antd";
 import { MoreOutlined, BarChartOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 import { useFormContext } from "react-hook-form";
 import dayjs from "dayjs";
 import AxiosInstance from "../../../../api/http.jsx";
@@ -9,6 +11,7 @@ import AxiosInstance from "../../../../api/http.jsx";
 const { Text } = Typography;
 
 function AylaraGoreIsEmriAnalizi({ aylikTrendler: ilkGelenVeri, loading: ilkLoading }) {
+  const paraBirimi = useParaBirimi();
   const [metricType, setMetricType] = useState("Sayi");
   const [isFullModalVisible, setIsFullModalVisible] = useState(false);
   const [isInfoModalVisible, setIsInfoModalVisible] = useState(false);
@@ -74,7 +77,7 @@ function AylaraGoreIsEmriAnalizi({ aylikTrendler: ilkGelenVeri, loading: ilkLoad
 
   const renderCustomBarLabel = ({ x, y, width, value }) => {
     let formattedValue = value;
-    if (metricType === "Maliyet") formattedValue = `₺${value.toLocaleString("tr-TR")}`;
+    if (metricType === "Maliyet") formattedValue = paraBirimiEkle(value.toLocaleString("tr-TR"), paraBirimi);
     else if (metricType === "Sure") formattedValue = `${value} sa`;
 
     return (
@@ -90,7 +93,7 @@ function AylaraGoreIsEmriAnalizi({ aylikTrendler: ilkGelenVeri, loading: ilkLoad
         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e8e8e8" />
         <XAxis dataKey="Ay" axisLine={{ stroke: "#b5b5b5" }} tickLine={false} tick={{ fill: "#666", fontSize: 13 }} />
         <YAxis axisLine={{ stroke: "#b5b5b5" }} tickLine={true} tick={{ fill: "#666", fontSize: 12 }} />
-        <Tooltip formatter={(value) => [metricType === "Maliyet" ? `₺${value.toLocaleString("tr-TR")}` : metricType === "Sure" ? `${value} Saat` : `${value} Adet`, metricType === "Sayi" ? "Arıza Sayısı" : metricType === "Sure" ? "Arıza Süresi" : "Arıza Maliyet"]} />
+        <Tooltip formatter={(value) => [metricType === "Maliyet" ? paraBirimiEkle(value.toLocaleString("tr-TR"), paraBirimi) : metricType === "Sure" ? `${value} Saat` : `${value} Adet`, metricType === "Sayi" ? "Arıza Sayısı" : metricType === "Sure" ? "Arıza Süresi" : "Arıza Maliyet"]} />
         <Bar dataKey="Deger" radius={[6, 6, 0, 0]} label={renderCustomBarLabel}>
           {chartData.map((entry, index) => <Cell key={`cell-${index}`} fill="#1890ff" />)}
         </Bar>

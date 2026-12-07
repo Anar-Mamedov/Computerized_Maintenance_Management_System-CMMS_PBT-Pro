@@ -7,6 +7,8 @@ import { CSS } from "@dnd-kit/utilities";
 import { Resizable } from "react-resizable";
 import "./ResizeStyle.css";
 import AxiosInstance from "../../../../api/http";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 import CreateDrawer from "../Insert/CreateDrawer";
 import EditDrawer from "../Update/EditDrawer";
 import ContextMenu from "../components/ContextMenu/ContextMenu";
@@ -117,6 +119,7 @@ const DraggableRow = ({ id, text, index, moveRow, className, style, visible, onV
 };
 
 const MainTable = ({ hatirlaticiGrupId, hatirlaticiSiraId }) => {
+  const paraBirimi = useParaBirimi();
   // State definitions...
   const [isModalVisible, setIsModalVisible] = useState(false);
   const { setValue } = useFormContext();
@@ -149,8 +152,8 @@ const MainTable = ({ hatirlaticiGrupId, hatirlaticiSiraId }) => {
     { title: "Toplam Sözleşme", value: cardsData.ToplamSozlesme || 0 },
     { title: "Aktif Sözleşme", value: cardsData.AktifSozlesme || 0 },
     { title: "Bu Ay Bitecek", value: cardsData.BuAyBitecek || 0, isCritical: cardsData.BuAyBitecek > 0 },
-    { title: "Toplam Tutar", value: `${Number(cardsData.ToplamTutar || 0).toLocaleString("tr-TR")} TL` },
-  ], [cardsData]);
+    { title: "Toplam Tutar", value: paraBirimiEkle(Number(cardsData.ToplamTutar || 0).toLocaleString("tr-TR"), paraBirimi) },
+  ], [cardsData, paraBirimi]);
 
   useEffect(() => {
     // API'den veri çekme işlemi

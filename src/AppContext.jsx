@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import AxiosInstance from "./api/http";
-import i18n from "./utils/i18n";
 
 // Context'i oluştur
 const AppContext = createContext();
@@ -34,19 +33,8 @@ export const AppProvider = ({ children }) => {
       activeRequest = AxiosInstance.get("GetActiveCurrencyInfo");
       const response = await activeRequest;
       const currencyData = response?.data || response;
+      // Ekranlardaki sembol bu veriden useParaBirimi hook'u ile çözülür (src/hooks/useParaBirimi.js).
       setActiveCurrency(currencyData);
-
-      if (currencyData) {
-        // Use user's currency if active, fallback to program currency, fallback to Lira.
-        // If the currency system is not active, output an empty symbol.
-        const activeSymbol = currencyData.KurSistemiAktif
-          ? (currencyData.KullaniciParaBirimi?.Symbol || currencyData.ProgramParaBirimi?.Symbol || "₺")
-          : "";
-
-        ["tr", "en", "az", "ru"].forEach((lng) => {
-          i18n.addResource(lng, "translation", "paraBirimi", activeSymbol);
-        });
-      }
     } catch (error) {
       console.error("Error fetching active currency info:", error);
     } finally {

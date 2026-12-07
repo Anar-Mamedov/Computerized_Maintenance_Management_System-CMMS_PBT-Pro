@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import AnalizModali, { farkYonu } from "./AnalizModali";
 import { FarkRozeti, ModalDurumRozeti } from "./Rozetler";
 import { hataMetni } from "../../ortak/yakitApi";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 import { ondalikli, sayi, yuzde as yuzdeBicimi } from "../../ortak/yakitBicim";
 import { getYakitMakineTipiAnaliz } from "../yakitAnalizService";
 
@@ -12,6 +14,7 @@ import { getYakitMakineTipiAnaliz } from "../yakitAnalizService";
 export default function MakineTipiAnalizModali({ acik, filtre, onKapat }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
+  const paraBirimi = useParaBirimi();
   const [veri, setVeri] = useState(null);
   const [yukleniyor, setYukleniyor] = useState(false);
 
@@ -29,7 +32,7 @@ export default function MakineTipiAnalizModali({ acik, filtre, onKapat }) {
   }, [acik, filtre, t]);
 
   const litre = (deger) => `${ondalikli(deger, dil)} ${t("yakitOrtak.litreKisa")}`;
-  const tl = (deger) => `${ondalikli(deger, dil)} ${t("yakitOrtak.tl")}`;
+  const paraTutari = (deger) => paraBirimiEkle(ondalikli(deger, dil), paraBirimi);
   const yuzde = (deger) => yuzdeBicimi(deger, dil, t);
 
   const kolonlar = [
@@ -49,7 +52,7 @@ export default function MakineTipiAnalizModali({ acik, filtre, onKapat }) {
       align: "right",
       render: (_, satir) => `${ondalikli(satir.OrtalamaTuketim, dil)} ${satir.OrtalamaBirim ?? ""}`,
     },
-    { key: "maliyet", title: t("yakitAnalizleri.makineTipiModal.toplamMaliyet"), align: "right", render: (_, satir) => tl(satir.ToplamMaliyet) },
+    { key: "maliyet", title: t("yakitAnalizleri.makineTipiModal.toplamMaliyet"), align: "right", render: (_, satir) => paraTutari(satir.ToplamMaliyet) },
     {
       key: "fark",
       title: t("yakitAnalizleri.makineTipiModal.oncekiDonemFarki"),
@@ -103,7 +106,7 @@ export default function MakineTipiAnalizModali({ acik, filtre, onKapat }) {
                 —
               </Table.Summary.Cell>
               <Table.Summary.Cell index={6} align="right">
-                {tl(toplamlar.ToplamMaliyet)}
+                {paraTutari(toplamlar.ToplamMaliyet)}
               </Table.Summary.Cell>
               <Table.Summary.Cell index={7} align="right">
                 <FarkRozeti yuzde={toplamlar.GenelFarkYuzde} ton={farkYonu(toplamlar.GenelFarkYuzde)} />

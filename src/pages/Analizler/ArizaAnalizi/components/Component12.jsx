@@ -1,11 +1,14 @@
 import React from "react";
 import { Spin, Typography } from "antd";
 import { useTranslation } from "react-i18next";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
 function Component1({ apiData, arizaSayi, loading }) {
   const { t } = useTranslation();
+  const paraBirimi = useParaBirimi();
 
   const renderCard = (equipmentName, totalFailures, backgroundColor, isLoading) => (
     <div
@@ -88,8 +91,8 @@ function Component1({ apiData, arizaSayi, loading }) {
             }}
           >
             {totalFailures !== null && totalFailures !== undefined
-              ? `${totalFailures} ${t("₺")}`
-              : `0 ${t("₺")}`}
+              ? paraBirimiEkle(totalFailures, paraBirimi)
+              : paraBirimiEkle(0, paraBirimi)}
           </Text>
         </div>
       )}

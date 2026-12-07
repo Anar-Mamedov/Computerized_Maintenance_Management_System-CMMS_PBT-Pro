@@ -7,6 +7,8 @@ import {
   RightOutlined,
   ExclamationCircleOutlined 
 } from "@ant-design/icons";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -19,7 +21,7 @@ const equipmentData = [
     location: "Saha-2",
     type: "Loader",
     usage: 42,
-    cost: "₺589.250",
+    cost: "589.250",
     maintenance: "3 gün",
     counter: "8.105 sa",
     tags: ["Yüksek maliyet", "Bakım yaklaşıyor", "Bakımda"],
@@ -32,7 +34,7 @@ const equipmentData = [
     location: "Saha-1",
     type: "Damper",
     usage: 65,
-    cost: "₺740.980",
+    cost: "740.980",
     maintenance: "20 gün",
     counter: "5.880 sa",
     tags: ["Yüksek maliyet", "Serviste"],
@@ -45,7 +47,7 @@ const equipmentData = [
     location: "Saha-1",
     type: "Ekskavatör",
     usage: 78,
-    cost: "₺412.600",
+    cost: "412.600",
     maintenance: "12 gün",
     counter: "3.420 sa",
     tags: [], // Aktif olduğu için risk tag'i yok
@@ -58,7 +60,7 @@ const equipmentData = [
     location: "Saha-3",
     type: "Backhoe",
     usage: 83,
-    cost: "₺198.400",
+    cost: "198.400",
     maintenance: "8 gün",
     counter: "2.110 sa",
     tags: [],
@@ -77,7 +79,8 @@ const getStatusColor = (status) => {
 };
 
 function Component4() {
-  
+  const paraBirimi = useParaBirimi();
+
   return (
     <div style={{ width: "100%", height: "100%", backgroundColor: "white", borderRadius: "10px", padding: "20px", display: "flex", flexDirection: "column", border: "1px solid #f0f0f0", gap: "15px" }}>
       
@@ -145,7 +148,7 @@ function Component4() {
                 {/* 3. SATIR: Detaylar (Maliyet, Bakım, Sayaç) */}
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", backgroundColor: "#fafafa", padding: "8px", borderRadius: "6px" }}>
                     <div style={{ display: "flex", flexDirection: "column" }}>
-                         <Text strong style={{ fontSize: "13px", color: "#262626" }}>{item.cost}</Text>
+                         <Text strong style={{ fontSize: "13px", color: "#262626" }}>{paraBirimiEkle(item.cost, paraBirimi)}</Text>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
                          <Text style={{ fontSize: "11px", color: "#595959" }}>Bakım: <span style={{ fontWeight: "600", color: "#fa8c16" }}>{item.maintenance}</span></Text>

@@ -24,10 +24,13 @@ import {
   CaretDownOutlined
 } from "@ant-design/icons";
 import dayjs from "dayjs";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 // --- Mock Data (Veriler) ----------------------------------------------------
 
-const kpiItems = [
+// Tutar kartları ayarlardaki para birimi sembolüyle gösterilir.
+const getKpiItems = (paraBirimi) => [
   {
     label: "Toplam Yakıt Miktarı",
     value: "27.220 L",
@@ -37,8 +40,8 @@ const kpiItems = [
   },
   {
     label: "Toplam Yakıt Tutarı",
-    value: "101.447,68 ₺",
-    subtitle: "Ort. Fiyat: 37,29 ₺/L",
+    value: paraBirimiEkle("101.447,68", paraBirimi),
+    subtitle: `Ort. Fiyat: ${paraBirimiEkle("37,29", paraBirimi)}/L`,
     delta: "+3,1%",
     deltaType: "positive",
   },
@@ -188,6 +191,7 @@ const CustomChip = ({ label, count, active, onClick }) => {
 // --- Page Component ---------------------------------------------------------
 
 export default function FuelAnalyticsPage() {
+  const paraBirimi = useParaBirimi();
   const [viewMode, setViewMode] = useState("detailed");
   const [chartTab, setChartTab] = useState("trend");
   const [metric, setMetric] = useState("amount");
@@ -237,11 +241,11 @@ export default function FuelAnalyticsPage() {
       render: (val) => <Text style={{ color: "#334155" }}>{val.toLocaleString("tr-TR")}</Text>,
     },
     {
-      title: "Yakıt Tutarı (₺)",
+      title: `Yakıt Tutarı (${paraBirimi})`,
       dataIndex: "fuelCost",
       key: "fuelCost",
       align: "right",
-      render: (val) => <Text style={{ color: "#334155" }}>{val.toLocaleString("tr-TR")} ₺</Text>,
+      render: (val) => <Text style={{ color: "#334155" }}>{paraBirimiEkle(val.toLocaleString("tr-TR"), paraBirimi)}</Text>,
     },
     {
       title: "Ort. Tüketim",
@@ -378,7 +382,7 @@ export default function FuelAnalyticsPage() {
         <div style={{ padding: "8px 16px", background: "#f8fafc", borderTop: "1px solid #f0f0f0", fontSize: "11px", color: "#64748b", display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
            <span>
              {viewMode === 'detailed' 
-               ? `Gösterilen: 1–${vehicleTableData.length} / ${vehicleTableData.length} araç · Toplam yakıt: 1.320 L · Toplam tutar: 56.858 ₺`
+               ? `Gösterilen: 1–${vehicleTableData.length} / ${vehicleTableData.length} araç · Toplam yakıt: 1.320 L · Toplam tutar: ${paraBirimiEkle("56.858", paraBirimi)}`
                : `Toplam lokasyon: ${locationData.length} · Toplam yakıt: 27.220 L`
              }
            </span>
@@ -465,7 +469,7 @@ export default function FuelAnalyticsPage() {
         
         {/* KPI Cards */}
         <Row gutter={[12, 12]}>
-          {kpiItems.map((item, index) => (
+          {getKpiItems(paraBirimi).map((item, index) => (
             <Col xs={24} sm={12} lg={6} key={index}>
               <Card
                 bordered={false}

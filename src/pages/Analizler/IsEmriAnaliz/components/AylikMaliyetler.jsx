@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Table, Spin, Typography, Dropdown, Button, Tag, Modal } from "antd";
 import { MoreOutlined, PartitionOutlined, FullscreenOutlined, InfoCircleOutlined, FileExcelOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -49,11 +51,13 @@ function AtolyePerformansKarsilastirmasi({
     return totalItems;
   }, [data.length, totalItems, pageSize, page]);
 
-  // API'den gelen formatlı string para biriminin başına ₺ ekleyen fonksiyon
+  const paraBirimi = useParaBirimi();
+
+  // Tutar metninin sonuna ayarlardaki para birimi sembolünü ekler.
   const formatCurrencyString = (val) => {
-    if (!val || val === "0,00" || val === "0") return "₺0";
-    if (String(val).includes("₺")) return val;
-    return `₺${val}`;
+    if (!val || val === "0,00" || val === "0") return paraBirimiEkle("0", paraBirimi);
+    if (paraBirimi && String(val).includes(paraBirimi)) return val;
+    return paraBirimiEkle(val, paraBirimi);
   };
 
   const columns = [

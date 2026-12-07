@@ -9,6 +9,8 @@ import useTemaDegiskenleri from "../../../useTemaDegiskenleri";
 import { getSigortaListesi, silSigorta } from "../../../ekipmanService";
 import { metniSadelestir } from "../../../ekipmanMetinleri";
 import { formatNumberWithSeparators } from "../../../../../../../utils/numberLocale";
+import useParaBirimi from "../../../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../../../utils/paraBirimi";
 
 const ARANAN_ALANLAR = ["MSG_SIGORTA_TURU", "MSG_POLICE_NO", "MSG_SIGORTA_SIRKETI", "MSG_ACENTA"];
 
@@ -25,6 +27,7 @@ KalanSure.propTypes = { gun: PropTypes.number };
 /** Secili ekipmanin sigorta policeleri: listeleme, arama, ekleme, duzenleme ve silme. */
 export default function SigortaModali({ satir, onKapat }) {
   const { t, i18n } = useTranslation();
+  const paraBirimi = useParaBirimi();
   const temaDegiskenleri = useTemaDegiskenleri();
   const [kayitlar, setKayitlar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
@@ -93,7 +96,7 @@ export default function SigortaModali({ satir, onKapat }) {
       dataIndex: "MSG_TUTAR",
       key: "tutar",
       align: "right",
-      render: (deger) => (deger === null || deger === undefined ? "–" : `${formatNumberWithSeparators(deger, i18n.language)} ${t("paraBirimi")}`),
+      render: (deger) => (deger === null || deger === undefined ? "–" : paraBirimiEkle(formatNumberWithSeparators(deger, i18n.language), paraBirimi)),
     },
     { title: t("firma"), dataIndex: "MSG_SIGORTA_SIRKETI", key: "firma" },
     { title: t("ekipmanListesi.sigorta.acenta"), dataIndex: "MSG_ACENTA", key: "acenta" },

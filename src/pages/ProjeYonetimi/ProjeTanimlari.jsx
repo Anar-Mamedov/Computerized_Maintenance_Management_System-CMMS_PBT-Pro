@@ -24,6 +24,7 @@ import {
   ToolOutlined, TeamOutlined, DeploymentUnitOutlined, NodeIndexOutlined
 } from "@ant-design/icons";
 import ProjeGuncelleme from "./ProjeTanimlariGuncelleme";
+import useParaBirimi from "../../hooks/useParaBirimi";
 
 const { Text, Title } = Typography;
 
@@ -78,6 +79,7 @@ const mockProjeler = [
 ];
 
 export default function AntDProjectList() {
+  const paraBirimi = useParaBirimi();
   const [searchText, setSearchText] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
@@ -266,12 +268,12 @@ export default function AntDProjectList() {
           </Col>
           <Col xs={24} sm={12} lg={6}>
             <Card bordered={false} style={{ borderLeft: '4px solid #722ed1' }}>
-              <Statistic title="Toplam Portföy Değeri" value={5.2} suffix="M ₺" />
+              <Statistic title="Toplam Portföy Değeri" value={5.2} suffix={`M ${paraBirimi}`} />
             </Card>
           </Col>
           <Col xs={24} sm={12} lg={6}>
             <Card bordered={false} style={{ borderLeft: '4px solid #f5222d' }}>
-              <Statistic title="Toplam Harcama" value={3.4} suffix="M ₺" />
+              <Statistic title="Toplam Harcama" value={3.4} suffix={`M ${paraBirimi}`} />
             </Card>
           </Col>
           <Col xs={24} sm={12} lg={6}>

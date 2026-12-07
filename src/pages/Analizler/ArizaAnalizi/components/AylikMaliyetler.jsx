@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Table, Spin, Typography, Select, Dropdown, Button, Tag, Modal } from "antd";
 import { MoreOutlined, PartitionOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -41,11 +43,13 @@ function ArızaMaliyetVeDuruşListesi({
     return totalItems;
   }, [data.length, totalItems]);
 
+  const paraBirimi = useParaBirimi();
+
   // Dokümana göre para birimini frontend'de ekliyoruz reyiz
   const formatCurrencyString = (val) => {
-    if (!val) return "₺0,00";
-    if (String(val).includes("₺")) return val;
-    return `₺${val}`;
+    if (!val) return paraBirimiEkle("0,00", paraBirimi);
+    if (paraBirimi && String(val).includes(paraBirimi)) return val;
+    return paraBirimiEkle(val, paraBirimi);
   };
   
   // Seçilen Kirilim4 değerine göre dinamik başlık

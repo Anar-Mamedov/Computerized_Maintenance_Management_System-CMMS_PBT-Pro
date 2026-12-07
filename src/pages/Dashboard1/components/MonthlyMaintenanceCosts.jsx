@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import useParaBirimi from "../../../hooks/useParaBirimi";
 import dayjs from "dayjs";
 import useWidgetData from "./useWidgetData";
 import { useDashboard } from "./dashboardContext";
@@ -17,7 +18,7 @@ export default function MonthlyMaintenanceCosts({ onHide }) {
   const navigate = useNavigate();
   const { filters, baslangicTarihi } = useDashboard();
   const { data, loading, hasError, reload } = useWidgetData("GetDashboardV2MonthlyMaintenanceCosts");
-  const paraBirimi = t("paraBirimi");
+  const paraBirimi = useParaBirimi();
 
   const rows = useMemo(() => data?.data || [], [data]);
   const yil = baslangicTarihi ? dayjs(baslangicTarihi).format("YYYY") : "";

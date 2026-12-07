@@ -14,6 +14,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { Resizable } from "react-resizable";
 import "./ResizeStyle.css";
 import AxiosInstance from "../../../../api/http";
+import { useProgramParaBirimi } from "../../../../hooks/useParaBirimi";
 import { formatNumberWithSeparators } from "../../../../utils/numberLocale";
 import { FormProvider, useForm } from "react-hook-form";
 import styled from "styled-components";
@@ -256,6 +257,8 @@ const GirisFisleri = () => {
   }, [fetchData, pageSize]);
 
   const currentLang = localStorage.getItem("i18nextLng") || "en";
+  // Dövizli fişlerin genel toplamı ana (program) para birimi karşılığıdır.
+  const programParaBirimi = useProgramParaBirimi();
 
   // Columns definition (adjust as needed)
   const initialColumns = useMemo(
@@ -438,7 +441,7 @@ const GirisFisleri = () => {
         },
       },
       {
-        title: t("genelToplamTL"),
+        title: t("genelToplamParaBirimi", { paraBirimi: programParaBirimi }),
         dataIndex: "SFS_GENEL_TOPLAM_DOVIZLI",
         key: "SFS_GENEL_TOPLAM_DOVIZLI",
         width: 140,
@@ -452,7 +455,7 @@ const GirisFisleri = () => {
         },
       },
     ],
-    [currentLang]
+    [currentLang, programParaBirimi]
   );
 
   // tarihleri kullanıcının local ayarlarına bakarak formatlayıp ekrana o şekilde yazdırmak için

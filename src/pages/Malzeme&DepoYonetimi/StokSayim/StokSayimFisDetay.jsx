@@ -25,6 +25,8 @@ import {
   UserOutlined,
   CalendarOutlined
 } from "@ant-design/icons";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -35,6 +37,7 @@ const demoRows = [
   ];
 
 export default function StokSayimFisDetay({ visible, onClose, receiptData }) {
+  const paraBirimi = useParaBirimi();
   const [searchText, setSearchText] = useState("");
 
   const columns = [
@@ -76,7 +79,7 @@ export default function StokSayimFisDetay({ visible, onClose, receiptData }) {
         return <Tag color="processing" icon={<PlusCircleOutlined />}>Fazla</Tag>;
       }
     },
-    { title: "Birim Maliyet", dataIndex: "unitCost", key: "unitCost", align: "right", render: (v) => `₺${v.toLocaleString('tr-TR')}` },
+    { title: "Birim Maliyet", dataIndex: "unitCost", key: "unitCost", align: "right", render: (v) => paraBirimiEkle(v.toLocaleString('tr-TR'), paraBirimi) },
     { 
       title: "Fark Tutarı", 
       key: "diffTotal", 
@@ -86,7 +89,7 @@ export default function StokSayimFisDetay({ visible, onClose, receiptData }) {
         const total = diff * r.unitCost;
         return (
           <Text strong type={total < 0 ? "danger" : total > 0 ? "success" : ""}>
-            {total > 0 ? `+₺${total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}` : `₺${total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`}
+            {paraBirimiEkle(`${total > 0 ? "+" : ""}${total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`, paraBirimi)}
           </Text>
         );
       } 
@@ -136,7 +139,7 @@ export default function StokSayimFisDetay({ visible, onClose, receiptData }) {
           />
           <Space>
              <Tag color="default">Toplam Kalem: {demoRows.length}</Tag>
-             <Text type="secondary">Fark Tutarı: <Text strong>₺2.450,00</Text></Text>
+             <Text type="secondary">Fark Tutarı: <Text strong>{paraBirimiEkle("2.450,00", paraBirimi)}</Text></Text>
           </Space>
         </div>
 

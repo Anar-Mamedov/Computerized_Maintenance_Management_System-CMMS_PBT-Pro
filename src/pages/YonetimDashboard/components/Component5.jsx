@@ -12,6 +12,8 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import AxiosInstance from "../../../api/http";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
@@ -34,6 +36,7 @@ const categoryLabels = {
 };
 
 const Component5 = () => {
+  const paraBirimi = useParaBirimi();
   const [apiData, setApiData] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -123,7 +126,7 @@ const Component5 = () => {
     const formattedStats = Object.keys(categoryTotals).map((cat) => ({
       label: categoryLabels[cat] || cat,
       key: cat,
-      value: `₺${categoryTotals[cat].toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`,
+      value: paraBirimiEkle(categoryTotals[cat].toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 }), paraBirimi),
       color: categoryColors[cat] || "#999999",
     }));
 
@@ -133,10 +136,10 @@ const Component5 = () => {
       totalCost: grandTotal,
       categories: Array.from(allCategories),
     };
-  }, [apiData]);
+  }, [apiData, paraBirimi]);
 
   const currencyFormatter = (value) => {
-    return `₺${value.toLocaleString("tr-TR", { maximumFractionDigits: 0 })}`;
+    return paraBirimiEkle(value.toLocaleString("tr-TR", { maximumFractionDigits: 0 }), paraBirimi);
   };
 
   if (loading) {
@@ -203,7 +206,7 @@ const Component5 = () => {
           <div style={{ padding: "15px", backgroundColor: "#f9f9f9", borderRadius: "8px", borderLeft: "4px solid #1890ff" }}>
             <Text style={{ display: "block", color: "#8c8c8c", fontSize: "12px" }}>TOPLAM MALİYET</Text>
             <Text style={{ display: "block", fontSize: "20px", fontWeight: "700", color: "#262626", whiteSpace: "nowrap" }}>
-              ₺{totalCost.toLocaleString("tr-TR", { maximumFractionDigits: 0 })}
+              {paraBirimiEkle(totalCost.toLocaleString("tr-TR", { maximumFractionDigits: 0 }), paraBirimi)}
             </Text>
           </div>
 

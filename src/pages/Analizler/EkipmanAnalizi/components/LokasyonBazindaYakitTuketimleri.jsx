@@ -5,10 +5,13 @@ import { MoreOutlined, EnvironmentOutlined } from "@ant-design/icons";
 import { useFormContext } from "react-hook-form";
 import dayjs from "dayjs";
 import AxiosInstance from "../../../../api/http.jsx";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
 function LokasyonBazliIsEmriHaritasi({ lokasyonHaritasi: ilkGelenVeri, loading: ilkLoading }) {
+  const paraBirimi = useParaBirimi();
   const [isFullModalVisible, setIsFullModalVisible] = useState(false);
   const [isInfoModalVisible, setIsInfoModalVisible] = useState(false);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -146,7 +149,7 @@ function LokasyonBazliIsEmriHaritasi({ lokasyonHaritasi: ilkGelenVeri, loading: 
                   <p style={{ margin: 0, fontWeight: "bold" }}>{item.name}</p>
                   <p style={{ margin: "4px 0 0" }}>İş Emri Sayısı: <strong>{item.isEmri}</strong></p>
                   <p style={{ margin: 0 }}>Arıza Sayısı: <strong>{item.ariza}</strong></p>
-                  <p style={{ margin: 0 }}>Maliyet: <strong>₺{item.maliyet.toLocaleString("tr-TR")}</strong></p>
+                  <p style={{ margin: 0 }}>Maliyet: <strong>{paraBirimiEkle(item.maliyet.toLocaleString("tr-TR"), paraBirimi)}</strong></p>
                 </div>
               );
             }

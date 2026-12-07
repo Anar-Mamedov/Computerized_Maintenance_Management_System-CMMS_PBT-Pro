@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import AnalizModali, { farkYonu } from "./AnalizModali";
 import { FarkRozeti, ModalDurumRozeti } from "./Rozetler";
 import { hataMetni } from "../../ortak/yakitApi";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 import { ondalikli, sayi, yuzde as yuzdeBicimi } from "../../ortak/yakitBicim";
 import { getYakitLokasyonKarsilastirma } from "../yakitAnalizService";
 
@@ -17,6 +19,7 @@ const VARSAYILAN_SIRALAMA = { SortBy: "liters", SortDir: "desc" };
 export default function LokasyonKarsilastirmaModali({ acik, filtre, onKapat }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
+  const paraBirimi = useParaBirimi();
   const [veri, setVeri] = useState(null);
   const [yukleniyor, setYukleniyor] = useState(false);
   const [siralama, setSiralama] = useState(VARSAYILAN_SIRALAMA);
@@ -35,7 +38,7 @@ export default function LokasyonKarsilastirmaModali({ acik, filtre, onKapat }) {
   }, [acik, filtre, siralama, t]);
 
   const litre = (deger) => `${ondalikli(deger, dil)} ${t("yakitOrtak.litreKisa")}`;
-  const tl = (deger) => `${ondalikli(deger, dil)} ${t("yakitOrtak.tl")}`;
+  const paraTutari = (deger) => paraBirimiEkle(ondalikli(deger, dil), paraBirimi);
   const yuzde = (deger) => yuzdeBicimi(deger, dil, t);
   const siraDurumu = (anahtar) => (siralama.SortBy === anahtar ? (siralama.SortDir === "asc" ? "ascend" : "descend") : null);
   const siralanabilir = (anahtar) => ({ key: anahtar, sorter: true, sortOrder: siraDurumu(anahtar), showSorterTooltip: false });
@@ -45,7 +48,7 @@ export default function LokasyonKarsilastirmaModali({ acik, filtre, onKapat }) {
     { ...siralanabilir("equipmentCount"), title: t("yakitAnalizleri.lokasyonModal.ekipmanSayisi"), align: "right", render: (_, satir) => sayi(satir.EkipmanSayisi, dil) },
     { ...siralanabilir("liters"), title: t("yakitAnalizleri.lokasyonModal.yakitTuketimi"), align: "right", render: (_, satir) => litre(satir.ToplamMiktar) },
     { ...siralanabilir("share"), title: t("yakitAnalizleri.lokasyonModal.tuketimPayi"), align: "right", render: (_, satir) => yuzde(satir.TuketimPayi) },
-    { ...siralanabilir("cost"), title: t("yakitAnalizleri.lokasyonModal.toplamMaliyet"), align: "right", render: (_, satir) => tl(satir.ToplamMaliyet) },
+    { ...siralanabilir("cost"), title: t("yakitAnalizleri.lokasyonModal.toplamMaliyet"), align: "right", render: (_, satir) => paraTutari(satir.ToplamMaliyet) },
     { ...siralanabilir("km"), title: t("yakitAnalizleri.lokasyonModal.mesafe"), align: "right", render: (_, satir) => `${sayi(satir.ToplamKm, dil)} ${t("yakitOrtak.km")}` },
     {
       ...siralanabilir("hours"),
@@ -125,7 +128,7 @@ export default function LokasyonKarsilastirmaModali({ acik, filtre, onKapat }) {
                 {yuzde(toplamlar.ToplamPay)}
               </Table.Summary.Cell>
               <Table.Summary.Cell index={4} align="right">
-                {tl(toplamlar.ToplamMaliyet)}
+                {paraTutari(toplamlar.ToplamMaliyet)}
               </Table.Summary.Cell>
               <Table.Summary.Cell index={5} align="right">
                 {`${sayi(toplamlar.ToplamKm, dil)} ${t("yakitOrtak.km")}`}

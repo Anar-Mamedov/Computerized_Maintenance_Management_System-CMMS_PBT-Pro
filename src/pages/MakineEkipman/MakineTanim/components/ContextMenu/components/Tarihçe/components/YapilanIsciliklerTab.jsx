@@ -3,6 +3,7 @@ import { Pagination, Spin, Tag, Typography } from "antd";
 import { ClockCircleOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import AxiosInstance from "../../../../../../../../api/http";
+import useParaBirimi from "../../../../../../../../hooks/useParaBirimi";
 import IsEmriEditDrawer from "../../../../../../../BakımVeArizaYonetimi/IsEmri/Update/EditDrawer.jsx";
 
 const { Text } = Typography;
@@ -88,7 +89,7 @@ export default function YapilanIsciliklerTab({ makineId, startDate, endDate }) {
   const [isEmriDrawerVisible, setIsEmriDrawerVisible] = useState(false);
   const [selectedIsEmriRow, setSelectedIsEmriRow] = useState(null);
   const pageSize = 10;
-  const currency = t("paraBirimi", { defaultValue: "$" });
+  const currency = useParaBirimi();
   const hourShort = t("saatKisaltma", { defaultValue: "sa" });
   const minuteShort = t("dakikaKisaltma", { defaultValue: "dk" });
 

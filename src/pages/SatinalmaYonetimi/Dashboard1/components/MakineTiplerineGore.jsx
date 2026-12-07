@@ -11,6 +11,8 @@ import {
 } from "antd";
 import { DownloadOutlined, MoreOutlined } from "@ant-design/icons";
 import AxiosInstance from "../../../../api/http.jsx";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 import trTR from "antd/lib/locale/tr_TR";
 import { useFormContext } from "react-hook-form";
 import jsPDF from "jspdf";
@@ -36,6 +38,7 @@ const normalizeText = (text) => {
 };
 
 function TeslimAlinmamisSiparisler() {
+  const paraBirimi = useParaBirimi();
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -84,7 +87,7 @@ function TeslimAlinmamisSiparisler() {
       key: "siparisTutari",
       width: 100,
       align: "right",
-      render: (text) => `${text} ₺`,
+      render: (text) => paraBirimiEkle(text, paraBirimi),
     },
   ];
 

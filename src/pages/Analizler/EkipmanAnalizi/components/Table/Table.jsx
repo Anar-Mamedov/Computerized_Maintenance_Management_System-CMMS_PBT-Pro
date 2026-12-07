@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Table, Spin, Typography, Dropdown, Button, Tag, Modal } from "antd";
 import { MoreOutlined, PartitionOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -43,11 +45,13 @@ function EkipmanPerformansListesi({
     return totalItems;
   }, [data.length, totalItems]);
 
-  // Maliyet değerlerinin başına Türk Lirası simgesini görseldeki gibi şık eklemek için kanka
+  const paraBirimi = useParaBirimi();
+
+  // Tutar metninin sonuna ayarlardaki para birimi sembolünü ekler.
   const formatCurrencyString = (val) => {
-    if (!val) return "₺0,00";
-    if (String(val).includes("₺")) return val;
-    return `₺${val}`;
+    if (!val) return paraBirimiEkle("0,00", paraBirimi);
+    if (paraBirimi && String(val).includes(paraBirimi)) return val;
+    return paraBirimiEkle(val, paraBirimi);
   };
 
   // Görseldeki sütunların sırasına ve hizalamalarına birebir sadık kalınan kolon tanımlamaları

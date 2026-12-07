@@ -3,11 +3,14 @@ import { Typography, Table, Tag, Spin, message } from "antd";
 import { AlertOutlined, RightCircleOutlined } from "@ant-design/icons";
 import AxiosInstance from "../../../api/http";
 import useDashboardFilters from "./useDashboardFilters";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
 const LokasyonBazindaIsTalepleri = () => {
   const { baslangicTarihi, bitisTarihi, lokasyonIds, giderTipi } = useDashboardFilters();
+  const paraBirimi = useParaBirimi();
   const [apiData, setApiData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [tableScrollY, setTableScrollY] = useState(180);
@@ -116,10 +119,10 @@ const LokasyonBazindaIsTalepleri = () => {
       render: (value, record) => (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
           <Text strong style={{ color: "#fa541c", fontSize: "13px" }}>
-            ₺{(value || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+            {paraBirimiEkle((value || 0).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 }), paraBirimi)}
           </Text>
           <Text type="secondary" style={{ fontSize: "11px" }}>
-            ₺{(record.SaatBasinaMaliyet || 0).toFixed(2)}/sa
+            {paraBirimiEkle((record.SaatBasinaMaliyet || 0).toFixed(2), paraBirimi)}/sa
           </Text>
         </div>
       ),
@@ -215,7 +218,7 @@ const LokasyonBazindaIsTalepleri = () => {
           <div style={{ display: "flex", gap: "8px", fontSize: "12px" }}>
             <Text type="secondary" style={{ whiteSpace: "nowrap" }}>Toplam Ekipman Maliyeti:</Text>
             <Text strong>
-              ₺{totalCost.toLocaleString("tr-TR", { maximumFractionDigits: 0 })}
+              {paraBirimiEkle(totalCost.toLocaleString("tr-TR", { maximumFractionDigits: 0 }), paraBirimi)}
             </Text>
           </div>
           <div style={{ display: "flex", gap: "8px", fontSize: "12px", minWidth: 0 }}>

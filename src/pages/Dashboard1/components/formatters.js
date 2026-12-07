@@ -17,7 +17,7 @@ const COMPACT_STEPS = [
 ];
 
 /**
- * Para değerini grafiklerde okunaklı olacak şekilde kısaltır: 62200 -> "₺62,2 B".
+ * Para değerini grafiklerde okunaklı olacak şekilde kısaltır: 62200 -> "<sembol>62,2 B".
  * @param {number} value Tutar
  * @param {string} language Aktif dil
  * @param {string} symbol Para birimi sembolü
@@ -30,6 +30,6 @@ export const formatCompactCurrency = (value, language, symbol, t) => {
   if (!step) return `${symbol}${formatNumberWithSeparators(numericValue.toFixed(0), language)}`;
 
   const shortened = (numericValue / step.divisor).toFixed(1);
-  // Bölünmeyen boşluk: recharts etiketi "₺56,5" ve "B" olarak iki satıra bölmesin.
+  // Bölünmeyen boşluk: recharts etiketi "<sembol>56,5" ve "B" olarak iki satıra bölmesin.
   return `${symbol}${formatNumberWithSeparators(shortened, language)}\u00a0${t(step.suffixKey)}`;
 };

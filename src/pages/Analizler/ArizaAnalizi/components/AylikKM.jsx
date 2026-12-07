@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Table, Spin, Typography, Tag, Button, Dropdown, Modal } from "antd";
 import { PartitionOutlined, MoreOutlined } from "@ant-design/icons";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
@@ -40,10 +42,11 @@ function MakineArizaVeOncelikAnalizi({
     return totalItems;
   }, [data.length, totalItems]);
 
+  const paraBirimi = useParaBirimi();
   const formatCurrencyString = (val) => {
-    if (!val) return "₺0,00";
-    if (String(val).includes("₺")) return val;
-    return `₺${val}`;
+    if (!val) return paraBirimiEkle("0,00", paraBirimi);
+    if (paraBirimi && String(val).includes(paraBirimi)) return val;
+    return paraBirimiEkle(val, paraBirimi);
   };
 
   // Dokümandaki kurala göre dinamik soft badge renklendirmesi kanka

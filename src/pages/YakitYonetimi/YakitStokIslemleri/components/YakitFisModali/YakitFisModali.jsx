@@ -14,6 +14,8 @@ import { hataMetni } from "../../../ortak/yakitApi";
 import { ondalikli } from "../../../ortak/yakitBicim";
 import { addYakitIslemi, getYakitStokIslemById, updateYakitStokIslem } from "../../yakitStokIslemService";
 import TankSecimi from "./TankSecimi";
+import useParaBirimi from "../../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../../utils/paraBirimi";
 import { ISLEM_NEDENI_KOD_GRUBU, ISLEM_TIPLERI, bosFisFormu, detaydanFisFormu, fisGovdesi, kayitEngeli, transferHedefleri, varsayilanBirimFiyat } from "./fisFormu";
 
 function Alan({ etiket, zorunlu = false, genis = false, children }) {
@@ -42,6 +44,7 @@ Alan.propTypes = {
  */
 export default function YakitFisModali({ acilis, tanklar, yakitKartlari, onKapat, onKaydedildi }) {
   const { t, i18n } = useTranslation();
+  const paraBirimi = useParaBirimi();
   const form = useForm({ defaultValues: bosFisFormu("GIRIS") });
   const { control, reset, watch, setValue, getValues, handleSubmit, setError } = form;
   const [orijinal, setOrijinal] = useState(null);
@@ -214,11 +217,11 @@ export default function YakitFisModali({ acilis, tanklar, yakitKartlari, onKapat
                 <Alan etiket={t("yakitStokIslemleri.fis.belgeNo")}>
                   <TextInput name="belgeNo" length={50} />
                 </Alan>
-                <Alan etiket={t("yakitStokIslemleri.fis.birimFiyat")}>
+                <Alan etiket={t("yakitStokIslemleri.fis.birimFiyat", { paraBirimi })}>
                   <NumberInput name1="birimFiyat" minNumber={0} />
                 </Alan>
                 <Alan etiket={t("yakitStokIslemleri.fis.tutar")}>
-                  <Input readOnly value={`${ondalikli(tutar, i18n.language)} ${t("yakitOrtak.tl")}`} />
+                  <Input readOnly value={paraBirimiEkle(ondalikli(tutar, i18n.language), paraBirimi)} />
                 </Alan>
               </>
             )}

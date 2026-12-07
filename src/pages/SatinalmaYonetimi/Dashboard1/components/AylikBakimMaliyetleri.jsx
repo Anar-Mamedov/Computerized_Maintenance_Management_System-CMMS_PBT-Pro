@@ -20,6 +20,8 @@ import {
   Tour,
 } from "antd";
 import AxiosInstance from "../../../../api/http.jsx";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 import { MoreOutlined, PrinterOutlined } from "@ant-design/icons";
 import { Controller, useFormContext } from "react-hook-form";
 import dayjs from "dayjs";
@@ -28,6 +30,7 @@ import html2pdf from "html2pdf.js";
 const { Text } = Typography;
 
 function YillikHarcamaGrafigi(props = {}) {
+  const paraBirimi = useParaBirimi();
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isExpandedModalVisible, setIsExpandedModalVisible] = useState(false);
@@ -152,7 +155,7 @@ function YillikHarcamaGrafigi(props = {}) {
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="AyAdi" />
               <YAxis tickFormatter={(value) => value.toLocaleString('tr-TR')} />
-              <Tooltip formatter={(value) => [value.toLocaleString('tr-TR') + " ₺", "Toplam Harcama"]} />
+              <Tooltip formatter={(value) => [paraBirimiEkle(value.toLocaleString('tr-TR'), paraBirimi), "Toplam Harcama"]} />
               <Legend content={<CustomLegend />} />
               <Bar
                 dataKey="ToplamTutar"
@@ -200,7 +203,7 @@ function YillikHarcamaGrafigi(props = {}) {
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="AyAdi" />
               <YAxis tickFormatter={(value) => value.toLocaleString('tr-TR')} />
-              <Tooltip formatter={(value) => [value.toLocaleString('tr-TR') + " ₺", "Toplam Harcama"]} />
+              <Tooltip formatter={(value) => [paraBirimiEkle(value.toLocaleString('tr-TR'), paraBirimi), "Toplam Harcama"]} />
               <Legend content={<CustomLegend />} />
               <Bar dataKey="ToplamTutar" fill="#82ca9d" hide={!visibleSeries.ToplamTutar}>
                 <LabelList dataKey="ToplamTutar" position="top" formatter={(val) => val > 0 ? val.toLocaleString('tr-TR') : ""} />

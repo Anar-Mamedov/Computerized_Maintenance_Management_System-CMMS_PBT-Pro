@@ -7,6 +7,8 @@ import { CSS } from "@dnd-kit/utilities";
 import { Resizable } from "react-resizable";
 import "./ResizeStyle.css";
 import AxiosInstance from "../../../../api/http";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 import CreateDrawer from "../Insert/CreateDrawer";
 import EditDrawer from "../Update/EditDrawer";
 import ContextMenu from "../components/ContextMenu/ContextMenu";
@@ -100,6 +102,7 @@ const DraggableRow = ({ id, text, index, moveRow, className, style, visible, onV
 };
 
 const MainTable = () => {
+  const paraBirimi = useParaBirimi();
   // State definitions...
   const [isModalVisible, setIsModalVisible] = useState(false);
   const { setValue } = useFormContext();
@@ -141,10 +144,10 @@ const MainTable = () => {
 
   const cardItems = useMemo(() => [
     { title: "Toplam Çıkış", value: `${cardsData.ToplamCikisLitre || 0} Lt`, subText: cardsData.SeciliZaman },
-    { title: "Toplam Tutar", value: `${Number(cardsData.ToplamTutar || 0).toLocaleString('tr-TR')} TL`, subText: cardsData.SeciliZaman },
+    { title: "Toplam Tutar", value: paraBirimiEkle(Number(cardsData.ToplamTutar || 0).toLocaleString('tr-TR'), paraBirimi), subText: cardsData.SeciliZaman },
     { title: "Anormal Tüketim", value: cardsData.AnormalTuketimKayitSayisi || 0, isCritical: (cardsData.AnormalTuketimKayitSayisi > 0), subText: cardsData.SeciliZaman },
-    { title: "Ekipman Başına Maliyet", value: `${cardsData.EkipmanBasinaMaliyet || 0} TL`, subText: cardsData.SeciliZaman },
-  ], [cardsData]);
+    { title: "Ekipman Başına Maliyet", value: paraBirimiEkle(cardsData.EkipmanBasinaMaliyet || 0, paraBirimi), subText: cardsData.SeciliZaman },
+  ], [cardsData, paraBirimi]);
 
   useEffect(() => {
     // API'den veri çekme işlemi

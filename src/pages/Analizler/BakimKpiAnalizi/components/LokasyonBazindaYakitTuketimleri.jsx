@@ -12,10 +12,13 @@ import { Spin, Card, Typography } from "antd";
 import AxiosInstance from "../../../../api/http.jsx";
 import { useFormContext } from "react-hook-form";
 import dayjs from "dayjs";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../../utils/paraBirimi";
 
 const { Text } = Typography;
 
 function BakimMaliyeti() {
+  const paraBirimi = useParaBirimi();
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState([]);
   const { watch } = useFormContext();
@@ -69,7 +72,7 @@ function BakimMaliyeti() {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="Ay" tick={{ fontSize: 11 }} axisLine={{ stroke: "#e0e0e0" }} tickLine={false} />
                 <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                <Tooltip formatter={(value) => [`${value} TL`, "Maliyet"]} />
+                <Tooltip formatter={(value) => [paraBirimiEkle(value, paraBirimi), "Maliyet"]} />
                 <Bar dataKey="Maliyet" name="Bakım Maliyeti" fill="#00b5ff" barSize={35} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

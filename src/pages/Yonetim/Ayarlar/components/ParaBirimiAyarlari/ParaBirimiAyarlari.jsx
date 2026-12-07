@@ -2,11 +2,13 @@ import React, { useState, useEffect } from "react";
 import { FormProvider, useForm, Controller } from "react-hook-form";
 import { Spin, Button, message, Switch, Select, Typography } from "antd";
 import AxiosInstance from "../../../../../api/http";
+import { useAppContext } from "../../../../../AppContext";
 import { t } from "i18next";
 
 const { Text } = Typography;
 
 function ParaBirimiAyarlari() {
+  const { fetchActiveCurrency } = useAppContext();
   const [loading, setLoading] = useState(true);
   const [currencies, setCurrencies] = useState([]);
   const [rateSources, setRateSources] = useState([]);
@@ -74,6 +76,8 @@ function ParaBirimiAyarlari() {
       const response = await AxiosInstance.post("UpdateParaBirimiAyarlari", Body);
       if ([200, 201, 202].includes(response.status_code) || response.has_error === false) {
         message.success("Güncelleme Başarılı.");
+        // Ekranlardaki para birimi sembolü yeni ayarla hemen güncellensin.
+        fetchActiveCurrency();
       } else if (response.status_code === 401) {
         message.error("Bu işlemi yapmaya yetkiniz bulunmamaktadır.");
       } else {

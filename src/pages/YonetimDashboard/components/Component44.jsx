@@ -3,11 +3,14 @@ import { Typography, Table, Spin, message } from "antd";
 import { DashboardOutlined, RightCircleOutlined } from "@ant-design/icons";
 import AxiosInstance from "../../../api/http";
 import useDashboardFilters from "./useDashboardFilters";
+import useParaBirimi from "../../../hooks/useParaBirimi";
+import { paraBirimiEkle } from "../../../utils/paraBirimi";
 
 const { Text, Title } = Typography;
 
 const LokasyonBazindaIsTalepleri = () => {
   const { baslangicTarihi, bitisTarihi, lokasyonIds, giderTipi } = useDashboardFilters();
+  const paraBirimi = useParaBirimi();
   const [apiData, setApiData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [tableScrollY, setTableScrollY] = useState(180);
@@ -101,12 +104,12 @@ const LokasyonBazindaIsTalepleri = () => {
       render: (value, record) => (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
           <Text strong style={{ color: "#1890ff", fontSize: "13px" }}>
-            ₺{(value || 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 })}
+            {paraBirimiEkle((value || 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 }), paraBirimi)}
           </Text>
           <div style={{ display: "flex", gap: "6px", fontSize: "11px", color: "#8c8c8c", marginTop: "1px" }}>
-            <span>Ykt: ₺{(record.YakitMaliyeti || 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 })}</span>
+            <span>Ykt: {paraBirimiEkle((record.YakitMaliyeti || 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 }), paraBirimi)}</span>
             <span>•</span>
-            <span>Stn: ₺{(record.SatinalmaMaliyeti || 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 })}</span>
+            <span>Stn: {paraBirimiEkle((record.SatinalmaMaliyeti || 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 }), paraBirimi)}</span>
           </div>
         </div>
       ),
@@ -201,7 +204,7 @@ const LokasyonBazindaIsTalepleri = () => {
           <div style={{ display: "flex", gap: "8px", fontSize: "12px" }}>
             <Text type="secondary" style={{ whiteSpace: "nowrap" }}>Genel Toplam Maliyet:</Text>
             <Text strong>
-              ₺{totalCost.toLocaleString("tr-TR", { maximumFractionDigits: 0 })}
+              {paraBirimiEkle(totalCost.toLocaleString("tr-TR", { maximumFractionDigits: 0 }), paraBirimi)}
             </Text>
           </div>
           <div style={{ display: "flex", gap: "8px", fontSize: "12px", minWidth: 0 }}>
