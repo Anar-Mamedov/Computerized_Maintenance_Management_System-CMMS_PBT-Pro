@@ -2,7 +2,8 @@ import React, { useEffect, useState, useCallback } from "react";
 import { Drawer, Typography, Button, Input, Select, DatePicker, TimePicker, Row, Col, Checkbox, InputNumber, Radio, Divider, Modal } from "antd";
 import { PlusOutlined, LockOutlined } from "@ant-design/icons";
 import { Controller, useFormContext } from "react-hook-form";
-import KodIDSelectbox from "../../../../components/KodIDSelectbox";
+import KodIDSelectbox from "../../../../../../utils/components/KodIDSelectbox";
+import { KOD_GRUPLARI } from "../../../../constants";
 import AxleIslevi from "../../../../components/AxleIslevi";
 import LastikTak from "./components/LastikTak";
 import AxleTanimlamaHizliIslem from "./components/AxleTanimlamaHizliIslem/AxleTanimlamaHizliIslem";
@@ -643,7 +644,7 @@ export default function MainTabs({ onRefresh1, selectedRow, selectedAracDetay })
                 flexDirection: "column",
               }}
             >
-              <KodIDSelectbox name1="tip" isRequired={false} kodID="892" />
+              <KodIDSelectbox name1="tip" isRequired={false} kodID={KOD_GRUPLARI.aksTipi} />
             </div>
           </div>
 

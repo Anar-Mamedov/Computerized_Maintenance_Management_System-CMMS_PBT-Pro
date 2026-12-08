@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import AxiosInstance from "../../../../../../../../../api/http";
 import { Button, Modal, DatePicker, Input, Form, message, Typography } from "antd";
 import { useForm, Controller } from "react-hook-form";
-import KodIDSelectbox from "../../../../../../../../../components/KodIDSelectbox";
+import KodIDSelectbox from "../../../../../../../../../../../utils/components/KodIDSelectbox";
+import { KOD_GRUPLARI } from "../../../../../../../../../constants";
 import { t } from "i18next";
 import dayjs from "dayjs";
 
@@ -164,7 +165,7 @@ export default function LastigiCikart({ titleLabel, selectedRows, refreshTableDa
                 flexDirection: "column",
               }}
             >
-              <KodIDSelectbox name1="nedeni" isRequired={false} kodID="892" />
+              <KodIDSelectbox name1="nedeni" isRequired={false} kodID={KOD_GRUPLARI.lastikCikarmaNedeni} />
             </div>
           </div>
 

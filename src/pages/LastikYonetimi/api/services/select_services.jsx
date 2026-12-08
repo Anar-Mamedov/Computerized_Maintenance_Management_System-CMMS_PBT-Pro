@@ -1,9 +1,5 @@
 import http from "../http";
 
-export const CodeControlService = async (id) => {
-  return await http.get(`/Code/GetCodeTextById?codeNumber=${id}`);
-};
-
 export const CustomCodeControlService = async (url) => {
   return await http.get(`/${url}`);
 };
