@@ -25,6 +25,7 @@ import DurusAnalizi from "./components/DurusAnalizi";
 import EnMaliyetliEkipmanlar from "./components/EnMaliyetliEkipmanlar";
 import GrupMaliyetleri from "./components/GrupMaliyetleri";
 import GrupKullanimPerformansi from "./components/GrupKullanimPerformansi";
+import DetayYoneticisi from "./components/detay/DetayYoneticisi";
 import "./yonetimPaneli.css";
 
 const TARIH_BICIMI = "YYYY-MM-DD";
@@ -184,19 +185,21 @@ export default function YonetimPaneli() {
     <ConfigProvider theme={ANTD_TEMASI}>
       <div className="yonetim-paneli" lang={i18n.language}>
         <PanelBaglami.Provider value={panelBaglami}>
-          <main className="mx-auto w-full max-w-[1680px] min-w-0 flex-1 space-y-5 p-[5px]">
-            <DashboardBasligi
-              sonGuncelleme={veri?.SonGuncelleme}
-              perspektif={perspektif}
-              onPerspektifDegisti={setPerspektif}
-              roller={secenekler.Roller}
-              rol={rol}
-              onRolDegisti={rolDegisti}
-              onYenile={yenile}
-            />
-            <FiltreCubugu lokasyonlar={lokasyonlar} seciliLokasyonlar={seciliLokasyonlar} onLokasyonlarDegisti={setSeciliLokasyonlar} donem={donem} onDonemDegisti={setDonem} />
-            {perspektif === "yonetim" ? yonetimIcerigi() : <PerspektifHazirlaniyor perspektif={perspektif} onYonetimeDon={() => setPerspektif("yonetim")} />}
-          </main>
+          <DetayYoneticisi temelIstek={istek} lokasyonlar={secenekler.Lokasyonlar}>
+            <main className="mx-auto w-full max-w-[1680px] min-w-0 flex-1 space-y-5 p-[5px]">
+              <DashboardBasligi
+                sonGuncelleme={veri?.SonGuncelleme}
+                perspektif={perspektif}
+                onPerspektifDegisti={setPerspektif}
+                roller={secenekler.Roller}
+                rol={rol}
+                onRolDegisti={rolDegisti}
+                onYenile={yenile}
+              />
+              <FiltreCubugu lokasyonlar={lokasyonlar} seciliLokasyonlar={seciliLokasyonlar} onLokasyonlarDegisti={setSeciliLokasyonlar} donem={donem} onDonemDegisti={setDonem} />
+              {perspektif === "yonetim" ? yonetimIcerigi() : <PerspektifHazirlaniyor perspektif={perspektif} onYonetimeDon={() => setPerspektif("yonetim")} />}
+            </main>
+          </DetayYoneticisi>
         </PanelBaglami.Provider>
       </div>
     </ConfigProvider>

@@ -47,6 +47,7 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  --container-xs: 320px;
   --container-2xl: 672px;
 
   color: var(--yp-on);
@@ -67,14 +68,22 @@
  * src/index.css'teki katmansiz normalize kurallari (h1 2em, button 100% / 1.15 ...) Tailwind'in katmanli
  * siniflarini ezer. Bu kapta o ozellikler `revert-layer` ile katmanli stillere (Tailwind) birakilir.
  */
-.yonetim-paneli :is(h1, h2, h3, h4, p, button, strong, small, label, table, th, td),
-.yp-tokenlar :is(h1, h2, h3, h4, p, button, strong, small, label) {
+.yonetim-paneli :is(h1, h2, h3, h4, p, button, strong, small, label, table, th, td, input),
+.yp-tokenlar :is(h1, h2, h3, h4, p, button, strong, small, label, table, th, td, dl, dt, dd, input) {
   margin: revert-layer;
   font-family: revert-layer;
   font-size: revert-layer;
   font-weight: revert-layer;
   line-height: revert-layer;
   text-transform: revert-layer;
+}
+
+/* Detay penceresinde yukleniyor sarmalayicisi icerigin yuksekligini tabloya kadar tasir. */
+.yp-detay-spin > .ant-spin-container {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
 }
 
 /* Bilesen siniflari Tailwind'in "components" katmaninda durur; ayni ogedeki yardimci siniflar bunlari ezebilir. */

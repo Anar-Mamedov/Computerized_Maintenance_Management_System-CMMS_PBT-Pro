@@ -12,9 +12,13 @@ const htmlKacis = (deger) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-/** Basliklar ve satirlar (bicimlendirilmis metinler) noktali virgulle ayrilmis, Excel'in Turkce karakterleri tanidigi CSV olarak indirilir. */
-export const csvIndir = (dosyaAdi, basliklar, satirlar) => {
-  const icerik = [basliklar, ...satirlar].map((satir) => satir.map(csvHucresi).join(";")).join("\r\n");
+/**
+ * Basliklar ve satirlar (bicimlendirilmis metinler) noktali virgulle ayrilmis, Excel'in Turkce karakterleri tanidigi CSV olarak indirilir.
+ * `ustBilgiler` verilirse (rapor adi, lokasyon, donem) tablonun ustune birer satir olarak yazilir.
+ */
+export const csvIndir = (dosyaAdi, basliklar, satirlar, ustBilgiler = []) => {
+  const ust = ustBilgiler.length ? [...ustBilgiler.map((bilgi) => [bilgi]), []] : [];
+  const icerik = [...ust, basliklar, ...satirlar].map((satir) => satir.map(csvHucresi).join(";")).join("\r\n");
   const blob = new Blob([`\ufeff${icerik}`], { type: "text/csv;charset=utf-8" });
   const baglanti = document.createElement("a");
   baglanti.href = URL.createObjectURL(blob);
@@ -25,9 +29,10 @@ export const csvIndir = (dosyaAdi, basliklar, satirlar) => {
 
 /**
  * Panel verisini baslik bilgileriyle birlikte yeni pencerede tablo olarak acip yazdirir.
- * `bilgiler` baslik altindaki satirlardir (lokasyon, donem, rapor tarihi). Acilir pencere engelliyse false doner.
+ * `bilgiler` baslik altindaki satirlardir (lokasyon, donem, rapor tarihi); `altNot` tablonun altina yazilir.
+ * Acilir pencere engelliyse false doner.
  */
-export const yazdir = (baslik, bilgiler, basliklar, satirlar) => {
+export const yazdir = (baslik, bilgiler, basliklar, satirlar, altNot = "") => {
   const pencere = window.open("", "_blank", "width=1200,height=900");
   if (!pencere) return false;
 
@@ -38,7 +43,7 @@ export const yazdir = (baslik, bilgiler, basliklar, satirlar) => {
     h1{font-size:18px;margin:0 0 6px} p{font-size:11px;color:#677584;margin:3px 0} header{margin-bottom:20px;border-bottom:1px solid #dce1e6;padding-bottom:12px}
     table{width:100%;border-collapse:collapse} th,td{border:1px solid #dce1e6;padding:6px 8px;text-align:left} th{background:#eff3f6} tr{break-inside:avoid}</style>
     </head><body><header><h1>${htmlKacis(baslik)}</h1>${bilgiler.map((bilgi) => `<p>${htmlKacis(bilgi)}</p>`).join("")}</header>
-    <table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table></body></html>`);
+    <table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>${altNot ? `<p style="margin-top:12px">${htmlKacis(altNot)}</p>` : ""}</body></html>`);
   pencere.document.close();
   pencere.focus();
   pencere.print();
