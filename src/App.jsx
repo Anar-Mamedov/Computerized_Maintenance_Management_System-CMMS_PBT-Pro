@@ -116,7 +116,7 @@ const { Header, Content, Footer, Sider } = Layout;
 import { rawItems } from "./menuItems";
 
 // Bu modüller yalnızca yetki açıkça true ise gösterilir (false veya null/undefined ise gizlenir).
-const STRICT_MODULE_PERMISSION_KEYS = ["KLL_WEB_LASTIK_MODUL", "KLL_WEB_HARITA_MODUL"];
+const STRICT_MODULE_PERMISSION_KEYS = ["KLL_WEB_LASTIK_MODUL", "KLL_WEB_HARITA"];
 
 // Yetki filtresi bir gruptaki öğelerin hepsini gizleyince ayraç başta, sonda ya da başka bir ayraçla yan yana kalır; bunlar atılır.
 function removeOrphanDividers(items) {
@@ -363,8 +363,7 @@ export default function App() {
           <Route path="/isEmriAnaliz" element={<IsEmriAnaliz />} />
           <Route path="/ekipmanAnaliz" element={<EkipmanAnaliz />} />
           <Route path="/arizaAnaliz" element={<ArizaAnaliz />} />
-          {/* Menü KLL_WEB_HARITA_MODUL true ise görünür; rota backend hazırlanırken test için açık (PBT-31). */}
-          <Route path="/haritalar" element={<Haritalar />} />
+          {loginData?.KLL_WEB_HARITA === true && <Route path="/haritalar" element={<Haritalar />} />}
           {loginData?.KLL_WEB_LASTIK_MODUL === true && (
             <>
               <Route path="/lastikIslemleri" element={<LastikIslemleri />} />

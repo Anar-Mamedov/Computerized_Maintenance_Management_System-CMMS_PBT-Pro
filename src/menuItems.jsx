@@ -187,7 +187,7 @@ export const rawItems = [
     ],
     false
   ),
-  getItem("Haritalar", "haritalar", <EnvironmentOutlined />, undefined, true, "KLL_WEB_HARITA_MODUL"),
+  getItem("Haritalar", "haritalar", <EnvironmentOutlined />, undefined, true, "KLL_WEB_HARITA"),
   getItem("Rapor & Formlar", "rapor&formlar", <FileTextOutlined />, [getItem("Rapor Yönetimi", "raporYonetimi", true, undefined, true, "KLL_WEB_RAPOR")], false),
   getItem(
     "Yönetim",
