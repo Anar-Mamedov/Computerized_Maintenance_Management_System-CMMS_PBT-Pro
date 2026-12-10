@@ -16,6 +16,7 @@ import {
   ROLLER,
   SON_GUNCELLEME,
 } from "./yonetimPaneliMock";
+import { detayYanitiUret } from "./yonetimPaneliDetayMock";
 
 /*
  * Yonetim paneli veri servisi. Backend API'si henuz hazir degil; fonksiyonlar simdilik yonetimPaneliMock.js'deki
@@ -58,3 +59,20 @@ export const yonetimPaneliGetir = ({ BitisTarihi }) => {
  * Istek: { LokasyonIds: number[], Yil: number }
  */
 export const aylikMaliyetleriGetir = ({ Yil }) => gecikmeyleDon({ Yil, Yillar: MALIYET_YILLARI, ...(AYLIK_MALIYETLER[Yil] || { YilToplami: 0, Aylar: [] }) });
+
+/**
+ * Detay (drilldown) penceresinin bir seviyesini getirir. Her detay turu satirlarini ve toplamlarini hazir doner.
+ * Istek: { Tur, LokasyonIds, BaslangicTarihi, BitisTarihi, KarsilastirmaBaslangic, KarsilastirmaBitis, ...seviye kapsami }
+ * Seviye kapsami ture gore: LokasyonID, EkipmanID, GrupID, Kategori, GiderTuruID, DonemOverride { Baslangic, Bitis },
+ * Kapsam (ariza/durus), Filtreler (kullanim analizi), KaynakTuru + KaynakID (kayit karti) vb.
+ * Mock simdilik ust filtreyi (lokasyon/donem) dikkate almaz; panel verisiyle ayni demo donemini kullanir.
+ */
+export const detayGetir = (istek) =>
+  new Promise((resolve, reject) => {
+    try {
+      const yanit = detayYanitiUret(istek);
+      setTimeout(() => resolve(yanit), 250);
+    } catch (hata) {
+      reject(hata);
+    }
+  });
