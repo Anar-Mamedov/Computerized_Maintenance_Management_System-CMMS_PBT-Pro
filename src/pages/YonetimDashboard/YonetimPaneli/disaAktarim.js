@@ -1,0 +1,46 @@
+// Panel verisinin CSV olarak indirilmesi ve yazdirilmasi.
+
+const csvHucresi = (deger) => {
+  const metin = deger === null || deger === undefined ? "" : String(deger);
+  return /[";\n]/.test(metin) ? `"${metin.replace(/"/g, '""')}"` : metin;
+};
+
+const htmlKacis = (deger) =>
+  String(deger ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+/** Basliklar ve satirlar (bicimlendirilmis metinler) noktali virgulle ayrilmis, Excel'in Turkce karakterleri tanidigi CSV olarak indirilir. */
+export const csvIndir = (dosyaAdi, basliklar, satirlar) => {
+  const icerik = [basliklar, ...satirlar].map((satir) => satir.map(csvHucresi).join(";")).join("\r\n");
+  const blob = new Blob([`\ufeff${icerik}`], { type: "text/csv;charset=utf-8" });
+  const baglanti = document.createElement("a");
+  baglanti.href = URL.createObjectURL(blob);
+  baglanti.download = `${dosyaAdi}.csv`;
+  baglanti.click();
+  URL.revokeObjectURL(baglanti.href);
+};
+
+/**
+ * Panel verisini baslik bilgileriyle birlikte yeni pencerede tablo olarak acip yazdirir.
+ * `bilgiler` baslik altindaki satirlardir (lokasyon, donem, rapor tarihi). Acilir pencere engelliyse false doner.
+ */
+export const yazdir = (baslik, bilgiler, basliklar, satirlar) => {
+  const pencere = window.open("", "_blank", "width=1200,height=900");
+  if (!pencere) return false;
+
+  const thead = basliklar.map((item) => `<th>${htmlKacis(item)}</th>`).join("");
+  const tbody = satirlar.map((satir) => `<tr>${satir.map((hucre) => `<td>${htmlKacis(hucre)}</td>`).join("")}</tr>`).join("");
+  pencere.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${htmlKacis(baslik)}</title>
+    <style>@page{size:A4 landscape;margin:12mm} body{margin:0;padding:20px;font-family:Arial,sans-serif;font-size:12px;color:#243243}
+    h1{font-size:18px;margin:0 0 6px} p{font-size:11px;color:#677584;margin:3px 0} header{margin-bottom:20px;border-bottom:1px solid #dce1e6;padding-bottom:12px}
+    table{width:100%;border-collapse:collapse} th,td{border:1px solid #dce1e6;padding:6px 8px;text-align:left} th{background:#eff3f6} tr{break-inside:avoid}</style>
+    </head><body><header><h1>${htmlKacis(baslik)}</h1>${bilgiler.map((bilgi) => `<p>${htmlKacis(bilgi)}</p>`).join("")}</header>
+    <table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table></body></html>`);
+  pencere.document.close();
+  pencere.focus();
+  pencere.print();
+  return true;
+};

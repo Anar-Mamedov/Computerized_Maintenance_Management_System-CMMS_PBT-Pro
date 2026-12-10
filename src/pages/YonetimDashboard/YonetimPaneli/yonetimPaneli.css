@@ -1,0 +1,162 @@
+/*
+ * O-MEGA Dashboard 2.0 (Yonetim paneli) tasarim tokenlari.
+ * Ekran Tailwind siniflariyla yazilir. Uygulamada html font-size 12px oldugu icin (src/index.css) Tailwind'in rem tabanli
+ * olculeri bu kapta 16px tabanli tasarimin piksel degerlerine sabitlenir; renkler `text-(--yp-on)` gibi degiskenlerle verilir.
+ * Modal, acilir menu ve acilir pencereler body'ye portal edildigi icin ayni tokenlar .yp-tokenlar sinifinda da tanimlidir.
+ */
+.yonetim-paneli,
+.yp-tokenlar {
+  --yp-on: #243243;
+  --yp-soluk: #677584;
+  --yp-cizgi: #dce1e6;
+  --yp-input: #d6dce3;
+  --yp-zemin: #f3f6f9;
+  --yp-muted: #eff3f6;
+  --yp-yuzey: #f8fafc;
+  --yp-ikincil: #ecf1f5;
+  --yp-vurgu: #e9f0f7;
+  --yp-marka: #f2671a;
+  --yp-marka-soft: #ffede3;
+  --yp-lacivert: #182432;
+  --yp-lacivert-on: #eff3f7;
+  --yp-basari: #1e8565;
+  --yp-basari-soft: #e1f6ed;
+  --yp-kritik: #c84646;
+  --yp-kritik-soft: #ffedeb;
+  --yp-uyari: #d58a17;
+  --yp-uyari-on: #472806;
+  --yp-uyari-soft: #fff1dc;
+  --yp-grafik-lacivert: #233c5a;
+  --yp-grafik-petrol: #298b95;
+  --yp-golge: 0 1px 2px 0 rgba(24, 36, 50, 0.04);
+
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --container-2xl: 672px;
+
+  color: var(--yp-on);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Kok kap kendi icinde kayar; dashboard rotasinda icerik alani kaydirma cubugu acmaz. */
+.yonetim-paneli {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--yp-zemin);
+}
+
+/*
+ * src/index.css'teki katmansiz normalize kurallari (h1 2em, button 100% / 1.15 ...) Tailwind'in katmanli
+ * siniflarini ezer. Bu kapta o ozellikler `revert-layer` ile katmanli stillere (Tailwind) birakilir.
+ */
+.yonetim-paneli :is(h1, h2, h3, h4, p, button, strong, small, label, table, th, td),
+.yp-tokenlar :is(h1, h2, h3, h4, p, button, strong, small, label) {
+  margin: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  line-height: revert-layer;
+  text-transform: revert-layer;
+}
+
+/* Bilesen siniflari Tailwind'in "components" katmaninda durur; ayni ogedeki yardimci siniflar bunlari ezebilir. */
+@layer components {
+  .yp-display {
+    font-family: Manrope, "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .yp-kart {
+    border: 1px solid var(--yp-cizgi);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: var(--yp-golge);
+  }
+
+  /* Cerceveli kucuk dugme (Yenile, filtre dugmeleri, rol secici). */
+  .yp-dugme {
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--yp-input);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    color: var(--yp-on);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .yp-dugme:hover {
+    background: var(--yp-vurgu);
+  }
+
+  .yp-dugme svg {
+    flex-shrink: 0;
+  }
+
+  .yp-dugme-birincil {
+    display: inline-flex;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--yp-marka);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    cursor: pointer;
+  }
+
+  .yp-dugme-birincil:hover {
+    background: color-mix(in srgb, var(--yp-marka) 90%, black);
+  }
+}
+
+/* Panel menusu ve acilir pencerelerde antd yazi tipini panelinkiyle esitler. */
+.yp-acilir .ant-dropdown-menu,
+.yp-acilir .ant-popover-inner {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.yp-acilir .ant-dropdown-menu-item,
+.yp-acilir .ant-dropdown-menu-submenu-title {
+  font-size: 12px;
+}
+
+.yp-acilir .ant-popover-inner {
+  padding: 0;
+}
+
+.yp-tarih-kutusu .ant-picker {
+  height: 32px;
+  font-size: 12px;
+}
