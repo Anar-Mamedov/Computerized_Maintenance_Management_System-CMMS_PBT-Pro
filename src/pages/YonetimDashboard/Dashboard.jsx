@@ -1,14 +1,7 @@
 import React from "react";
-import MainDashboard from "./MainDashboard.jsx";
-import { FormProvider, useForm } from "react-hook-form";
+import YonetimPaneli from "./YonetimPaneli/YonetimPaneli.jsx";
 
+/** Omega ana sayfa dashboard'u (O-MEGA Dashboard 2.0). */
 export default function Dashboard() {
-  const formMethods = useForm();
-  return (
-    <FormProvider {...formMethods}>
-      <div style={{ height: "100%", minHeight: 0 }}>
-        <MainDashboard />
-      </div>
-    </FormProvider>
-  );
+  return <YonetimPaneli />;
 }
