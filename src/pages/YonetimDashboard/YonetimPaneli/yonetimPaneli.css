@@ -32,17 +32,11 @@
 
   --spacing: 4px;
   --text-xs: 12px;
-  --text-xs--line-height: 16px;
   --text-sm: 14px;
-  --text-sm--line-height: 20px;
   --text-base: 16px;
-  --text-base--line-height: 24px;
   --text-lg: 18px;
-  --text-lg--line-height: 28px;
   --text-xl: 20px;
-  --text-xl--line-height: 28px;
   --text-2xl: 24px;
-  --text-2xl--line-height: 32px;
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -106,6 +100,14 @@
   min-height: 0;
   flex: 1;
   flex-direction: column;
+}
+
+/* Tasarimda baslik etiketleri (h1-h4) gosterim yazi tipini kullanir; yardimci siniflar bunu ezebilir. */
+@layer base {
+  .yonetim-paneli :is(h1, h2, h3, h4),
+  .yp-tokenlar :is(h1, h2, h3, h4) {
+    font-family: Manrope, "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  }
 }
 
 /* Bilesen siniflari Tailwind'in "components" katmaninda durur; ayni ogedeki yardimci siniflar bunlari ezebilir. */
