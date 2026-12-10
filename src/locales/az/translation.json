@@ -2528,5 +2528,15 @@
   "yonetimPaneli.detay.kart.acikDurusHesabi": "Açıq dayanma; hesab anı: {{an}}.",
   "yonetimPaneli.detay.kart.iliskiliIsEmriDugmesi": "Əlaqəli iş sifarişi · {{no}}",
   "yonetimPaneli.detay.kart.ekipmanKartiDugmesi": "Avadanlıq kartı · {{kod}}",
-  "yonetimPaneli.detay.kart.durusNotu3": "Forma sahələri əsas götürülüb; layihə məlumatı və təsdiqlənməmiş tab sahələri üçün məlumat fərz edilmir. Üst-üstə düşmələr avadanlıq üzrə təkrarsızlaşdırılır; qeyd əsaslı cəm ayrıca qalır."
+  "yonetimPaneli.detay.kart.durusNotu3": "Forma sahələri əsas götürülüb; layihə məlumatı və təsdiqlənməmiş tab sahələri üçün məlumat fərz edilmir. Üst-üstə düşmələr avadanlıq üzrə təkrarsızlaşdırılır; qeyd əsaslı cəm ayrıca qalır.",
+  "yonetimPaneli.ekipman.ipucu.calisma": "{{kod}} sayğac və iş hərəkətlərini aç",
+  "yonetimPaneli.ekipman.ipucu.yakit": "{{kod}} yanacaq hərəkətlərini aç",
+  "yonetimPaneli.ekipman.ipucu.bakimOnarim": "{{kod}} iş sifarişlərini və təmir xərclərini aç",
+  "yonetimPaneli.ekipman.ipucu.malzeme": "{{kod}} istifadə olunan materiallar siyahısını aç",
+  "yonetimPaneli.ekipman.ipucu.lastik": "{{kod}} şin xərclərini aç",
+  "yonetimPaneli.ekipman.ipucu.toplam": "{{kod}} bütün xərc bölgüsünü aç",
+  "yonetimPaneli.ekipman.tumunuIncele": "Bütün avadanlıqlara bax →",
+  "yonetimPaneli.grup.ipucu.ekipmanlar": "{{grup}} avadanlıq siyahısını aç",
+  "yonetimPaneli.grup.ipucu.hareketler": "{{grup}} xərc hərəkətlərini aç",
+  "yonetimPaneli.grup.ipucu.pay": "{{grup}} xərc payı detalları"
 }

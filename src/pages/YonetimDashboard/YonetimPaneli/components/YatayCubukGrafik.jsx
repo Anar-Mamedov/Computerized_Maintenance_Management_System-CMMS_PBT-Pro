@@ -22,10 +22,11 @@ Ipucu.propTypes = {
   active: PropTypes.bool,
   payload: PropTypes.array,
   ipucuSatirlari: PropTypes.func.isRequired,
+  onCubukTikla: PropTypes.func,
 };
 
-/** Ariza ve durus analizlerindeki yatay cubuk grafik. `veri` elemanlari { etiket, deger, ... } bicimindedir. */
-export default function YatayCubukGrafik({ veri, renk, ipucuSatirlari }) {
+/** Ariza ve durus analizlerindeki yatay cubuk grafik. `veri` elemanlari { etiket, deger, ... } bicimindedir; cubuga tiklaninca `onCubukTikla(satir)`. */
+export default function YatayCubukGrafik({ veri, renk, ipucuSatirlari, onCubukTikla }) {
   const { i18n } = useTranslation();
 
   return (
@@ -36,7 +37,14 @@ export default function YatayCubukGrafik({ veri, renk, ipucuSatirlari }) {
           <XAxis type="number" allowDecimals={false} tickFormatter={(deger) => sayi(deger, i18n.language)} tick={{ fontSize: 10, fill: RENKLER.soluk }} />
           <YAxis dataKey="etiket" type="category" width={130} tick={{ fontSize: 10, fill: RENKLER.soluk }} tickLine={false} axisLine={false} />
           <Tooltip content={<Ipucu ipucuSatirlari={ipucuSatirlari} />} cursor={{ fill: RENKLER.zemin, opacity: 0.55 }} />
-          <Bar dataKey="deger" fill={renk} radius={[0, 3, 3, 0]} isAnimationActive={false} />
+          <Bar
+            dataKey="deger"
+            fill={renk}
+            radius={[0, 3, 3, 0]}
+            isAnimationActive={false}
+            cursor={onCubukTikla ? "pointer" : undefined}
+            onClick={onCubukTikla ? (cubuk) => cubuk?.payload && onCubukTikla(cubuk.payload) : undefined}
+          />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -52,4 +60,5 @@ YatayCubukGrafik.propTypes = {
   ).isRequired,
   renk: PropTypes.string.isRequired,
   ipucuSatirlari: PropTypes.func.isRequired,
+  onCubukTikla: PropTypes.func,
 };

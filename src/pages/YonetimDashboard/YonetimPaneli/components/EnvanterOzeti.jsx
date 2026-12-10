@@ -4,11 +4,15 @@ import { useTranslation } from "react-i18next";
 import { sayi, yuzde } from "../formatlayicilar";
 import { ENVANTER_DIGER_RENGI, ENVANTER_RENKLERI } from "../tema";
 import Panel from "./Panel";
+import { useDetay } from "./detay/DetayYoneticisi";
+import { baslik, seviye } from "./detay/detayOrtak";
 
 /** Ekipman tiplerine gore adet ve pay ozeti; "Diger" satiri kalan tiplerin toplamidir. */
 export default function EnvanterOzeti({ veri }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
+  const { detayAc } = useDetay();
+  const tipListesi = (tip) => detayAc(seviye("ekipmanListesi", baslik("envanterTipi", { tip: tip.baslik }), tip.Diger ? { DigerTipler: true } : { TipAdi: tip.TipAdi }));
   const tipler = veri.Tipler.map((tip, index) => ({
     ...tip,
     anahtar: `tip-${index}`,
@@ -36,9 +40,11 @@ export default function EnvanterOzeti({ veri }) {
       </div>
       <div className="mb-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-full bg-(--yp-muted)">
         {tipler.map((tip) => (
-          <span
+          <button
             key={tip.anahtar}
-            className="h-full min-w-0"
+            type="button"
+            onClick={() => tipListesi(tip)}
+            className="h-full min-w-0 cursor-pointer transition-opacity hover:opacity-80"
             style={{ width: `${tip.Oran}%`, background: tip.renk }}
             title={`${tip.baslik}: ${sayi(tip.Adet, dil)} (${yuzde(tip.Oran, dil)})`}
           />
@@ -46,7 +52,12 @@ export default function EnvanterOzeti({ veri }) {
       </div>
       <div className="grid grid-cols-1 gap-2">
         {tipler.map((tip) => (
-          <div key={tip.anahtar} className="flex w-full items-center justify-between rounded-md border border-(--yp-cizgi)/70 bg-(--yp-yuzey) px-3 py-2.5 text-xs">
+          <button
+            key={tip.anahtar}
+            type="button"
+            onClick={() => tipListesi(tip)}
+            className="group flex w-full cursor-pointer items-center justify-between rounded-md border border-(--yp-cizgi)/70 bg-(--yp-yuzey) px-3 py-2.5 text-xs font-medium whitespace-nowrap transition-colors hover:border-(--yp-marka)/50 hover:bg-(--yp-marka-soft)/40"
+          >
             <span className="flex min-w-0 items-center gap-2">
               <span className="h-2 w-2 shrink-0 rounded-xs" style={{ background: tip.renk }} />
               <span className="truncate font-medium text-(--yp-on)">{tip.baslik}</span>
@@ -55,7 +66,7 @@ export default function EnvanterOzeti({ veri }) {
               <strong className="text-(--yp-on)">{sayi(tip.Adet, dil)}</strong>
               <span className="ml-1 text-[11px] text-(--yp-soluk)">({yuzde(tip.Oran, dil)})</span>
             </span>
-          </div>
+          </button>
         ))}
       </div>
     </Panel>

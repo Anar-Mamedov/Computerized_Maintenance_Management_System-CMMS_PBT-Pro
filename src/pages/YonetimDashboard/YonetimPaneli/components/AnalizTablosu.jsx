@@ -1,7 +1,8 @@
 import React from "react";
 import PropTypes from "prop-types";
+import { ANALIZ_DUGMESI } from "./AnalizOzeti";
 
-/** Ariza ve durus analizlerinin alt tablosu; `kolonlar` { baslik, deger(satir) } listesidir. */
+/** Ariza ve durus analizlerinin alt tablosu; `kolonlar` { baslik, deger(satir), tikla(satir) } listesidir. */
 export default function AnalizTablosu({ kolonlar, satirlar }) {
   return (
     <div className="overflow-x-auto">
@@ -20,7 +21,13 @@ export default function AnalizTablosu({ kolonlar, satirlar }) {
             <tr key={satir.anahtar} className="border-b border-(--yp-cizgi)/50">
               {kolonlar.map((kolon) => (
                 <td key={kolon.baslik} className="py-1 pr-3">
-                  <span className="inline-flex min-h-7 items-center text-xs font-semibold text-(--yp-on)">{kolon.deger(satir)}</span>
+                  {kolon.tikla ? (
+                    <button type="button" aria-label={`${kolon.baslik} — ${satir.etiket}`} onClick={() => kolon.tikla(satir)} className={ANALIZ_DUGMESI}>
+                      {kolon.deger(satir)}
+                    </button>
+                  ) : (
+                    <span className="inline-flex min-h-7 items-center text-xs font-semibold text-(--yp-on)">{kolon.deger(satir)}</span>
+                  )}
                 </td>
               ))}
             </tr>
@@ -32,6 +39,6 @@ export default function AnalizTablosu({ kolonlar, satirlar }) {
 }
 
 AnalizTablosu.propTypes = {
-  kolonlar: PropTypes.arrayOf(PropTypes.shape({ baslik: PropTypes.string.isRequired, deger: PropTypes.func.isRequired })).isRequired,
+  kolonlar: PropTypes.arrayOf(PropTypes.shape({ baslik: PropTypes.string.isRequired, deger: PropTypes.func.isRequired, tikla: PropTypes.func })).isRequired,
   satirlar: PropTypes.arrayOf(PropTypes.shape({ anahtar: PropTypes.string.isRequired })).isRequired,
 };

@@ -3212,5 +3212,15 @@
   "yonetimPaneli.detay.kart.acikDurusHesabi": "Açık duruş; hesap anı: {{an}}.",
   "yonetimPaneli.detay.kart.iliskiliIsEmriDugmesi": "İlişkili İş Emri · {{no}}",
   "yonetimPaneli.detay.kart.ekipmanKartiDugmesi": "Ekipman Kartı · {{kod}}",
-  "yonetimPaneli.detay.kart.durusNotu3": "Form alanları temel alınmıştır; proje bilgisi ve doğrulanmamış sekme alanları için veri varsayılmaz. Çakışmalar ekipman bazında tekilleştirilir; kayıt bazlı toplam ayrı kalır."
+  "yonetimPaneli.detay.kart.durusNotu3": "Form alanları temel alınmıştır; proje bilgisi ve doğrulanmamış sekme alanları için veri varsayılmaz. Çakışmalar ekipman bazında tekilleştirilir; kayıt bazlı toplam ayrı kalır.",
+  "yonetimPaneli.ekipman.ipucu.calisma": "{{kod}} sayaç ve çalışma hareketlerini aç",
+  "yonetimPaneli.ekipman.ipucu.yakit": "{{kod}} yakıt hareketlerini aç",
+  "yonetimPaneli.ekipman.ipucu.bakimOnarim": "{{kod}} iş emirleri ve bakım giderlerini aç",
+  "yonetimPaneli.ekipman.ipucu.malzeme": "{{kod}} kullanılan malzemeler listesini aç",
+  "yonetimPaneli.ekipman.ipucu.lastik": "{{kod}} lastik giderlerini aç",
+  "yonetimPaneli.ekipman.ipucu.toplam": "{{kod}} tüm maliyet kırılımını aç",
+  "yonetimPaneli.ekipman.tumunuIncele": "Tüm Ekipmanları İncele →",
+  "yonetimPaneli.grup.ipucu.ekipmanlar": "{{grup}} ekipman listesini aç",
+  "yonetimPaneli.grup.ipucu.hareketler": "{{grup}} maliyet hareketlerini aç",
+  "yonetimPaneli.grup.ipucu.pay": "{{grup}} gider payı detayları"
 }

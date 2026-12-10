@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import { LuAlertCircle, LuClock, LuFuel, LuGauge, LuInfo, LuTruck, LuUsers, LuWallet } from "react-icons/lu";
+import { LuAlertCircle, LuChevronRight, LuClock, LuFuel, LuGauge, LuInfo, LuTruck, LuUsers, LuWallet } from "react-icons/lu";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { isaretliSayi, sayi, tutar, yuzde } from "../formatlayicilar";
 import DegisimRozeti from "./DegisimRozeti";
 import PanelBilgisi from "./PanelBilgisi";
+import { useDetay } from "./detay/DetayYoneticisi";
+import { baslik, seviye } from "./detay/detayOrtak";
 
 function KpiKarti({ ikon: Ikon, baslik, onBilgi, children, alt }) {
   const { t } = useTranslation();
@@ -41,17 +43,42 @@ KpiKarti.propTypes = {
 };
 
 const DEGER_SINIFI = "yp-display text-xl 2xl:text-2xl font-extrabold tracking-tight text-(--yp-on) tabular-nums whitespace-nowrap";
+const ODAK_SINIFI = "focus-visible:ring-2 focus-visible:ring-(--yp-marka) focus-visible:outline-none";
 
-function AktifKutu({ ikon: Ikon, baslik, deger, altMetin }) {
+/** Kartin ana degeri; tiklaninca ilgili detay acilir. `sag` verilmezse ok ikonu gosterilir. */
+function DegerDugmesi({ deger, onClick, sag, children }) {
   return (
-    <div className="min-w-0 rounded-md border border-(--yp-cizgi)/80 bg-(--yp-yuzey) px-2 py-1.5">
+    <button type="button" onClick={onClick} className={`group mt-1.5 mb-2 cursor-pointer rounded-sm text-left ${ODAK_SINIFI}`}>
+      <div className="flex items-baseline justify-between gap-1">
+        <span className={`${DEGER_SINIFI} transition-colors group-hover:text-(--yp-marka)`}>{deger}</span>
+        {sag ?? <LuChevronRight size={16} className="shrink-0 text-(--yp-soluk)/50 transition-all group-hover:translate-x-0.5 group-hover:text-(--yp-marka)" />}
+      </div>
+      {children}
+    </button>
+  );
+}
+
+DegerDugmesi.propTypes = {
+  deger: PropTypes.string.isRequired,
+  onClick: PropTypes.func.isRequired,
+  sag: PropTypes.node,
+  children: PropTypes.node,
+};
+
+function AktifKutu({ ikon: Ikon, baslik: kutuBasligi, deger, altMetin, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group min-w-0 cursor-pointer rounded-md border border-(--yp-cizgi)/80 bg-(--yp-yuzey) px-2 py-1.5 text-left transition-colors hover:border-(--yp-marka)/50 hover:bg-(--yp-marka-soft)/45 ${ODAK_SINIFI}`}
+    >
       <div className="flex items-center gap-1 text-[11px] text-(--yp-soluk)">
         <Ikon size={12} className="shrink-0 text-(--yp-marka)" />
-        <span className="truncate">{baslik}</span>
+        <span className="truncate">{kutuBasligi}</span>
       </div>
-      <div className="yp-display mt-0.5 text-lg font-extrabold text-(--yp-on) tabular-nums 2xl:text-xl">{deger}</div>
+      <div className="yp-display mt-0.5 text-lg font-extrabold text-(--yp-on) tabular-nums group-hover:text-(--yp-marka) 2xl:text-xl">{deger}</div>
       <div className="truncate text-[10px] text-(--yp-soluk)">{altMetin}</div>
-    </div>
+    </button>
   );
 }
 
@@ -60,6 +87,7 @@ AktifKutu.propTypes = {
   baslik: PropTypes.string.isRequired,
   deger: PropTypes.string.isRequired,
   altMetin: PropTypes.string.isRequired,
+  onClick: PropTypes.func.isRequired,
 };
 
 /** Ust siradaki bes ozet kart: operasyonel gider, yakit, calisma suresi, aktif ekipman/personel ve kullanim orani. */
@@ -68,6 +96,11 @@ export default function KpiKartlari({ kpi }) {
   const dil = i18n.language;
   const paraBirimi = useParaBirimi();
   const [bilgi, setBilgi] = useState(null);
+  const { detayAc } = useDetay();
+  const ac =
+    (tur, anahtar, istek = {}) =>
+    () =>
+      detayAc(seviye(tur, baslik(anahtar), istek, baslik(`${anahtar}Alt`)));
   const { OperasyonelGider, YakitTuketimi, CalismaSuresi, AktifEkipman, AktifPersonel, KullanimOrani } = kpi;
   const bilgiAc = (kod, baslik) => () => setBilgi({ kod, baslik });
 
@@ -79,10 +112,9 @@ export default function KpiKartlari({ kpi }) {
         onBilgi={bilgiAc("kpiOperasyonelGider", t("yonetimPaneli.kpi.operasyonelGider"))}
         alt={<DegisimRozeti degisimYuzde={OperasyonelGider.DegisimYuzde} artisKotu />}
       >
-        <div className="mt-1.5 mb-2">
-          <span className={DEGER_SINIFI}>{tutar(OperasyonelGider.Toplam, dil, paraBirimi)}</span>
+        <DegerDugmesi deger={tutar(OperasyonelGider.Toplam, dil, paraBirimi)} onClick={ac("maliyetKategorileri", "kpiOperasyonelGider")}>
           <p className="mt-0.5 min-h-4 text-[11px] text-(--yp-soluk)">{t("yonetimPaneli.kpi.operasyonelGiderAciklama")}</p>
-        </div>
+        </DegerDugmesi>
       </KpiKarti>
 
       <KpiKarti
@@ -91,10 +123,9 @@ export default function KpiKartlari({ kpi }) {
         onBilgi={bilgiAc("kpiYakit", t("yonetimPaneli.kpi.yakitTuketimi"))}
         alt={<DegisimRozeti degisimYuzde={YakitTuketimi.DegisimYuzde} artisKotu />}
       >
-        <div className="mt-1.5 mb-2">
-          <span className={DEGER_SINIFI}>{t("yonetimPaneli.litreDegeri", { deger: sayi(YakitTuketimi.Litre, dil) })}</span>
+        <DegerDugmesi deger={t("yonetimPaneli.litreDegeri", { deger: sayi(YakitTuketimi.Litre, dil) })} onClick={ac("yakitHareketleri", "kpiYakit")}>
           <p className="mt-0.5 min-h-4 text-[11px] text-(--yp-soluk)">{t("yonetimPaneli.kpi.yakitTuketimiAciklama", { adet: sayi(YakitTuketimi.IkmalSayisi, dil) })}</p>
-        </div>
+        </DegerDugmesi>
       </KpiKarti>
 
       <KpiKarti
@@ -103,8 +134,7 @@ export default function KpiKartlari({ kpi }) {
         onBilgi={bilgiAc("kpiCalismaSuresi", t("yonetimPaneli.kpi.calismaSuresi"))}
         alt={<DegisimRozeti degisimYuzde={CalismaSuresi.DegisimYuzde} />}
       >
-        <div className="mt-1.5 mb-2">
-          <span className={DEGER_SINIFI}>{t("yonetimPaneli.saatDegeri", { deger: sayi(CalismaSuresi.Saat, dil) })}</span>
+        <DegerDugmesi deger={t("yonetimPaneli.saatDegeri", { deger: sayi(CalismaSuresi.Saat, dil) })} onClick={ac("sayacHareketleri", "kpiCalisma")}>
           <p className="mt-0.5 flex min-h-4 items-center gap-1 text-[11px] text-(--yp-soluk)">
             <span>{t("yonetimPaneli.kpi.calismaSuresiAciklama", { adet: sayi(CalismaSuresi.SaatSayacliEkipman, dil) })}</span>
             {CalismaSuresi.KmBazliHaric > 0 && (
@@ -116,7 +146,7 @@ export default function KpiKartlari({ kpi }) {
               </span>
             )}
           </p>
-        </div>
+        </DegerDugmesi>
       </KpiKarti>
 
       <KpiKarti
@@ -130,12 +160,14 @@ export default function KpiKartlari({ kpi }) {
             baslik={t("yonetimPaneli.kpi.ekipman")}
             deger={sayi(AktifEkipman.Aktif, dil)}
             altMetin={t("yonetimPaneli.kpi.calisiyor", { adet: sayi(AktifEkipman.Calisan, dil) })}
+            onClick={ac("ekipmanListesi", "aktifEkipman", { SadeceAktif: true })}
           />
           <AktifKutu
             ikon={LuUsers}
             baslik={t("yonetimPaneli.kpi.personel")}
             deger={sayi(AktifPersonel.Aktif, dil)}
             altMetin={t("yonetimPaneli.kpi.gorevde", { adet: sayi(AktifPersonel.Gorevde, dil) })}
+            onClick={ac("personelListesi", "aktifPersonel")}
           />
         </div>
       </KpiKarti>
@@ -145,15 +177,23 @@ export default function KpiKartlari({ kpi }) {
         baslik={t("yonetimPaneli.kpi.kullanimOrani")}
         onBilgi={bilgiAc("kpiKullanim", t("yonetimPaneli.kpi.kullanimOrani"))}
         alt={
-          <div className="-mx-1.5 flex w-full items-center justify-between rounded-sm px-1.5 py-1 text-xs">
-            <span className="text-(--yp-soluk)">{t("yonetimPaneli.bostaAtil")}</span>
-            <span className="font-semibold text-(--yp-uyari-on) tabular-nums">{t("yonetimPaneli.ekipmanDegeri", { deger: sayi(KullanimOrani.AtilEkipman, dil) })}</span>
-          </div>
+          <button
+            type="button"
+            onClick={ac("atilEkipmanlar", "atilEkipmanlar")}
+            className="group -mx-1.5 flex w-full cursor-pointer items-center justify-between rounded-sm px-1.5 py-1 text-xs transition-colors hover:bg-(--yp-uyari-soft)"
+          >
+            <span className="text-(--yp-soluk) group-hover:text-(--yp-uyari-on)">{t("yonetimPaneli.bostaAtil")}</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-(--yp-uyari-on) tabular-nums">
+              {t("yonetimPaneli.ekipmanDegeri", { deger: sayi(KullanimOrani.AtilEkipman, dil) })}
+              <LuChevronRight size={14} />
+            </span>
+          </button>
         }
       >
-        <div className="mt-1.5 mb-2">
-          <div className="flex items-baseline justify-between gap-1">
-            <span className={DEGER_SINIFI}>{yuzde(KullanimOrani.Oran, dil)}</span>
+        <DegerDugmesi
+          deger={yuzde(KullanimOrani.Oran, dil)}
+          onClick={ac("kullanimAnalizi", "kullanimAnalizi")}
+          sag={
             <span
               className={`rounded-sm px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${
                 KullanimOrani.DegisimPuan >= 0 ? "bg-(--yp-basari-soft) text-(--yp-basari)" : "bg-(--yp-kritik-soft) text-(--yp-kritik)"
@@ -161,9 +201,10 @@ export default function KpiKartlari({ kpi }) {
             >
               {t("yonetimPaneli.puanDegeri", { deger: isaretliSayi(KullanimOrani.DegisimPuan, dil) })}
             </span>
-          </div>
+          }
+        >
           <p className="mt-0.5 min-h-4 text-[11px] text-(--yp-soluk)">{t("yonetimPaneli.kpi.kullanimOraniAciklama", { adet: sayi(KullanimOrani.IzlenebilirEkipman, dil) })}</p>
-        </div>
+        </DegerDugmesi>
       </KpiKarti>
 
       {bilgi && <PanelBilgisi acik baslik={bilgi.baslik} bilgiKodu={bilgi.kod} onKapat={() => setBilgi(null)} />}

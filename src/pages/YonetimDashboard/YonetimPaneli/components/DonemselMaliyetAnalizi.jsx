@@ -13,6 +13,8 @@ import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { isaretliYuzde, kisaTutar, tutar } from "../formatlayicilar";
 import { MALIYET_KATEGORILERI, RENKLER } from "../tema";
 import Panel from "./Panel";
+import { useDetay } from "./detay/DetayYoneticisi";
+import { baslik, kategoriAdi, seviye } from "./detay/detayOrtak";
 
 const TUM_ALANLAR = MALIYET_KATEGORILERI.map((kategori) => kategori.alan);
 
@@ -84,6 +86,25 @@ export default function DonemselMaliyetAnalizi({ veri, yilYukleniyor, onYilDegis
   const paraBirimi = useParaBirimi();
   const [gorunurler, setGorunurler] = useState(TUM_ALANLAR);
   const filtreli = gorunurler.length < TUM_ALANLAR.length;
+  const { detayAc } = useDetay();
+
+  /** Cubuk dilimine tiklaninca o ayin o kategorideki maliyet hareketleri acilir. */
+  const ayDetayi = (ay, alan) => {
+    if (!ay?.VeriVar) return;
+    const ilkGun = dayjs(`${veri.Yil}-${String(ay.Ay).padStart(2, "0")}-01`);
+    const kategori = alan.charAt(0).toLowerCase() + alan.slice(1);
+    detayAc(
+      seviye(
+        "maliyetHareketleri",
+        baslik("donemKategori", { ay: ay.etiket, yil: veri.Yil, kategori: kategoriAdi(kategori) }),
+        {
+          Kategori: kategori,
+          DonemOverride: { Baslangic: ilkGun.format("YYYY-MM-DD"), Bitis: ilkGun.endOf("month").format("YYYY-MM-DD"), Etiket: `${ay.etiket} ${veri.Yil}` },
+        },
+        baslik("donemAralik", { baslangic: ilkGun.format("L"), bitis: ilkGun.endOf("month").format("L") })
+      )
+    );
+  };
 
   const grafikVerisi = useMemo(
     () =>
@@ -192,7 +213,16 @@ export default function DonemselMaliyetAnalizi({ veri, yilYukleniyor, onYilDegis
                 <YAxis tickFormatter={(deger) => kisaTutar(deger, dil, paraBirimi, t)} tick={{ fontSize: 11, fill: RENKLER.soluk }} axisLine={false} tickLine={false} width={74} />
                 <Tooltip content={<GrafikIpucu gorunurler={gorunurler} />} cursor={{ fill: RENKLER.zemin, opacity: 0.55 }} />
                 {MALIYET_KATEGORILERI.filter((kategori) => gorunurler.includes(kategori.alan)).map((kategori) => (
-                  <Bar key={kategori.alan} dataKey={kategori.alan} stackId="maliyet" fill={kategori.renk} name={t(kategori.etiket)} isAnimationActive={false} />
+                  <Bar
+                    key={kategori.alan}
+                    dataKey={kategori.alan}
+                    stackId="maliyet"
+                    fill={kategori.renk}
+                    name={t(kategori.etiket)}
+                    isAnimationActive={false}
+                    cursor="pointer"
+                    onClick={(cubuk) => ayDetayi(cubuk?.payload, kategori.alan)}
+                  />
                 ))}
               </BarChart>
             </ResponsiveContainer>

@@ -78,6 +78,28 @@
   text-transform: revert-layer;
 }
 
+/*
+ * Detay penceresine inilen tiklanabilir hucre. Katmansiz tutulur: uzerine gelince metin rengi, ayni ogedeki
+ * yardimci renk sinifini (text-...) ezer.
+ */
+.yp-hucre {
+  cursor: pointer;
+  border-radius: 4px;
+  transition:
+    background-color 0.14s,
+    color 0.14s;
+}
+
+.yp-hucre:hover {
+  background-color: var(--yp-marka-soft);
+  color: var(--yp-marka);
+}
+
+.yp-hucre:focus-visible {
+  outline: 2px solid var(--yp-marka);
+  outline-offset: 1px;
+}
+
 /* Detay penceresinde yukleniyor sarmalayicisi icerigin yuksekligini tabloya kadar tasir. */
 .yp-detay-spin > .ant-spin-container {
   display: flex;

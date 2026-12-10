@@ -1,12 +1,14 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import { LuRotateCcw } from "react-icons/lu";
+import { LuChevronRight, LuRotateCcw } from "react-icons/lu";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { degisimYonu, isaretliYuzde, sayi, tutar, yuzde } from "../formatlayicilar";
 import useSiralama from "../useSiralama";
 import Panel from "./Panel";
 import SiraliBaslik from "./SiraliBaslik";
+import { useDetay } from "./detay/DetayYoneticisi";
+import { baslik, kategoriAdi, seviye } from "./detay/detayOrtak";
 
 const DEGISIM_TONLARI = {
   artis: "bg-(--yp-uyari-soft) text-(--yp-uyari-on)",
@@ -23,14 +25,39 @@ export default function LokasyonPerformansi({ veri }) {
   const { Toplam } = veri;
   const para = (deger) => tutar(deger, dil, paraBirimi);
   const saat = (deger) => t("yonetimPaneli.saatDegeri", { deger: sayi(deger, dil) });
+  const { detayAc } = useDetay();
+
+  // Lokasyon satirindan acilan detaylar; istek seviyenin lokasyon kapsamini tasir.
+  const ekipmanlar = (satir, anahtar) => seviye("ekipmanListesi", baslik(anahtar, { lokasyon: satir.LokasyonAdi }), { LokasyonID: satir.LokasyonID, SadeceAktif: true });
+  const kategoriHareketleri = (tur, kategori) => (satir) =>
+    seviye(tur, baslik("lokasyonKategori", { lokasyon: satir.LokasyonAdi, kategori: kategoriAdi(kategori) }), { LokasyonID: satir.LokasyonID, Kategori: kategori });
+  const maliyetKirilimi = (satir) => seviye("maliyetKategorileri", baslik("lokasyonMaliyet", { lokasyon: satir.LokasyonAdi }), { LokasyonID: satir.LokasyonID });
 
   const kolonlar = [
-    { alan: "EkipmanSayisi", etiket: t("yonetimPaneli.lokasyon.ekipman"), bicim: (d) => sayi(d, dil), sinif: "font-medium" },
-    { alan: "CalismaSaati", etiket: t("yonetimPaneli.lokasyon.calismaSuresi"), bicim: saat, sinif: "whitespace-nowrap" },
-    { alan: "YakitGideri", etiket: t("yonetimPaneli.lokasyon.yakitGideri"), bicim: para, sinif: "whitespace-nowrap" },
-    { alan: "BakimOnarimGideri", etiket: t("yonetimPaneli.kategori.bakimOnarim"), bicim: para, sinif: "whitespace-nowrap" },
-    { alan: "MalzemeGideri", etiket: t("yonetimPaneli.kategori.malzeme"), bicim: para, sinif: "whitespace-nowrap" },
-    { alan: "ToplamGider", etiket: t("yonetimPaneli.lokasyon.toplamGider"), bicim: para, sinif: "font-bold whitespace-nowrap" },
+    {
+      alan: "EkipmanSayisi",
+      etiket: t("yonetimPaneli.lokasyon.ekipman"),
+      bicim: (d) => sayi(d, dil),
+      sinif: "font-medium",
+      detay: (satir) => ekipmanlar(satir, "lokasyonEkipmanlari"),
+    },
+    {
+      alan: "CalismaSaati",
+      etiket: t("yonetimPaneli.lokasyon.calismaSuresi"),
+      bicim: saat,
+      sinif: "whitespace-nowrap",
+      detay: (satir) => seviye("sayacHareketleri", baslik("lokasyonCalisma", { lokasyon: satir.LokasyonAdi }), { LokasyonID: satir.LokasyonID }),
+    },
+    { alan: "YakitGideri", etiket: t("yonetimPaneli.lokasyon.yakitGideri"), bicim: para, sinif: "whitespace-nowrap", detay: kategoriHareketleri("yakitHareketleri", "yakit") },
+    {
+      alan: "BakimOnarimGideri",
+      etiket: t("yonetimPaneli.kategori.bakimOnarim"),
+      bicim: para,
+      sinif: "whitespace-nowrap",
+      detay: kategoriHareketleri("isEmirleri", "bakimOnarim"),
+    },
+    { alan: "MalzemeGideri", etiket: t("yonetimPaneli.kategori.malzeme"), bicim: para, sinif: "whitespace-nowrap", detay: kategoriHareketleri("malzemeHareketleri", "malzeme") },
+    { alan: "ToplamGider", etiket: t("yonetimPaneli.lokasyon.toplamGider"), bicim: para, sinif: "font-bold whitespace-nowrap", detay: maliyetKirilimi },
   ];
 
   const aktarim = () => ({
@@ -76,22 +103,42 @@ export default function LokasyonPerformansi({ veri }) {
               return (
                 <tr key={satir.LokasyonID} className="hover:bg-(--yp-yuzey)">
                   <td className="sticky left-0 z-10 bg-white py-2.5 pr-3">
-                    <span className="-ml-1.5 inline-flex px-1.5 py-0.5 font-semibold text-(--yp-on)">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        detayAc(
+                          seviye(
+                            "maliyetKategorileri",
+                            baslik("lokasyonDetayi", { lokasyon: satir.LokasyonAdi }),
+                            { LokasyonID: satir.LokasyonID },
+                            baslik("lokasyonDetayiAlt", { adet: sayi(satir.EkipmanSayisi, dil), tutar: para(satir.ToplamGider) })
+                          )
+                        )
+                      }
+                      className="yp-hucre -ml-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 text-left font-semibold text-(--yp-on)"
+                    >
                       <span className="max-w-[185px] truncate">{satir.LokasyonAdi}</span>
-                    </span>
+                      <LuChevronRight size={12} className="shrink-0 opacity-50" />
+                    </button>
                   </td>
                   {kolonlar.map((kolon) => (
                     <td key={kolon.alan} className="px-2 py-2.5 text-right tabular-nums">
-                      <span className={`px-1.5 py-0.5 text-(--yp-on) ${kolon.sinif}`}>{kolon.bicim(satir[kolon.alan])}</span>
+                      <button type="button" onClick={() => detayAc(kolon.detay(satir))} className={`yp-hucre px-1.5 py-0.5 text-(--yp-on) ${kolon.sinif}`}>
+                        {kolon.bicim(satir[kolon.alan])}
+                      </button>
                     </td>
                   ))}
                   <td className="px-2 py-2.5 text-right tabular-nums">
-                    <span className="inline-flex w-full items-center justify-end gap-2 px-1.5 py-0.5">
+                    <button
+                      type="button"
+                      onClick={() => detayAc(ekipmanlar(satir, "lokasyonKullanim"))}
+                      className="yp-hucre inline-flex w-full items-center justify-end gap-2 px-1.5 py-0.5"
+                    >
                       <span className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-(--yp-muted) sm:block">
                         <span className="block h-full rounded-full bg-(--yp-basari)" style={{ width: `${Math.min(100, satir.KullanimOrani)}%` }} />
                       </span>
                       <span className="font-medium text-(--yp-on)">{yuzde(satir.KullanimOrani, dil)}</span>
-                    </span>
+                    </button>
                   </td>
                   <td className="py-2.5 pl-2 text-right tabular-nums">
                     {yon ? (

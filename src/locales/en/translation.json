@@ -2612,5 +2612,15 @@
   "yonetimPaneli.detay.kart.acikDurusHesabi": "Open downtime; calculated at: {{an}}.",
   "yonetimPaneli.detay.kart.iliskiliIsEmriDugmesi": "Linked Work Order · {{no}}",
   "yonetimPaneli.detay.kart.ekipmanKartiDugmesi": "Equipment Card · {{kod}}",
-  "yonetimPaneli.detay.kart.durusNotu3": "Based on form fields; no data is assumed for project information and unverified tab fields. Overlaps are deduplicated per equipment; the record-based total stays separate."
+  "yonetimPaneli.detay.kart.durusNotu3": "Based on form fields; no data is assumed for project information and unverified tab fields. Overlaps are deduplicated per equipment; the record-based total stays separate.",
+  "yonetimPaneli.ekipman.ipucu.calisma": "Open {{kod}} meter and working movements",
+  "yonetimPaneli.ekipman.ipucu.yakit": "Open {{kod}} fuel movements",
+  "yonetimPaneli.ekipman.ipucu.bakimOnarim": "Open {{kod}} work orders and maintenance costs",
+  "yonetimPaneli.ekipman.ipucu.malzeme": "Open {{kod}} materials used list",
+  "yonetimPaneli.ekipman.ipucu.lastik": "Open {{kod}} tire expenses",
+  "yonetimPaneli.ekipman.ipucu.toplam": "Open {{kod}} full cost breakdown",
+  "yonetimPaneli.ekipman.tumunuIncele": "Review All Equipment →",
+  "yonetimPaneli.grup.ipucu.ekipmanlar": "Open {{grup}} equipment list",
+  "yonetimPaneli.grup.ipucu.hareketler": "Open {{grup}} cost movements",
+  "yonetimPaneli.grup.ipucu.pay": "{{grup}} cost share details"
 }

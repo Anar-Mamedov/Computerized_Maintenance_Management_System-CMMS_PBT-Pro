@@ -4,11 +4,16 @@ import { useTranslation } from "react-i18next";
 import { sayi, yuzde } from "../formatlayicilar";
 import { FILO_DURUM_RENKLERI } from "../tema";
 import Panel from "./Panel";
+import { useDetay } from "./detay/DetayYoneticisi";
+import { baslik, seviye } from "./detay/detayOrtak";
 
 /** Operasyonel durum dagilimi ve filo kullanim ozeti; durum etiketleri API Kod'una gore cevrilir. */
 export default function FiloVerimliligi({ veri }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
+  const { detayAc } = useDetay();
+  const durumListesi = (durum) => detayAc(seviye("ekipmanListesi", baslik("filoDurum", { durum: durum.baslik }), { Durum: durum.Kod }));
+  const ozetDugmesi = "flex min-w-0 cursor-pointer flex-col items-start gap-1 py-1 text-left text-sm font-medium whitespace-normal transition-colors hover:bg-(--yp-vurgu)";
   const durumlar = veri.Dagilim.map((durum) => ({ ...durum, baslik: t(`yonetimPaneli.filo.${durum.Kod}`), renk: FILO_DURUM_RENKLERI[durum.Kod] }));
   const saat = t("yonetimPaneli.saatDegeri", { deger: sayi(veri.CalismaSaati, dil) });
   const atil = t("yonetimPaneli.ekipmanDegeri", { deger: sayi(veri.AtilEkipman, dil) });
@@ -41,9 +46,11 @@ export default function FiloVerimliligi({ veri }) {
           {durumlar
             .filter((durum) => durum.Adet > 0)
             .map((durum) => (
-              <span
+              <button
                 key={durum.Kod}
-                className="h-full min-w-0"
+                type="button"
+                onClick={() => durumListesi(durum)}
+                className="h-full min-w-0 cursor-pointer transition-opacity hover:opacity-80"
                 style={{ width: `${durum.Oran}%`, background: durum.renk }}
                 title={t("yonetimPaneli.filo.segmentIpucu", { durum: durum.baslik, adet: sayi(durum.Adet, dil), oran: yuzde(durum.Oran, dil) })}
               />
@@ -51,7 +58,12 @@ export default function FiloVerimliligi({ veri }) {
         </div>
         <div className="mt-3 divide-y divide-(--yp-cizgi)/60">
           {durumlar.map((durum) => (
-            <div key={durum.Kod} className="-mx-1.5 flex w-full items-center justify-between rounded-sm px-1.5 py-2 hover:bg-(--yp-yuzey)">
+            <button
+              key={durum.Kod}
+              type="button"
+              onClick={() => durumListesi(durum)}
+              className="group -mx-1.5 flex w-full cursor-pointer items-center justify-between rounded-sm px-1.5 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors hover:bg-(--yp-yuzey)"
+            >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: durum.renk }} />
                 <div className="min-w-0">
@@ -63,23 +75,23 @@ export default function FiloVerimliligi({ veri }) {
                 <span className="text-xs font-bold text-(--yp-on)">{sayi(durum.Adet, dil)}</span>
                 <span className="w-12 text-right text-[11px] text-(--yp-soluk)">{yuzde(durum.Oran, dil)}</span>
               </div>
-            </div>
+            </button>
           ))}
         </div>
         <div className="mt-auto pt-4">
           <div className="grid grid-cols-3 divide-x divide-(--yp-cizgi)/70 border-t border-(--yp-cizgi)/70 pt-4">
-            <div className="flex min-w-0 flex-col items-start gap-1 py-1 pr-2">
+            <button type="button" onClick={() => detayAc(seviye("kullanimAnalizi", baslik("kullanimAnalizi")))} className={`${ozetDugmesi} pr-2`}>
               <span className="text-[11px] text-(--yp-soluk)">{t("yonetimPaneli.filo.kullanimOrani")}</span>
               <strong className="text-base text-(--yp-on) tabular-nums">{yuzde(veri.KullanimOrani, dil)}</strong>
-            </div>
-            <div className="flex min-w-0 flex-col items-start gap-1 px-3 py-1">
+            </button>
+            <button type="button" onClick={() => detayAc(seviye("sayacHareketleri", baslik("kpiCalisma")))} className={`${ozetDugmesi} px-3`}>
               <span className="text-[11px] text-(--yp-soluk)">{t("yonetimPaneli.filo.calismaSuresi")}</span>
               <strong className="text-base text-(--yp-on) tabular-nums">{saat}</strong>
-            </div>
-            <div className="flex min-w-0 flex-col items-start gap-1 py-1 pl-3">
+            </button>
+            <button type="button" onClick={() => detayAc(seviye("atilEkipmanlar", baslik("atilEkipmanlar")))} className={`${ozetDugmesi} pl-3`}>
               <span className="text-[11px] text-(--yp-soluk)">{t("yonetimPaneli.bostaAtil")}</span>
               <strong className="text-base text-(--yp-on) tabular-nums">{atil}</strong>
-            </div>
+            </button>
           </div>
         </div>
       </div>

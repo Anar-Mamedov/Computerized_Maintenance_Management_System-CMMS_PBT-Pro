@@ -1,8 +1,13 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
+import { LuChevronRight } from "react-icons/lu";
 import { sayi, yuzde } from "../formatlayicilar";
 import Panel from "./Panel";
+import { useDetay } from "./detay/DetayYoneticisi";
+import { baslik, seviye } from "./detay/detayOrtak";
+
+const HUCRE = "yp-hucre inline-flex h-auto p-0 text-xs";
 
 function OranHucresi({ oran, dil }) {
   return (
@@ -26,6 +31,10 @@ export default function GrupKullanimPerformansi({ veri }) {
   const dil = i18n.language;
   const { Satirlar, Toplam } = veri;
   const saat = (deger) => t("yonetimPaneli.saatDegeri", { deger: sayi(deger, dil) });
+  const { detayAc } = useDetay();
+  // Grup satirindan (GrupID'li) ya da genel toplamdan (tum gruplar) acilan detaylar.
+  const ac = (satir, ad, tur, anahtar) =>
+    detayAc(seviye(tur, baslik(anahtar, { grup: ad }), { ...(satir.GrupID ? { GrupID: satir.GrupID } : {}), ...(tur === "ekipmanListesi" ? { SadeceAktif: true } : {}) }));
   const basliklar = [
     t("yonetimPaneli.grup.ekipmanGrubu"),
     t("yonetimPaneli.grup.ekipmanSayisi"),
@@ -44,12 +53,44 @@ export default function GrupKullanimPerformansi({ veri }) {
   const satirHucreleri = (satir, ad) => (
     <>
       <td className="py-2.5 pr-2">
-        <span className="inline-flex items-center text-xs font-semibold">{ad}</span>
+        <button
+          type="button"
+          onClick={() => ac(satir, ad, "ekipmanListesi", "grupEkipmanlari")}
+          className={`${HUCRE} items-center justify-start gap-2 text-left font-semibold whitespace-normal`}
+        >
+          {ad}
+          <LuChevronRight size={12} className="shrink-0 opacity-50" />
+        </button>
       </td>
-      <td className="py-2.5 pl-2 text-right text-xs font-medium tabular-nums">{sayi(satir.EkipmanSayisi, dil)}</td>
-      <td className="py-2.5 pl-2 text-right text-xs font-medium tabular-nums">{saat(satir.CalismaSaati)}</td>
+      <td className="py-2.5 pl-2 text-right text-xs font-medium tabular-nums">
+        <button
+          type="button"
+          onClick={() => ac(satir, ad, "ekipmanListesi", "grupEkipmanlari")}
+          title={`${ad} — ${t("yonetimPaneli.grup.ekipmanSayisi")}`}
+          className={`${HUCRE} max-w-full flex-col items-end gap-1 font-medium`}
+        >
+          {sayi(satir.EkipmanSayisi, dil)}
+        </button>
+      </td>
+      <td className="py-2.5 pl-2 text-right text-xs font-medium tabular-nums">
+        <button
+          type="button"
+          onClick={() => ac(satir, ad, "grupCalismaSureleri", "grupCalisma")}
+          title={`${ad} — ${t("yonetimPaneli.grup.toplamCalismaSuresi")}`}
+          className={`${HUCRE} max-w-full flex-col items-end gap-1 font-medium`}
+        >
+          {saat(satir.CalismaSaati)}
+        </button>
+      </td>
       <td className="py-2.5 pl-2 text-right tabular-nums">
-        <OranHucresi oran={satir.KullanimOrani} dil={dil} />
+        <button
+          type="button"
+          onClick={() => ac(satir, ad, "kullanimAnalizi", "grupKullanim")}
+          title={`${ad} — ${t("yonetimPaneli.grup.kullanimOrani")}`}
+          className={`${HUCRE} max-w-full flex-col items-end gap-1 font-medium`}
+        >
+          <OranHucresi oran={satir.KullanimOrani} dil={dil} />
+        </button>
       </td>
     </>
   );

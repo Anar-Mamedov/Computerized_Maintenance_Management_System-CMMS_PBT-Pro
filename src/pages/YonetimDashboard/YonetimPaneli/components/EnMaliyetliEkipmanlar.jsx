@@ -2,13 +2,15 @@ import React, { useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { Checkbox, Popover } from "antd";
 import { useTranslation } from "react-i18next";
-import { LuColumns, LuListFilter, LuRotateCcw } from "react-icons/lu";
+import { LuChevronRight, LuColumns, LuListFilter, LuRotateCcw } from "react-icons/lu";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import useKolonAyarlari from "../../../../utils/components/KolonAyarlari/useKolonAyarlari";
 import { sabitOndalik, sayi, tutar } from "../formatlayicilar";
 import useSiralama from "../useSiralama";
 import Panel from "./Panel";
 import SiraliBaslik from "./SiraliBaslik";
+import { useDetay } from "./detay/DetayYoneticisi";
+import { baslik, kategoriAdi, seviye, seviyeler } from "./detay/detayOrtak";
 
 const KOLON_AYARLARI_ANAHTARI = "yonetimPaneli.enMaliyetliEkipmanlar.kolonlar";
 
@@ -22,6 +24,12 @@ export default function EnMaliyetliEkipmanlar({ veri }) {
   const para = (deger) => tutar(deger, dil, paraBirimi);
   const birim = (satir) => t(satir.SayacTipi === "km" ? "yonetimPaneli.ekipman.birimKm" : "yonetimPaneli.ekipman.birimSaat", { paraBirimi });
   const calisma = (satir) => t(satir.SayacTipi === "km" ? "yonetimPaneli.kmDegeri" : "yonetimPaneli.saatDegeri", { deger: sayi(satir.Calisma, dil) });
+  const { detayAc } = useDetay();
+  const ekipmanAdi = (satir) => ({ kod: satir.EkipmanKodu, ad: satir.EkipmanAdi });
+  const kategoriDetayi =
+    (tur, kategori, anahtar = "ekipmanKategori") =>
+    (satir) =>
+      seviye(tur, baslik(anahtar, { ...ekipmanAdi(satir), kategori: kategoriAdi(kategori) }), { EkipmanID: satir.EkipmanID, Kategori: kategori });
 
   // Gizlenebilen kolonlar; gorunurluk tercihi global kolon ayarlari hook'uyla tarayicida saklanir.
   const kolonTanimlari = useMemo(
@@ -40,11 +48,47 @@ export default function EnMaliyetliEkipmanlar({ veri }) {
   const gorunur = (key) => kolonAyarlari.kolonlar.find((kolon) => kolon.key === key)?.gorunur !== false;
 
   const sayiKolonlari = [
-    { key: "calisma", alan: "Calisma", etiket: t("yonetimPaneli.ekipman.calisma"), bicim: calisma },
-    { key: "yakit", alan: "YakitMaliyeti", etiket: t("yonetimPaneli.ekipman.yakitMaliyeti"), bicim: (satir) => para(satir.YakitMaliyeti) },
-    { key: "bakimOnarim", alan: "BakimOnarimMaliyeti", etiket: t("yonetimPaneli.kategori.bakimOnarim"), bicim: (satir) => para(satir.BakimOnarimMaliyeti) },
-    { key: "malzeme", alan: "MalzemeMaliyeti", etiket: t("yonetimPaneli.ekipman.malzemeMaliyeti"), bicim: (satir) => para(satir.MalzemeMaliyeti) },
-    { key: "lastik", alan: "LastikMaliyeti", etiket: t("yonetimPaneli.ekipman.lastik"), bicim: (satir) => para(satir.LastikMaliyeti) },
+    {
+      key: "calisma",
+      alan: "Calisma",
+      etiket: t("yonetimPaneli.ekipman.calisma"),
+      bicim: calisma,
+      ipucu: "calisma",
+      detay: (satir) => seviye("sayacHareketleri", baslik("ekipmanCalismaHareketleri", ekipmanAdi(satir)), { EkipmanID: satir.EkipmanID }),
+    },
+    {
+      key: "yakit",
+      alan: "YakitMaliyeti",
+      etiket: t("yonetimPaneli.ekipman.yakitMaliyeti"),
+      bicim: (satir) => para(satir.YakitMaliyeti),
+      ipucu: "yakit",
+      detay: kategoriDetayi("yakitHareketleri", "yakit"),
+    },
+    {
+      key: "bakimOnarim",
+      alan: "BakimOnarimMaliyeti",
+      etiket: t("yonetimPaneli.kategori.bakimOnarim"),
+      bicim: (satir) => para(satir.BakimOnarimMaliyeti),
+      ipucu: "bakimOnarim",
+      detay: kategoriDetayi("isEmirleri", "bakimOnarim"),
+    },
+    {
+      key: "malzeme",
+      alan: "MalzemeMaliyeti",
+      etiket: t("yonetimPaneli.ekipman.malzemeMaliyeti"),
+      bicim: (satir) => para(satir.MalzemeMaliyeti),
+      ipucu: "malzeme",
+      detay: kategoriDetayi("malzemeHareketleri", "malzeme", "ekipmanKullanilanMalzemeler"),
+    },
+    {
+      key: "lastik",
+      alan: "LastikMaliyeti",
+      etiket: t("yonetimPaneli.ekipman.lastik"),
+      bicim: (satir) => para(satir.LastikMaliyeti),
+      ipucu: "lastik",
+      detay: kategoriDetayi("maliyetHareketleri", "lastik"),
+      altiCizili: true,
+    },
   ].filter((kolon) => gorunur(kolon.key));
 
   const aktarim = () => {
@@ -143,22 +187,50 @@ export default function EnMaliyetliEkipmanlar({ veri }) {
               {sirali.map((satir) => (
                 <tr key={satir.EkipmanID} className="hover:bg-(--yp-yuzey)">
                   <td className="sticky left-0 z-10 bg-white py-2.5 pr-2 font-mono text-[11px] font-semibold whitespace-nowrap text-(--yp-on)">
-                    <span className="-ml-1.5 px-1.5 py-0.5">{satir.EkipmanKodu}</span>
+                    <button type="button" onClick={() => detayAc(seviyeler.ekipmanKarti(satir))} className="yp-hucre -ml-1.5 px-1.5 py-0.5">
+                      {satir.EkipmanKodu}
+                    </button>
                   </td>
                   <td className="px-2 py-2.5">
-                    <div className="-ml-1.5 px-1.5 py-0.5">
-                      <div className="font-semibold text-(--yp-on)">{satir.EkipmanAdi}</div>
+                    <button type="button" onClick={() => detayAc(seviyeler.ekipmanKarti(satir))} className="yp-hucre group -ml-1.5 px-1.5 py-0.5 text-left">
+                      <div className="flex items-center gap-1 font-semibold text-(--yp-on) group-hover:text-(--yp-marka)">
+                        <span>{satir.EkipmanAdi}</span>
+                        <LuChevronRight size={12} className="shrink-0 opacity-45" />
+                      </div>
                       <div className="text-[11px] text-(--yp-soluk)">{[satir.MarkaModel, satir.GrupAdi].filter(Boolean).join(" · ")}</div>
-                    </div>
+                    </button>
                   </td>
                   {gorunur("lokasyon") && <td className="max-w-[180px] truncate px-2 py-2.5 text-(--yp-soluk)">{satir.LokasyonAdi}</td>}
                   {sayiKolonlari.map((kolon) => (
                     <td key={kolon.key} className="px-2 py-2.5 text-right whitespace-nowrap tabular-nums">
-                      <span className="px-1.5 py-0.5 text-(--yp-on)">{kolon.bicim(satir)}</span>
+                      <button
+                        type="button"
+                        onClick={() => detayAc(kolon.detay(satir))}
+                        title={t(`yonetimPaneli.ekipman.ipucu.${kolon.ipucu}`, { kod: satir.EkipmanKodu })}
+                        className={`yp-hucre px-1.5 py-0.5 text-(--yp-on) ${kolon.altiCizili ? "underline-offset-4 hover:underline" : ""}`}
+                      >
+                        {kolon.bicim(satir)}
+                      </button>
                     </td>
                   ))}
                   <td className="px-2 py-2.5 text-right tabular-nums">
-                    <span className="px-1.5 py-0.5 font-bold whitespace-nowrap text-(--yp-on)">{para(satir.ToplamMaliyet)}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        detayAc(
+                          seviye(
+                            "maliyetKategorileri",
+                            baslik("ekipmanMaliyetKirilimi", ekipmanAdi(satir)),
+                            { EkipmanID: satir.EkipmanID },
+                            baslik("toplamTutar", { tutar: para(satir.ToplamMaliyet) })
+                          )
+                        )
+                      }
+                      title={t("yonetimPaneli.ekipman.ipucu.toplam", { kod: satir.EkipmanKodu })}
+                      className="yp-hucre px-1.5 py-0.5 font-bold whitespace-nowrap text-(--yp-on)"
+                    >
+                      {para(satir.ToplamMaliyet)}
+                    </button>
                   </td>
                   {gorunur("birimMaliyet") && (
                     <td className="py-2.5 pl-2 text-right tabular-nums">
@@ -182,6 +254,15 @@ export default function EnMaliyetliEkipmanlar({ veri }) {
             {t("yonetimPaneli.ekipman.gosterilen")}: <strong className="text-(--yp-on)">{sayi(sirali.length, dil)}</strong> /{" "}
             {t("yonetimPaneli.ekipmanDegeri", { deger: sayi(veri.ToplamEkipmanSayisi, dil) })}
           </span>
+          <button
+            type="button"
+            onClick={() =>
+              detayAc(seviye("tumEkipmanMaliyetleri", baslik("tumEkipmanMaliyetleri"), {}, baslik("tumEkipmanMaliyetleriAlt", { adet: sayi(veri.ToplamEkipmanSayisi, dil) })))
+            }
+            className="cursor-pointer font-semibold text-(--yp-marka) hover:underline"
+          >
+            {t("yonetimPaneli.ekipman.tumunuIncele")}
+          </button>
         </div>
       </div>
     </Panel>

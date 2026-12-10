@@ -2524,5 +2524,15 @@
   "yonetimPaneli.detay.kart.acikDurusHesabi": "Открытый простой; момент расчёта: {{an}}.",
   "yonetimPaneli.detay.kart.iliskiliIsEmriDugmesi": "Связанный наряд · {{no}}",
   "yonetimPaneli.detay.kart.ekipmanKartiDugmesi": "Карточка техники · {{kod}}",
-  "yonetimPaneli.detay.kart.durusNotu3": "За основу взяты поля формы; для данных проекта и непроверенных вкладок данные не предполагаются. Пересечения устраняются по технике; итог по записям остаётся отдельным."
+  "yonetimPaneli.detay.kart.durusNotu3": "За основу взяты поля формы; для данных проекта и непроверенных вкладок данные не предполагаются. Пересечения устраняются по технике; итог по записям остаётся отдельным.",
+  "yonetimPaneli.ekipman.ipucu.calisma": "Открыть движения счётчика и наработки {{kod}}",
+  "yonetimPaneli.ekipman.ipucu.yakit": "Открыть движения топлива {{kod}}",
+  "yonetimPaneli.ekipman.ipucu.bakimOnarim": "Открыть наряды и расходы на ТО {{kod}}",
+  "yonetimPaneli.ekipman.ipucu.malzeme": "Открыть список материалов {{kod}}",
+  "yonetimPaneli.ekipman.ipucu.lastik": "Открыть расходы на шины {{kod}}",
+  "yonetimPaneli.ekipman.ipucu.toplam": "Открыть полную структуру затрат {{kod}}",
+  "yonetimPaneli.ekipman.tumunuIncele": "Вся техника →",
+  "yonetimPaneli.grup.ipucu.ekipmanlar": "Открыть список техники: {{grup}}",
+  "yonetimPaneli.grup.ipucu.hareketler": "Открыть движения затрат: {{grup}}",
+  "yonetimPaneli.grup.ipucu.pay": "Детали доли расходов: {{grup}}"
 }
