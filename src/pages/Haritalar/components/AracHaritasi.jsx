@@ -38,7 +38,8 @@ export default function AracHaritasi({ araclar }) {
           {aktifAracId === arac.id && (
             <InfoWindowF onCloseClick={() => setAktifAracId(null)}>
               <Space direction="vertical" size={2}>
-                <Text strong>{`${t("haritalar.cihazNo")}: ${arac.deviceNo || "-"}`}</Text>
+                <Text strong>{`${t("plaka")}: ${arac.plate || "-"}`}</Text>
+                <Text>{`${t("haritalar.cihazNo")}: ${arac.deviceNo || "-"}`}</Text>
                 <Text>{`${t("haritalar.hiz")}: ${formatNumberWithSeparators(arac.speed, i18n.language)}`}</Text>
                 <Text>{`${t("haritalar.adres")}: ${arac.address}`}</Text>
                 {arac.utcDateTime && (
@@ -60,6 +61,7 @@ AracHaritasi.propTypes = {
     PropTypes.shape({
       id: PropTypes.string.isRequired,
       deviceNo: PropTypes.string,
+      plate: PropTypes.string,
       address: PropTypes.string,
       speed: PropTypes.number,
       utcDateTime: PropTypes.string,
