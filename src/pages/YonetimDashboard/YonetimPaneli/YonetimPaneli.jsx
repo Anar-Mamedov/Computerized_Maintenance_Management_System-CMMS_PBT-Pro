@@ -184,7 +184,7 @@ export default function YonetimPaneli() {
     <ConfigProvider theme={ANTD_TEMASI}>
       <div className="yonetim-paneli" lang={i18n.language}>
         <PanelBaglami.Provider value={panelBaglami}>
-          <main className="mx-auto w-full max-w-[1680px] min-w-0 flex-1 space-y-5 px-4 py-5 sm:px-6 lg:px-7">
+          <main className="mx-auto w-full max-w-[1680px] min-w-0 flex-1 space-y-5 p-[5px]">
             <DashboardBasligi
               sonGuncelleme={veri?.SonGuncelleme}
               perspektif={perspektif}

@@ -394,9 +394,13 @@ const BaseLayout = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileView, setMobileView] = useState(window.innerWidth < 768);
   const location = useLocation();
+  // Domain'e göre logo seçimi ve Omega dashboard'u
+  const hostname = window.location.hostname;
+  const isOmega = hostname === "omegaerp.net" || hostname === "www.omegaerp.net";
   // Bu rotalarda icerik sarmalayicisi beyaz zemin ve padding vermez; Ekipman Listesi (/makine) kendi kartlarini cizer.
-  const layoutExcludedPaths = ["/isEmri1", "/makine"];
-  const isLayoutExcluded = layoutExcludedPaths.includes(location.pathname);
+  // Omega dashboard'u (O-MEGA Dashboard 2.0: Omega'da "/", her ortamda /yonetimDashboard) da kendi zeminini ve boslugunu cizer.
+  const layoutExcludedPaths = ["/isEmri1", "/makine", "/yonetimDashboard", "/omegaDash"];
+  const isLayoutExcluded = layoutExcludedPaths.includes(location.pathname) || (isOmega && location.pathname === "/");
   // Bu liste ekranlari kisa pencerede kendi icinde kayar (RULES.md kural 14); sarmalayici 360px'te kalirsa footer ekranin disina itilir.
   const kendiIcindeKayanListeler = ["/makine", "/ekipmanTransferi", "/sayacHareketleri", "/ekipmanVeritabani", "/yakitAnalizleri", "/yakitStokIslemleri"];
   const isKendiIcindeKayanListe = kendiIcindeKayanListeler.includes(location.pathname);
@@ -444,9 +448,6 @@ const BaseLayout = () => {
     window.dispatchEvent(new Event("hatirlatici_panel_open_changed"));
   };
 
-  // Domain'e göre logo seçimi
-  const hostname = window.location.hostname;
-  const isOmega = hostname === "omegaerp.net" || hostname === "www.omegaerp.net";
   const currentLogo = isOmega ? omegaLogo : logo;
 
   const toggleCollapsed = () => {
