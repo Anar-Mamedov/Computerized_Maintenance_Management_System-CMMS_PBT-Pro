@@ -1,109 +1,120 @@
-.auth-panel {
+/* Giriş ekranı ATS'deki düzenle kurulur: tam ekran arka plan görselinin üzerinde
+   solda yüzen beyaz kart. html/body overflow: hidden olduğu için sayfa kendi
+   kaydırma kabıdır; kartın dikey auto margin'i taşmada üst kısmın kesilmesini önler. */
+.auth-page {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
+  display: flex;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.auth-background {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.auth-card {
+  position: relative;
   z-index: 1;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: 100vw;
-  max-width: 800px;
-  height: 100vh;
-  padding: 28px 40px 24px;
-  overflow-y: auto;
-  background: linear-gradient(150deg, #f6f8fb 0%, #ffffff 32%, #ffffff 100%);
-}
-
-.auth-panel-header {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: flex-end;
-}
-
-.auth-language {
-  display: flex;
   align-items: center;
-  gap: 4px;
-}
-
-.auth-language-icon {
-  font-size: 16px;
-  color: #64748b;
-}
-
-/* Dil seçici Auth ekranında sade görünür: seçili satırda bayrak yerine küre ikonu
-   kullanılır, açılır listede bayraklar olduğu gibi kalır. Genişlik bileşenin
-   kendi ölçüsünde bırakılır; aksi halde açılır listede uzun dil adları kırpılıyor. */
-.auth-language .ant-select-selection-item img {
-  display: none;
-}
-
-.auth-language .ant-select-selection-item {
-  font-weight: 500;
-  color: #334155;
-}
-
-.auth-panel-body {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  padding: 32px 0;
-}
-
-.auth-content {
-  display: flex;
-  flex-direction: column;
   width: 100%;
-  max-width: 430px;
+  max-width: 520px;
+  max-height: 100vh;
+  margin: auto 40px;
+  padding: 40px 48px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
 }
 
-.auth-brand {
+.auth-card-header {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 36px;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 28px;
 }
 
-.auth-brand-logo {
-  width: 180px;
-  height: auto;
+/* Ürün logosu (PBT PRO ya da O-MEGA). PBT PRO logosu yalnız 142x43 olduğu için
+   yükseklik doğal boyutuna yakın tutulur; geniş logolar max-width ile sınırlanır.
+   min-width: 0 dar ekranda logonun taşmak yerine küçülmesini sağlar. */
+.auth-product-logo {
+  min-width: 0;
+  max-width: 200px;
+  height: 44px;
   object-fit: contain;
   object-position: left center;
 }
 
 .auth-brand-subtitle {
+  align-self: stretch;
+  margin-bottom: 10px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #64748b;
+  color: #6b7280;
 }
 
-.auth-panel-footer {
+.auth-client-logo {
   display: flex;
-  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.auth-client-logo img {
+  width: 150px;
+  height: auto;
+}
+
+.auth-card .auth-divider.ant-divider {
+  margin: 24px 0 14px;
+}
+
+.auth-card-footer {
+  display: flex;
   gap: 16px;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   font-size: 12px;
-  color: #94a3b8;
+  color: #9ca3af;
 }
 
 .auth-footer-brand {
-  font-weight: 700;
   color: var(--auth-primary);
 }
 
-@media (max-width: 640px) {
-  .auth-panel {
-    padding: 20px 20px 16px;
+@media (max-width: 600px) {
+  .auth-background {
+    display: none;
   }
 
-  .auth-panel-footer {
-    flex-direction: column;
-    gap: 4px;
-    align-items: flex-start;
+  /* align-self: flex-start kartın sayfa yüksekliğine gerilmesini önler: kart içerik
+     kadar uzar ve sayfa kayar; gerilirse uzun içerik ortalamada üstten kesiliyor. */
+  .auth-card {
+    align-self: flex-start;
+    justify-content: center;
+    max-width: 100%;
+    max-height: none;
+    min-height: 100%;
+    margin: 0;
+    padding: 32px 24px;
+    overflow-y: visible;
+    border-radius: 0;
+    box-shadow: none;
   }
 }

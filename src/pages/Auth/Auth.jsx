@@ -1,12 +1,14 @@
 // Fotoğrafı içe aktarın
 import React, { useEffect, useState } from "react";
-import { Button, Form, Input, Space, Spin, Typography, theme } from "antd";
-import { UserAddOutlined, GlobalOutlined } from "@ant-design/icons";
+import { Button, Divider, Form, Input, Space, Spin, Typography, theme } from "antd";
+import { UserAddOutlined } from "@ant-design/icons";
 import { useTranslation } from "react-i18next";
 import backgroundImage from "../../assets/images/login.jpg";
 import backgroundBaseURL from "../../assets/images/backgroundBaseURL.webp";
 import LoginForm from "./components/LoginForm";
 import logo from "../../assets/images/logo.svg";
+import pbtLogo from "../../assets/images/logo.png";
+import omegaLogo from "../../assets/images/omega-logo-turuncu.png";
 import RegistrationForm from "./components/RegistrationForm";
 import LanguageSelectbox from "../components/Language/LanguageSelectbox";
 import axios from "axios";
@@ -19,6 +21,8 @@ const hostname = window.location.hostname;
 const isOmega = hostname === "omegaerp.net" || hostname === "www.omegaerp.net";
 const brandName = isOmega ? "Omega" : "PBT PRO";
 const brandSubtitleKey = isOmega ? "agirEkipmanSahaYonetimi" : "kurumsalVarlikBakimYonetimi";
+// Ürün logosu ATS'deki gibi sabit; müşteri logosu backend'den (ResimGetirById?id=1) kartın altında gösterilir.
+const productLogo = isOmega ? omegaLogo : pbtLogo;
 
 export default function Auth() {
   const { t, i18n } = useTranslation();
@@ -83,19 +87,8 @@ export default function Auth() {
   //   // baseURL kaydedildikten sonra login ekranına geçiş
   // };
 
-  // JavaScript objesi olarak stil tanımlaması
-  const backgroundStyle = {
-    backgroundImage: `url(${backgroundImageUrl})`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-    height: "100vh",
-    width: "100vw",
-    position: "fixed",
-    top: 0,
-    left: 0,
-    zIndex: -1,
-  };
+  // Giriş arka planı backend'den (ResimGetirById?id=2); yoksa ATS'deki gibi varsayılan görsel beyaz perdeyle.
+  const loginBackgroundImage = backgroundImageUrl ? `url(${backgroundImageUrl})` : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5)), url(${backgroundBaseURL})`;
 
   const formStyle = {
     display: "flex",
@@ -264,56 +257,51 @@ export default function Auth() {
       );
     } else if (target === "login") {
       return (
-        <div
-          className="auth-panel"
-          style={{
-            "--auth-primary": themeToken.colorPrimary,
-            "--auth-primary-hover": themeToken.colorPrimaryHover,
-            "--auth-ring": themeToken.controlOutline,
-          }}
-        >
-          <div className="auth-panel-header">
-            <div className="auth-language">
-              <GlobalOutlined className="auth-language-icon" />
+        <div className="auth-page">
+          <div className="auth-background" style={{ backgroundImage: loadingImage ? "none" : loginBackgroundImage }}>
+            {loadingImage && <Spin size="large" />}
+          </div>
+
+          <div
+            className="auth-card"
+            style={{
+              "--auth-primary": themeToken.colorPrimary,
+              "--auth-primary-hover": themeToken.colorPrimaryHover,
+            }}
+          >
+            <div className="auth-card-header">
+              <img src={productLogo} alt={brandName} className="auth-product-logo" />
               <LanguageSelectbox />
             </div>
-          </div>
 
-          <div className="auth-panel-body">
-            <div className="auth-content">
-              <div className="auth-brand">
-                {loadingImage ? <Spin /> : logoUrl && <img src={logoUrl} alt={brandName} className="auth-brand-logo" />}
-                {/* lang: CSS uppercase dönüşümünün Türkçe/Azerbaycan "i -> İ" kuralını uygulaması için gerekli. */}
-                <span className="auth-brand-subtitle" lang={i18n.language}>
-                  {t(brandSubtitleKey)}
-                </span>
+            {/* lang: CSS uppercase dönüşümünün Türkçe/Azerbaycan "i -> İ" kuralını uygulaması için gerekli. */}
+            <span className="auth-brand-subtitle" lang={i18n.language}>
+              {t(brandSubtitleKey)}
+            </span>
+
+            {target1 === "login" ? <LoginForm /> : <RegistrationForm />}
+
+            {logoUrl && (
+              <div className="auth-client-logo">
+                <img src={logoUrl} alt={t("firmaLogosu")} />
               </div>
+            )}
 
-              {target1 === "login" ? <LoginForm /> : <RegistrationForm />}
+            <Divider className="auth-divider" />
+
+            <div className="auth-card-footer">
+              <span>
+                © {new Date().getFullYear()} {brandName}
+              </span>
+              <span>
+                <span className="auth-footer-brand">Orjin</span> {t("yazilimTeknolojisidir")}
+              </span>
             </div>
-          </div>
-
-          <div className="auth-panel-footer">
-            <span>
-              © {new Date().getFullYear()} {brandName}
-            </span>
-            <span>
-              <span className="auth-footer-brand">Orjin</span> {t("yazilimTeknolojisidir")}
-            </span>
           </div>
         </div>
       );
     }
   };
 
-  return (
-    <div>
-      {loadingImage ? <Spin style={{ position: "fixed", right: "25%", top: "50%" }} /> : <div style={backgroundStyle}></div>}
-      {/* Beyaz alanı ekleyin */}
-
-      {renderForm()}
-
-      {/* İçerik, beyaz alanın üzerine veya dışına gelebilir */}
-    </div>
-  );
+  return <div>{renderForm()}</div>;
 }
