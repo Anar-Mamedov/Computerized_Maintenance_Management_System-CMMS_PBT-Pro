@@ -18,6 +18,7 @@ const { Text, Link } = Typography;
 const hostname = window.location.hostname;
 const isOmega = hostname === "omegaerp.net" || hostname === "www.omegaerp.net";
 const brandName = isOmega ? "Omega" : "PBT PRO";
+const brandSubtitleKey = isOmega ? "agirEkipmanSahaYonetimi" : "kurumsalVarlikBakimYonetimi";
 
 export default function Auth() {
   const { t, i18n } = useTranslation();
@@ -284,7 +285,7 @@ export default function Auth() {
                 {loadingImage ? <Spin /> : logoUrl && <img src={logoUrl} alt={brandName} className="auth-brand-logo" />}
                 {/* lang: CSS uppercase dönüşümünün Türkçe/Azerbaycan "i -> İ" kuralını uygulaması için gerekli. */}
                 <span className="auth-brand-subtitle" lang={i18n.language}>
-                  {t("kurumsalVarlikBakimYonetimi")}
+                  {t(brandSubtitleKey)}
                 </span>
               </div>
 
