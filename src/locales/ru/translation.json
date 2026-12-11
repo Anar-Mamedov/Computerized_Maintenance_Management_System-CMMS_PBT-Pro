@@ -692,6 +692,8 @@
   "kod": "Код",
   "hesabinizaGirisYapin": "Войдите в свою учётную запись",
   "girisEkraniAltBaslik": "Безопасно продолжите управление корпоративными активами и обслуживанием.",
+  "sifremiUnuttum": "Забыли пароль?",
+  "sifreSifirlamaIcinSistemYoneticinizeBasvurun": "Для сброса пароля обратитесь к системному администратору.",
   "firmaLogosu": "Логотип компании",
   "kurumsalVarlikBakimYonetimi": "Управление корпоративными активами и обслуживанием",
   "agirEkipmanSahaYonetimi": "Управление тяжёлой техникой и объектами",

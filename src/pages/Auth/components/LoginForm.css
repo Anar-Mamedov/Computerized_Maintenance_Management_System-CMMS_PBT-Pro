@@ -61,6 +61,18 @@
   color: #9ca3af;
 }
 
+.login-options {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.login-options .ant-form-item {
+  margin-bottom: 0;
+}
+
 /* reCAPTCHA widget'i kendi çerçevesini iframe içinde çizer; dışına ikinci bir
    çerçeve koymamak için burada sadece hizalama yapılır. */
 .login-recaptcha {

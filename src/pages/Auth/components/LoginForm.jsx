@@ -287,6 +287,10 @@ export default function LoginForm() {
     }
   };
 
+  const handleForgotPassword = () => {
+    message.info(t("sifreSifirlamaIcinSistemYoneticinizeBasvurun"));
+  };
+
   const handleClearBaseURL = () => {
     localStorage.removeItem("baseURL");
     localStorage.removeItem("isEntraID");
@@ -314,9 +318,14 @@ export default function LoginForm() {
             iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
           />
         </Form.Item>
-        <Form.Item name="remember" valuePropName="checked" label={null} className="login-remember">
-          <Checkbox>{t("beniHatirla")}</Checkbox>
-        </Form.Item>
+        <div className="login-options">
+          <Form.Item name="remember" valuePropName="checked" label={null}>
+            <Checkbox>{t("beniHatirla")}</Checkbox>
+          </Form.Item>
+          <button type="button" className="login-link" onClick={handleForgotPassword}>
+            {t("sifremiUnuttum")}
+          </button>
+        </div>
         {isRecaptchaEnabled && (
           <Form.Item>
             <div className="login-recaptcha">
