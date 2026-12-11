@@ -3,35 +3,22 @@
 }
 
 .login-title {
-  margin: 0 0 8px;
-  font-size: 32px;
+  margin: 0;
+  font-size: 28px;
   font-weight: 700;
-  line-height: 1.25;
-  color: #0f172a;
+  line-height: 1.35;
+  color: #1f2937;
 }
 
 .login-subtitle {
-  margin: 0 0 28px;
+  margin: 10px 0 28px;
   font-size: 15px;
   line-height: 1.5;
-  color: #64748b;
+  color: #6b7280;
 }
 
-.login-form .ant-form-item {
-  margin-bottom: 18px;
-}
-
-.login-form .ant-form-item-label {
-  padding-bottom: 6px;
-}
-
-.login-form .ant-form-item-label > label {
-  height: auto;
-  font-size: 13px;
-  font-weight: 600;
-  color: #334155;
-}
-
+/* Etiket, boşluk ve onay kutusu Ant Design varsayılanında bırakılır (ATS gibi);
+   yalnız zorunlu alan yıldızı ve etiket iki noktası gizlenir. */
 .login-form .ant-form-item-label > label::after {
   content: none;
 }
@@ -41,39 +28,8 @@
 }
 
 .login-form .ant-input-affix-wrapper {
-  height: 54px;
-  padding: 0 16px;
-  background-color: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 10px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.login-form .ant-input-affix-wrapper:hover {
-  border-color: #cbd5e1;
-}
-
-.login-form .ant-input-affix-wrapper-focused,
-.login-form .ant-input-affix-wrapper:focus-within {
-  border-color: var(--auth-primary);
-  box-shadow: 0 0 0 4px var(--auth-ring);
-}
-
-.login-form .ant-input-affix-wrapper-status-error {
-  border-color: #ef4444;
-}
-
-.login-form .ant-form-item-explain {
-  padding-top: 5px;
-  padding-bottom: 3px;
-  font-size: 12.5px;
-}
-
-.login-form .ant-input-affix-wrapper .ant-input {
-  font-size: 15px;
-  color: #0f172a;
+  height: 48px;
+  border-radius: 8px;
 }
 
 /* Tarayıcı otomatik doldurma yaptığında input'a kendi mavi arka planını basıyor;
@@ -84,43 +40,25 @@
 .login-form .ant-input-affix-wrapper input:-webkit-autofill:hover,
 .login-form .ant-input-affix-wrapper input:-webkit-autofill:focus,
 .login-form .ant-input-affix-wrapper input:-webkit-autofill:active {
-  -webkit-text-fill-color: #0f172a;
+  -webkit-text-fill-color: #1f2937;
   -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
   box-shadow: 0 0 0 1000px #ffffff inset;
-  caret-color: #0f172a;
+  caret-color: #1f2937;
   transition:
     background-color 600000s 0s,
     color 600000s 0s;
 }
 
 .login-form .ant-input-affix-wrapper input:autofill {
-  -webkit-text-fill-color: #0f172a;
+  -webkit-text-fill-color: #1f2937;
   box-shadow: 0 0 0 1000px #ffffff inset;
-  caret-color: #0f172a;
+  caret-color: #1f2937;
 }
 
 .login-form .site-form-item-icon {
-  margin-right: 4px;
-  font-size: 17px;
-  color: #94a3b8;
-}
-
-.login-form .ant-input-password-icon {
+  margin-right: 8px;
   font-size: 16px;
-  color: #94a3b8;
-}
-
-.login-remember.ant-form-item {
-  margin-bottom: 18px;
-}
-
-.login-remember .ant-form-item-control-input {
-  min-height: auto;
-}
-
-.login-form .ant-checkbox-wrapper {
-  font-size: 14px;
-  color: #475569;
+  color: #9ca3af;
 }
 
 /* reCAPTCHA widget'i kendi çerçevesini iframe içinde çizer; dışına ikinci bir
@@ -132,52 +70,49 @@
 }
 
 .login-submit-item.ant-form-item {
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .login-form .login-form-button {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
-  height: 56px;
+  height: 52px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   border-radius: 10px;
-  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--auth-primary) 75%, transparent);
 }
 
-.login-form .login-form-button .anticon-arrow-right {
-  font-size: 15px;
+.login-ms-item.ant-form-item {
+  margin-top: 16px;
+  margin-bottom: 0;
 }
 
 .login-license {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   align-items: center;
   justify-content: center;
+  margin-top: 20px;
   font-size: 13px;
-  color: #94a3b8;
+  color: #6b7280;
 }
 
-.login-license-link {
+/* "Şifremi Unuttum" ve "Anahtarı Değiştir" bağlantıları marka renginde düz metin. */
+.login-link {
   padding: 0;
   font: inherit;
-  font-weight: 600;
-  color: #475569;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 13px;
+  color: var(--auth-primary);
   background: none;
   border: none;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
-.login-license-link:hover:not(:disabled) {
-  color: var(--auth-primary);
+.login-link:hover:not(:disabled) {
+  color: var(--auth-primary-hover);
 }
 
-.login-license-link:disabled {
+.login-link:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -221,8 +156,8 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .login-title {
-    font-size: 26px;
+    font-size: 24px;
   }
 }

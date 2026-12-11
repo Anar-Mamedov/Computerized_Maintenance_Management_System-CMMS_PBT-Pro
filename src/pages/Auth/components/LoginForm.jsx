@@ -329,13 +329,21 @@ export default function LoginForm() {
           </Form.Item>
         )}
         <Form.Item className="login-submit-item">
-          <Button type="primary" htmlType="submit" className="login-form-button" block loading={loading} disabled={microsoftLoading}>
-            <span>{t("girisYap")}</span>
-            <ArrowRightOutlined />
+          <Button
+            type="primary"
+            htmlType="submit"
+            className="login-form-button"
+            block
+            loading={loading}
+            disabled={microsoftLoading}
+            icon={<ArrowRightOutlined />}
+            iconPosition="end"
+          >
+            {t("girisYap")}
           </Button>
         </Form.Item>
         {isEntraID && (
-          <Form.Item>
+          <Form.Item className="login-ms-item">
             <button type="button" className="ms-login-btn" onClick={handleMicrosoftRedirect} disabled={loading || microsoftLoading}>
               <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" aria-hidden="true">
                 <rect x="1" y="1" width="9" height="9" fill="#f25022" />
@@ -351,7 +359,7 @@ export default function LoginForm() {
 
       <div className="login-license">
         <span>{t("lisansAnahtarinizMiDegisti")}</span>
-        <button type="button" className="login-license-link" onClick={handleClearBaseURL} disabled={loading || microsoftLoading}>
+        <button type="button" className="login-link" onClick={handleClearBaseURL} disabled={loading || microsoftLoading}>
           {t("anahtariDegistir")}
         </button>
       </div>
