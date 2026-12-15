@@ -5,18 +5,50 @@ import { setApiBaseURL } from "../../api/http";
 // Buradaki istekler düz axios ile atılır: AxiosInstance token / User-Id başlıklarını ekler ve 401'de /auth'a yönlendirir;
 // firma servisine ve henüz kaydedilmemiş bir firma sunucusuna bunlar gitmemeli.
 const firmaServisiURL = String(import.meta.env.VITE_FIRMA_SERVISI_URL || "").replace(/\/+$/, "");
+const CIHAZ_KIMLIGI_ANAHTARI = "firmaServisiCihazKimligi";
+
+/** Sorgunun neden yapıldığı; firma servisi panelindeki istatistikler bunu ayırır. */
+export const SORGU_AMACI = {
+  ILK_GIRIS: "ilkGiris", // Kullanıcı firma adını yazdı.
+  YENILEME: "yenileme", // Giriş ekranı açılırken kayıtlı adres kontrol edildi.
+};
+
+// Rastgele UUID (v4). crypto.randomUUID yalnız HTTPS'te var; getRandomValues http'de de çalışır.
+const yeniCihazKimligi = () => {
+  const baytlar = window.crypto.getRandomValues(new Uint8Array(16));
+  baytlar[6] = (baytlar[6] & 0x0f) | 0x40;
+  baytlar[8] = (baytlar[8] & 0x3f) | 0x80;
+  const onaltilik = Array.from(baytlar, (bayt) => bayt.toString(16).padStart(2, "0")).join("");
+  return `${onaltilik.slice(0, 8)}-${onaltilik.slice(8, 12)}-${onaltilik.slice(12, 16)}-${onaltilik.slice(16, 20)}-${onaltilik.slice(20)}`;
+};
+
+/**
+ * Bu tarayıcının anonim kimliği: ilk sorguda üretilir, localStorage'da kalır ("Firmayı Değiştir" silmez).
+ * Kişisel bilgi içermez; panel "kaç farklı cihaz" sayısını bundan hesaplar.
+ */
+const cihazKimligi = () => {
+  let kimlik = localStorage.getItem(CIHAZ_KIMLIGI_ANAHTARI);
+  if (!kimlik) {
+    kimlik = yeniCihazKimligi();
+    localStorage.setItem(CIHAZ_KIMLIGI_ANAHTARI, kimlik);
+  }
+  return kimlik;
+};
 
 /**
  * Firma adına kayıtlı bağlantıyı döner: { firmaKodu, baseUrl }. Firma yoksa ya da pasifse null döner.
- * Servise ulaşılamazsa hata fırlatır.
+ * Servise ulaşılamazsa hata fırlatır. amac: SORGU_AMACI değerlerinden biri.
  */
-export const firmaBaglantisiGetir = async (firmaAdi) => {
+export const firmaBaglantisiGetir = async (firmaAdi, amac) => {
   if (!firmaServisiURL) {
     throw new Error("VITE_FIRMA_SERVISI_URL tanımlı değil.");
   }
 
   try {
-    const response = await axios.get(`${firmaServisiURL}/api/baglanti/${encodeURIComponent(firmaAdi)}`);
+    // Amaç ve cihaz özel başlık yerine sorgu parametresiyle gider: CORS ön isteği (preflight) oluşmaz.
+    const response = await axios.get(`${firmaServisiURL}/api/baglanti/${encodeURIComponent(firmaAdi)}`, {
+      params: { amac, cihaz: cihazKimligi() },
+    });
     return response.data?.baseUrl ? { firmaKodu: response.data.firmaKodu, baseUrl: response.data.baseUrl } : null;
   } catch (error) {
     if (error.response?.status === 404) {
@@ -63,7 +95,7 @@ export const kayitliFirmaAdresiniYenile = async () => {
   }
 
   try {
-    const baglanti = await firmaBaglantisiGetir(firmaKodu);
+    const baglanti = await firmaBaglantisiGetir(firmaKodu, SORGU_AMACI.YENILEME);
     if (!baglanti || baglanti.baseUrl === kayitliBaseURL) {
       return null;
     }

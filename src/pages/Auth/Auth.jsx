@@ -12,7 +12,7 @@ import omegaLogo from "../../assets/images/omega-logo-turuncu.png";
 import RegistrationForm from "./components/RegistrationForm";
 import LanguageSelectbox from "../components/Language/LanguageSelectbox";
 import AxiosInstance, { setApiBaseURL } from "../../api/http";
-import { firmaBaglantisiGetir, firmaBaglantisiniKaydet, firmaSunucusunuDogrula, kayitliFirmaAdresiniYenile } from "./firmaServisi";
+import { SORGU_AMACI, firmaBaglantisiGetir, firmaBaglantisiniKaydet, firmaSunucusunuDogrula, kayitliFirmaAdresiniYenile } from "./firmaServisi";
 import "./Auth.css";
 
 const { Text, Link } = Typography;
@@ -93,7 +93,7 @@ export default function Auth() {
     setLoading(true);
     setErrorMessage("");
     try {
-      const baglanti = await firmaBaglantisiGetir(girilenFirmaAdi);
+      const baglanti = await firmaBaglantisiGetir(girilenFirmaAdi, SORGU_AMACI.ILK_GIRIS);
       if (baglanti) {
         await firmaSunucusunaBaglan(baglanti);
       } else {
