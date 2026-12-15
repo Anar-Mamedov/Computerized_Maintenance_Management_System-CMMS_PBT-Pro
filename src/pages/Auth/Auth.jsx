@@ -12,7 +12,7 @@ import omegaLogo from "../../assets/images/omega-logo-turuncu.png";
 import RegistrationForm from "./components/RegistrationForm";
 import LanguageSelectbox from "../components/Language/LanguageSelectbox";
 import AxiosInstance, { setApiBaseURL } from "../../api/http";
-import { firmaBaglantisiGetir, firmaBaglantisiniKaydet, firmaSunucusunuDogrula } from "./firmaServisi";
+import { firmaBaglantisiGetir, firmaBaglantisiniKaydet, firmaSunucusunuDogrula, kayitliFirmaAdresiniYenile } from "./firmaServisi";
 import "./Auth.css";
 
 const { Text, Link } = Typography;
@@ -47,6 +47,19 @@ export default function Auth() {
     } else {
       setTarget("initial"); // Eğer kayıtlı değilse, baseURL kaydetme ekranı
     }
+  }, []);
+
+  // Kayıtlı firmanın adresi panelde değiştiyse giriş ekranı açılırken yeni adrese geçilir (PBT Firma Servisi).
+  useEffect(() => {
+    let gecersiz = false;
+    kayitliFirmaAdresiniYenile().then((yeniBaseURL) => {
+      if (yeniBaseURL && !gecersiz) {
+        setBaseURL(yeniBaseURL);
+      }
+    });
+    return () => {
+      gecersiz = true;
+    };
   }, []);
 
   // Firmanın sunucusu eskisi gibi doğrulanır; bağlantı varsa kaydedilip giriş formuna geçilir.
@@ -261,7 +274,8 @@ export default function Auth() {
               {t(brandSubtitleKey)}
             </span>
 
-            {target1 === "login" ? <LoginForm /> : <RegistrationForm />}
+            {/* key: firma adresi yenilenirse form yeni sunucuya göre (Microsoft girişi vb.) baştan kurulur. */}
+            {target1 === "login" ? <LoginForm key={baseURL} /> : <RegistrationForm />}
 
             {logoUrl && (
               <div className="auth-client-logo">

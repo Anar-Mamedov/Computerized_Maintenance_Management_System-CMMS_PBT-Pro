@@ -49,3 +49,35 @@ export const firmaBaglantisiniTemizle = () => {
   localStorage.removeItem("isEntraID");
   localStorage.removeItem("firmaKodu");
 };
+
+/**
+ * Kayıtlı firmanın adresi panelde değiştiyse ve yeni sunucu çalışıyorsa yeni adresi kaydedip döner; aksi halde null.
+ * Firma servise ulaşılamazsa, firma silinmiş/pasifse ya da yeni sunucu doğrulanamazsa kullanıcı kayıtlı adresle devam eder.
+ * Firma adıyla değil eski bağlantı anahtarıyla kaydolmuş kullanıcıların firmaKodu yoktur; onlar için bir şey yapılmaz.
+ */
+export const kayitliFirmaAdresiniYenile = async () => {
+  const firmaKodu = localStorage.getItem("firmaKodu");
+  const kayitliBaseURL = localStorage.getItem("baseURL");
+  if (!firmaKodu || !kayitliBaseURL) {
+    return null;
+  }
+
+  try {
+    const baglanti = await firmaBaglantisiGetir(firmaKodu);
+    if (!baglanti || baglanti.baseUrl === kayitliBaseURL) {
+      return null;
+    }
+
+    const sunucu = await firmaSunucusunuDogrula(baglanti.baseUrl);
+    if (!sunucu) {
+      console.error("Firmanın yeni adresi veritabanına bağlanamıyor, kayıtlı adresle devam ediliyor:", baglanti.baseUrl);
+      return null;
+    }
+
+    firmaBaglantisiniKaydet({ ...baglanti, isEntraID: sunucu.isEntraID });
+    return baglanti.baseUrl;
+  } catch (error) {
+    console.error("Kayıtlı firma adresi yenilenemedi, kayıtlı adresle devam ediliyor:", error);
+    return null;
+  }
+};
