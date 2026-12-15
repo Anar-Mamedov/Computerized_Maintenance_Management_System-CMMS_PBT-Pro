@@ -1,6 +1,6 @@
 {
   "girisYap": "Daxil Ol",
-  "anahtariDegistir": "Açarı Dəyişdir",
+  "firmayiDegistir": "Şirkəti Dəyişdir",
   "sifre": "Şifrə",
   "kullaniciKodu": "İstifadəçi Kodu",
   "microsoftIleGirisYap": "Microsoft ilə daxil ol",
@@ -699,7 +699,7 @@
   "agirEkipmanSahaYonetimi": "Ağır Texnika və Sahə İdarəetməsi",
   "kullaniciAdi": "İstifadəçi adı",
   "lutfenKullaniciAdiniziGirin": "Zəhmət olmasa istifadəçi adınızı daxil edin!",
-  "lisansAnahtarinizMiDegisti": "Lisenziya açarınız dəyişdi?",
+  "firmanizMiDegisti": "Şirkətiniz dəyişdi?",
   "firmaAdiAciklama": "Tətbiqdən istifadə etmək üçün aşağıdakı sahəyə şirkətinizin adını daxil edin.",
   "firmaAdiniGirin": "Şirkət adını daxil edin",
   "lutfenFirmaAdiniGirin": "Zəhmət olmasa, şirkət adını daxil edin.",

@@ -42,3 +42,10 @@ export const firmaBaglantisiniKaydet = ({ firmaKodu, baseUrl, isEntraID }) => {
   localStorage.setItem("firmaKodu", firmaKodu);
   setApiBaseURL(baseUrl);
 };
+
+/** "Firmayı Değiştir": kayıtlı bağlantıyı siler; kullanıcı yeniden firma adı ekranını görür. */
+export const firmaBaglantisiniTemizle = () => {
+  localStorage.removeItem("baseURL");
+  localStorage.removeItem("isEntraID");
+  localStorage.removeItem("firmaKodu");
+};

@@ -1,6 +1,6 @@
 {
   "girisYap": "Войти",
-  "anahtariDegistir": "Изменить ключ",
+  "firmayiDegistir": "Сменить компанию",
   "sifre": "Пароль",
   "kullaniciKodu": "Код пользователя",
   "microsoftIleGirisYap": "Войти через Microsoft",
@@ -699,7 +699,7 @@
   "agirEkipmanSahaYonetimi": "Управление тяжёлой техникой и объектами",
   "kullaniciAdi": "Имя пользователя",
   "lutfenKullaniciAdiniziGirin": "Пожалуйста, введите имя пользователя!",
-  "lisansAnahtarinizMiDegisti": "Ваш лицензионный ключ изменился?",
+  "firmanizMiDegisti": "Ваша компания изменилась?",
   "firmaAdiAciklama": "Чтобы пользоваться приложением, введите название вашей компании в поле ниже.",
   "firmaAdiniGirin": "Введите название компании",
   "lutfenFirmaAdiniGirin": "Пожалуйста, введите название компании.",

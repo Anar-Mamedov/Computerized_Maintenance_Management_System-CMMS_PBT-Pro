@@ -1,6 +1,6 @@
 {
   "girisYap": "Login",
-  "anahtariDegistir": "Change Key",
+  "firmayiDegistir": "Change Company",
   "sifre": "Password",
   "kullaniciKodu": "User Code",
   "microsoftIleGirisYap": "Sign in with Microsoft",
@@ -704,7 +704,7 @@
   "agirEkipmanSahaYonetimi": "Heavy Equipment & Site Management",
   "kullaniciAdi": "Username",
   "lutfenKullaniciAdiniziGirin": "Please enter your username!",
-  "lisansAnahtarinizMiDegisti": "Has your license key changed?",
+  "firmanizMiDegisti": "Has your company changed?",
   "firmaAdiAciklama": "Enter your company name below to use the application.",
   "firmaAdiniGirin": "Enter company name",
   "lutfenFirmaAdiniGirin": "Please enter your company name.",

@@ -1,6 +1,6 @@
 {
   "girisYap": "Giriş Yap",
-  "anahtariDegistir": "Anahtarı Değiştir",
+  "firmayiDegistir": "Firmayı Değiştir",
   "sifre": "Şifre",
   "kullaniciKodu": "Kullanıcı Kodu",
   "microsoftIleGirisYap": "Microsoft ile Giriş Yap",
@@ -1340,7 +1340,7 @@
   "agirEkipmanSahaYonetimi": "Ağır Ekipman & Saha Yönetimi",
   "kullaniciAdi": "Kullanıcı adı",
   "lutfenKullaniciAdiniziGirin": "Lütfen kullanıcı adınızı girin!",
-  "lisansAnahtarinizMiDegisti": "Lisans anahtarınız mı değişti?",
+  "firmanizMiDegisti": "Firmanız mı değişti?",
   "firmaAdiAciklama": "Uygulamayı kullanmak için aşağıdaki alana firmanızın adını girin.",
   "firmaAdiniGirin": "Firma adını girin",
   "lutfenFirmaAdiniGirin": "Lütfen firma adını girin.",

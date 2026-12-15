@@ -3,6 +3,7 @@ import { Button, Form, Input, message, Checkbox, Modal } from "antd";
 import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone, ArrowRightOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import AxiosInstance from "../../../api/http";
+import { firmaBaglantisiniTemizle } from "../firmaServisi";
 import { useSetRecoilState } from "recoil";
 import { userState } from "../../../state/userState";
 import ReCAPTCHA from "react-google-recaptcha"; // reCAPTCHA bileşenini import edin
@@ -292,8 +293,7 @@ export default function LoginForm() {
   };
 
   const handleClearBaseURL = () => {
-    localStorage.removeItem("baseURL");
-    localStorage.removeItem("isEntraID");
+    firmaBaglantisiniTemizle();
     window.location.reload();
   };
 
@@ -367,9 +367,9 @@ export default function LoginForm() {
       </Form>
 
       <div className="login-license">
-        <span>{t("lisansAnahtarinizMiDegisti")}</span>
+        <span>{t("firmanizMiDegisti")}</span>
         <button type="button" className="login-link" onClick={handleClearBaseURL} disabled={loading || microsoftLoading}>
-          {t("anahtariDegistir")}
+          {t("firmayiDegistir")}
         </button>
       </div>
 
