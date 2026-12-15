@@ -26,6 +26,9 @@ jobs:
         run: npm run build
         env:
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+          # PBT Firma Servisi kök adresi (giriş ekranında firma adı → baseURL). Gizli değil, derlenen JS'e gömülür;
+          # GitHub > Settings > Secrets and variables > Actions > Variables'ta tanımlı olmalı.
+          VITE_FIRMA_SERVISI_URL: ${{ vars.VITE_FIRMA_SERVISI_URL }}
 
       - name: Verify build output
         run: |
