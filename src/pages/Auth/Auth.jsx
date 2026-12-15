@@ -11,8 +11,8 @@ import pbtLogo from "../../assets/images/logo.png";
 import omegaLogo from "../../assets/images/omega-logo-turuncu.png";
 import RegistrationForm from "./components/RegistrationForm";
 import LanguageSelectbox from "../components/Language/LanguageSelectbox";
-import axios from "axios";
 import AxiosInstance, { setApiBaseURL } from "../../api/http";
+import { firmaBaglantisiGetir, firmaBaglantisiniKaydet, firmaSunucusunuDogrula } from "./firmaServisi";
 import "./Auth.css";
 
 const { Text, Link } = Typography;
@@ -30,12 +30,12 @@ export default function Auth() {
   const [target, setTarget] = React.useState("login"); // login veya register
   const [target1, setTarget1] = React.useState("login"); // login veya register
   const [baseURL, setBaseURL] = useState("");
+  const [firmaAdi, setFirmaAdi] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false); // Yükleme durumunu takip eden durum değişkeni
   const [loadingImage, setLoadingImage] = useState(false); // Yükleme durumu için yeni bir state
   const [logoUrl, setLogoUrl] = useState(null); // logo URL'i için state
   const [backgroundImageUrl, setBackgroundImageUrl] = useState(null); // Arka plan resmi URL'i için state
-  const [sslWarning, setSslWarning] = useState(""); // SSL uyarısı için state
 
   // Sayfa yüklendiğinde localStorage kontrolü yapılıyor
   useEffect(() => {
@@ -49,43 +49,50 @@ export default function Auth() {
     }
   }, []);
 
-  const saveBaseURL = () => {
-    const sanitizedBaseURL = baseURL.trim().replace(/\/+$/, "");
-    if (!sanitizedBaseURL) {
-      setErrorMessage("Geçerli Bir Bağlantı Anahtarı Giriniz.");
+  // Firmanın sunucusu eskisi gibi doğrulanır; bağlantı varsa kaydedilip giriş formuna geçilir.
+  const firmaSunucusunaBaglan = async (baglanti) => {
+    try {
+      const sunucu = await firmaSunucusunuDogrula(baglanti.baseUrl);
+      if (!sunucu) {
+        console.error("Firma sunucusu veritabanına bağlanamıyor:", baglanti.baseUrl);
+        setErrorMessage(t("firmaSunucusunaBaglanilamadi"));
+        return;
+      }
+
+      firmaBaglantisiniKaydet({ ...baglanti, isEntraID: sunucu.isEntraID });
+      setBaseURL(baglanti.baseUrl);
+      setTarget("login");
+      setTarget1("login");
+    } catch (error) {
+      console.error("Firma sunucusuna ulaşılamadı:", error);
+      setErrorMessage(t("firmaSunucusunaBaglanilamadi"));
+    }
+  };
+
+  // Kullanıcı bağlantı anahtarı yerine firma adını yazar; adres PBT Firma Servisi'nden alınır.
+  const firmayiKaydet = async () => {
+    const girilenFirmaAdi = firmaAdi.trim();
+    if (!girilenFirmaAdi) {
+      setErrorMessage(t("lutfenFirmaAdiniGirin"));
       return;
     }
 
     setLoading(true);
-    axios
-      .get(`${sanitizedBaseURL}/api/VeritabaniBaglantiKontrol`)
-      .then((response) => {
-        if (response.data.baglantiDurumu === true) {
-          localStorage.setItem("baseURL", sanitizedBaseURL);
-          localStorage.setItem("isEntraID", JSON.stringify(response.data.isEntraID));
-          setApiBaseURL(sanitizedBaseURL);
-          setBaseURL(sanitizedBaseURL);
-          setErrorMessage("");
-          setTarget("login");
-          setTarget1("login");
-        } else {
-          console.error("URL is not valid or server is not responding correctly.");
-          setErrorMessage("Geçerli Bir Bağlantı Anahtarı Giriniz.");
-        }
-      })
-      .catch((error) => {
-        console.error("Error occurred while trying to reach the URL:", error);
-        setErrorMessage("Geçerli Bir Bağlantı Anahtarı Giriniz.");
-      })
-      .finally(() => setLoading(false));
+    setErrorMessage("");
+    try {
+      const baglanti = await firmaBaglantisiGetir(girilenFirmaAdi);
+      if (baglanti) {
+        await firmaSunucusunaBaglan(baglanti);
+      } else {
+        setErrorMessage(t("firmaBulunamadi"));
+      }
+    } catch (error) {
+      console.error("Firma servisine ulaşılamadı:", error);
+      setErrorMessage(t("firmaBilgisiAlinamadi"));
+    } finally {
+      setLoading(false);
+    }
   };
-
-  // const saveBaseURL = () => {
-  //   localStorage.setItem("baseURL", baseURL);
-  //   window.location.reload();
-  //   // setTarget("login");
-  //   // baseURL kaydedildikten sonra login ekranına geçiş
-  // };
 
   // Giriş arka planı backend'den (ResimGetirById?id=2); yoksa ATS'deki gibi varsayılan görsel beyaz perdeyle.
   const loginBackgroundImage = backgroundImageUrl ? `url(${backgroundImageUrl})` : `linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5)), url(${backgroundBaseURL})`;
@@ -180,16 +187,6 @@ export default function Auth() {
     };
   }, [logoUrl, backgroundImageUrl]);
 
-  const handleBaseURLChange = (e) => {
-    const url = e.target.value;
-    setBaseURL(url);
-    if (url.startsWith("http:") && !url.startsWith("https:")) {
-      setSslWarning("SSL sertifikası olmayan bir bağlantı anahtarı girdiniz lütfen site ayarlarından Güvenli Olmayan İçerik ayarına izin verin.");
-    } else {
-      setSslWarning("");
-    }
-  };
-
   const toggleTarget = () => {
     setTarget1(target1 === "login" ? "register" : "login");
   };
@@ -216,23 +213,11 @@ export default function Auth() {
                   flexDirection: "column",
                 }}
               >
-                <Text style={{ textAlign: "center" }}>Uygulamayı kullanmak için aşağıdaki alana veri tabanı bağlantı anahtarını girin.</Text>
-                {sslWarning && (
-                  <Text
-                    style={{
-                      color: "red",
-                      marginBottom: "-5px",
-                      marginTop: "5px",
-                      textAlign: "center",
-                    }}
-                  >
-                    {sslWarning}
-                  </Text>
-                )}
+                <Text style={{ textAlign: "center" }}>{t("firmaAdiAciklama")}</Text>
               </div>
 
-              <Form style={{ width: "300px" }}>
-                <Input placeholder="Bağlantı Anahtarını Girin" value={baseURL} onChange={handleBaseURLChange} name="baseURL" autoComplete="on" />
+              <Form style={{ width: "300px" }} onFinish={firmayiKaydet}>
+                <Input placeholder={t("firmaAdiniGirin")} value={firmaAdi} onChange={(e) => setFirmaAdi(e.target.value)} name="firmaAdi" autoComplete="organization" autoFocus />
                 {errorMessage && (
                   <p
                     style={{
@@ -244,11 +229,8 @@ export default function Auth() {
                     {errorMessage}
                   </p>
                 )}
-                {/* <Button type="primary" onClick={saveBaseURL} style={{ marginTop: 20, width: "100%" }}>
-                  Kaydet
-                </Button> */}
-                <Button type="primary" onClick={saveBaseURL} style={{ marginTop: 20, width: "100%" }} disabled={loading}>
-                  {loading ? <Spin /> : "Kaydet"}
+                <Button type="primary" htmlType="submit" style={{ marginTop: 20, width: "100%" }} disabled={loading}>
+                  {loading ? <Spin /> : t("kaydet")}
                 </Button>
               </Form>
             </div>
