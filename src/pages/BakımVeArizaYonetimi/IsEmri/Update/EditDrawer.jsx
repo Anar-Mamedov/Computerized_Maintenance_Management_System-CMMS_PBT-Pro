@@ -405,7 +405,7 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
       setValue("genelGiderlerOngorulen", item.ISM_MALIYET_GENELGIDER_O);
       setValue("indirimGercek", item.ISM_MALIYET_INDIRIM);
       setValue("indirimOngorulen", item.ISM_MALIYET_INDIRIM_O);
-      setValue("kdvGercek", item.ISM_MALIYET_KDV);
+      setValue("kdvGercek", item.ISM_MALIYET_KDV ?? 0);
       setValue("kdvOngorulen", item.ISM_MALIYET_KDV_O);
       setValue("toplamMaliyetGercek", item.ISM_MALIYET_TOPLAM);
       setValue("toplamMaliyetOngorulen", item.ISM_MALIYET_TOPLAM_O);

@@ -3235,5 +3235,15 @@
   "yonetimPaneli.grup.ipucu.pay": "{{grup}} gider payı detayları",
   "malzemeTanimlari.sil.silindi": "{{count}} kayıt silindi.",
   "malzemeTanimlari.sil.silinemedi": "{{count}} kayıt silinemedi.",
-  "malzemeTanimlari.sil.hata": "Silme işlemi sırasında bir sorun oluştu."
+  "malzemeTanimlari.sil.hata": "Silme işlemi sırasında bir sorun oluştu.",
+  "workOrder.costs.title": "Maliyetler",
+  "workOrder.costs.actual": "Gerçekleşen",
+  "workOrder.costs.planned": "Öngörülen",
+  "workOrder.costs.material": "Malzeme Maliyeti:",
+  "workOrder.costs.labor": "İşçilik Maliyeti:",
+  "workOrder.costs.externalService": "Dış Servis Maliyeti:",
+  "workOrder.costs.overhead": "Genel Giderler:",
+  "workOrder.costs.discount": "İndirim:",
+  "workOrder.costs.vat": "KDV Tutarı:",
+  "workOrder.costs.total": "Toplam Maliyet:"
 }

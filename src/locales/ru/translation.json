@@ -2547,5 +2547,15 @@
   "yonetimPaneli.grup.ipucu.pay": "Детали доли расходов: {{grup}}",
   "malzemeTanimlari.sil.silindi": "Удалено записей: {{count}}.",
   "malzemeTanimlari.sil.silinemedi": "Не удалось удалить записей: {{count}}.",
-  "malzemeTanimlari.sil.hata": "При удалении произошла ошибка."
+  "malzemeTanimlari.sil.hata": "При удалении произошла ошибка.",
+  "workOrder.costs.title": "Затраты",
+  "workOrder.costs.actual": "Фактические",
+  "workOrder.costs.planned": "Плановые",
+  "workOrder.costs.material": "Затраты на материалы:",
+  "workOrder.costs.labor": "Затраты на работы:",
+  "workOrder.costs.externalService": "Затраты на внешний сервис:",
+  "workOrder.costs.overhead": "Накладные расходы:",
+  "workOrder.costs.discount": "Скидка:",
+  "workOrder.costs.vat": "Сумма НДС:",
+  "workOrder.costs.total": "Общие затраты:"
 }

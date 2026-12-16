@@ -2635,5 +2635,15 @@
   "yonetimPaneli.grup.ipucu.pay": "{{grup}} cost share details",
   "malzemeTanimlari.sil.silindi": "{{count}} record(s) deleted.",
   "malzemeTanimlari.sil.silinemedi": "{{count}} record(s) could not be deleted.",
-  "malzemeTanimlari.sil.hata": "A problem occurred while deleting."
+  "malzemeTanimlari.sil.hata": "A problem occurred while deleting.",
+  "workOrder.costs.title": "Costs",
+  "workOrder.costs.actual": "Actual",
+  "workOrder.costs.planned": "Planned",
+  "workOrder.costs.material": "Material Cost:",
+  "workOrder.costs.labor": "Labor Cost:",
+  "workOrder.costs.externalService": "External Service Cost:",
+  "workOrder.costs.overhead": "Overheads:",
+  "workOrder.costs.discount": "Discount:",
+  "workOrder.costs.vat": "VAT Amount:",
+  "workOrder.costs.total": "Total Cost:"
 }

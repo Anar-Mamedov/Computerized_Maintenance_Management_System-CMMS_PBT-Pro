@@ -2551,5 +2551,15 @@
   "yonetimPaneli.grup.ipucu.pay": "{{grup}} xərc payı detalları",
   "malzemeTanimlari.sil.silindi": "{{count}} qeyd silindi.",
   "malzemeTanimlari.sil.silinemedi": "{{count}} qeyd silinmədi.",
-  "malzemeTanimlari.sil.hata": "Silmə zamanı problem yarandı."
+  "malzemeTanimlari.sil.hata": "Silmə zamanı problem yarandı.",
+  "workOrder.costs.title": "Xərclər",
+  "workOrder.costs.actual": "Faktiki",
+  "workOrder.costs.planned": "Planlaşdırılan",
+  "workOrder.costs.material": "Material xərci:",
+  "workOrder.costs.labor": "İşçilik xərci:",
+  "workOrder.costs.externalService": "Xarici servis xərci:",
+  "workOrder.costs.overhead": "Ümumi xərclər:",
+  "workOrder.costs.discount": "Endirim:",
+  "workOrder.costs.vat": "ƏDV məbləği:",
+  "workOrder.costs.total": "Ümumi xərc:"
 }

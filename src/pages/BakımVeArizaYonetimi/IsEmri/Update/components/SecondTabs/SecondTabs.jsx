@@ -10,6 +10,7 @@ import DuruslarListesiTablo from "./components/Duruslar/DuruslarListesiTablo";
 import OlcumDegerleriListesiTablo from "./components/OlcumDegerleri/OlcumDegerleriListesiTablo";
 import SureBilgileri from "./components/SureBilgileri/SureBilgileri";
 import Maliyetler from "./components/Maliyetler/Maliyetler";
+import { useIsEmriMaliyetleri } from "./components/Maliyetler/maliyetHesabi";
 import Notlar from "./components/Notlar/Notlar";
 import ResimUpload from "./components/Resim/ResimUpload";
 import DosyaUpload from "./components/Dosya/DosyaUpload";
@@ -21,6 +22,7 @@ export default function SecondTabs({ fieldRequirements, assignmentRequestKey, in
   const { watch } = useFormContext();
   const [activeTabKey, setActiveTabKey] = useState(initialActiveTabKey || "1"); // Default to the first tab
   const [dataCount, setDataCount] = useState([]);
+  useIsEmriMaliyetleri();
 
   // Modify the onChange handler to update the active tab state
   const onChange = (key) => {
