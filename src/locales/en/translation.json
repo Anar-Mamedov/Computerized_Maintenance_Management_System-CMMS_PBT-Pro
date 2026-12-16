@@ -2632,5 +2632,8 @@
   "yonetimPaneli.ekipman.tumunuIncele": "Review All Equipment →",
   "yonetimPaneli.grup.ipucu.ekipmanlar": "Open {{grup}} equipment list",
   "yonetimPaneli.grup.ipucu.hareketler": "Open {{grup}} cost movements",
-  "yonetimPaneli.grup.ipucu.pay": "{{grup}} cost share details"
+  "yonetimPaneli.grup.ipucu.pay": "{{grup}} cost share details",
+  "malzemeTanimlari.sil.silindi": "{{count}} record(s) deleted.",
+  "malzemeTanimlari.sil.silinemedi": "{{count}} record(s) could not be deleted.",
+  "malzemeTanimlari.sil.hata": "A problem occurred while deleting."
 }

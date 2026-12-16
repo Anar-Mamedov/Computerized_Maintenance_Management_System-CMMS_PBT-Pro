@@ -2548,5 +2548,8 @@
   "yonetimPaneli.ekipman.tumunuIncele": "Bütün avadanlıqlara bax →",
   "yonetimPaneli.grup.ipucu.ekipmanlar": "{{grup}} avadanlıq siyahısını aç",
   "yonetimPaneli.grup.ipucu.hareketler": "{{grup}} xərc hərəkətlərini aç",
-  "yonetimPaneli.grup.ipucu.pay": "{{grup}} xərc payı detalları"
+  "yonetimPaneli.grup.ipucu.pay": "{{grup}} xərc payı detalları",
+  "malzemeTanimlari.sil.silindi": "{{count}} qeyd silindi.",
+  "malzemeTanimlari.sil.silinemedi": "{{count}} qeyd silinmədi.",
+  "malzemeTanimlari.sil.hata": "Silmə zamanı problem yarandı."
 }

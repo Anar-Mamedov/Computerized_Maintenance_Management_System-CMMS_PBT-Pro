@@ -2,15 +2,24 @@ import React, { useCallback, useMemo } from "react";
 import AxiosInstance from "../../../../../../api/http";
 import { message, Popconfirm } from "antd";
 import { QuestionCircleOutlined } from "@ant-design/icons";
+import { useTranslation } from "react-i18next";
+
+const successStatuses = new Set([200, 201, 202]);
+
+// AxiosInstance cevabın gövdesini döndürür: { has_error, status_code, status }.
+const isDeleted = (result) => result.status === "fulfilled" && !result.value?.has_error && successStatuses.has(result.value?.status_code);
+
+// Backend'in neden silinemediğini anlatan mesajı (hata cevabının ya da HTTP hatasının gövdesindeki status).
+const failureReason = (result) => (result.status === "fulfilled" ? result.value?.status : result.reason?.response?.data?.status);
 
 export default function Sil({ selectedRows, refreshTableData, disabled, hidePopover, icon, iconColor, title, description }) {
+  const { t } = useTranslation();
   const rows = useMemo(() => (Array.isArray(selectedRows) ? selectedRows : []), [selectedRows]);
   const isDisabled = disabled || rows.length === 0;
 
   const handleDelete = useCallback(async () => {
     if (rows.length === 0) return;
 
-    const successStatuses = new Set([200, 201, 202]);
     try {
       const results = await Promise.allSettled(
         rows.map((row) => {
@@ -19,22 +28,23 @@ export default function Sil({ selectedRows, refreshTableData, disabled, hidePopo
         })
       );
 
-      const successes = results.filter((result) => result.status === "fulfilled" && successStatuses.has(result.value?.data?.statusCode)).length;
-      const failures = results.length - successes;
+      const successes = results.filter(isDeleted).length;
+      const failures = results.filter((result) => !isDeleted(result));
 
       if (successes) {
-        message.success(`${successes} kayıt silindi.`);
+        message.success(t("malzemeTanimlari.sil.silindi", { count: successes }));
       }
-      if (failures) {
-        message.error(`${failures} kayıt silinemedi.`);
+      if (failures.length) {
+        const reason = failures.map(failureReason).find(Boolean);
+        message.error([t("malzemeTanimlari.sil.silinemedi", { count: failures.length }), reason].filter(Boolean).join(" "));
       }
 
       refreshTableData?.();
       hidePopover?.();
     } catch (error) {
-      message.error("Silme işlemi sırasında bir sorun oluştu.");
+      message.error(t("malzemeTanimlari.sil.hata"));
     }
-  }, [hidePopover, refreshTableData, rows]);
+  }, [hidePopover, refreshTableData, rows, t]);
 
   return (
     <div style={isDisabled ? { display: "none" } : {}}>
