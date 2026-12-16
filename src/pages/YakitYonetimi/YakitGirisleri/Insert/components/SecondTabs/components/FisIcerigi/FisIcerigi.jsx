@@ -93,6 +93,14 @@ export default function SecondTabs() {
     }
   }, [watchStokKullanim, watchLokasyonId, watchYakitTipId, setValue]);
 
+  // Depo seçilince birim fiyat deponun çıkış fiyatından gelir (yakıt depodan araca çıkar), Tutar aşağıdaki hesapla güncellenir.
+  const depoSecildi = (depoId) => {
+    const depo = yakitDepolari.find((item) => (item.TB_DEPO_ID || item.ID) === depoId);
+    if (depo?.CIKIS_FIYAT !== null && depo?.CIKIS_FIYAT !== undefined) {
+      setValue("Fiyat", depo.CIKIS_FIYAT);
+    }
+  };
+
   // Doküman Madde 2: Araç Seçildiğinde Ön Bilgi Çekme
   useEffect(() => {
     if (watchMakineId) {
@@ -315,6 +323,10 @@ export default function SecondTabs() {
     render={({ field }) => (
       <Select
         {...field}
+        onChange={(depoId) => {
+          field.onChange(depoId);
+          depoSecildi(depoId);
+        }}
         showSearch
         allowClear
         // Stok kullanımı seçili değilse veya yükleniyorsa disable et
