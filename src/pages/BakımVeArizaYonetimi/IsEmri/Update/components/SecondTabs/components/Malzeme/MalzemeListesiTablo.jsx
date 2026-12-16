@@ -11,6 +11,7 @@ import { paraBirimiEkle } from "../../../../../../../../utils/paraBirimi";
 import CreateModal from "./Insert/CreateModal";
 import MalzemeTablo from "./Insert/Stoklu/MalzemeTablo";
 import EditModal from "./Update/EditModal";
+import { maliyetToplami } from "../Maliyetler/maliyetHesabi";
 
 const { Text } = Typography;
 
@@ -212,7 +213,7 @@ export default function MalzemeListesiTablo({ isActive }) {
   const paraBirimi = useParaBirimi();
   const [loading, setLoading] = useState(false);
   const [actionVisible, setActionVisible] = useState(false);
-  const { watch } = useFormContext();
+  const { watch, setValue } = useFormContext();
   const [data, setData] = useState([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [selectedRows, setSelectedRows] = useState([]);
@@ -309,6 +310,7 @@ export default function MalzemeListesiTablo({ isActive }) {
         .then((response) => {
           const fetchedData = getResponseData(response).map(normalizeMaterialItem);
           setData(fetchedData);
+          setValue("malzemeMaliyetiGercek", maliyetToplami(fetchedData, "Tutar"));
           setSelectedRowKeys([]);
           setSelectedRows([]);
         })
@@ -317,7 +319,7 @@ export default function MalzemeListesiTablo({ isActive }) {
         })
         .finally(() => setLoading(false));
     }
-  }, [secilenIsEmriID, isActive]);
+  }, [secilenIsEmriID, isActive, setValue]);
 
   const refreshTable = useCallback(() => {
     fetch();
