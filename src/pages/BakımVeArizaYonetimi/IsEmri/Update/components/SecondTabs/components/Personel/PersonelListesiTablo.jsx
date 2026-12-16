@@ -9,6 +9,7 @@ import { paraBirimiEkle } from "../../../../../../../../utils/paraBirimi";
 import CreateModal from "./Insert/CreateModal";
 import EditModal from "./Update/EditModal";
 import ContextMenu from "./components/ContextMenu/ContextMenu.jsx";
+import { maliyetToplami } from "../Maliyetler/maliyetHesabi";
 
 const PersonnelListWrapper = styled.div`
   margin-bottom: 25px;
@@ -177,7 +178,7 @@ export default function PersonelListesiTablo({ isActive, assignmentRequestKey })
   const { t } = useTranslation();
   const paraBirimi = useParaBirimi();
   const [loading, setLoading] = useState(false);
-  const { watch } = useFormContext();
+  const { watch, setValue } = useFormContext();
   const [data, setData] = useState([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
   const [selectedRows, setSelectedRows] = useState([]);
@@ -259,6 +260,7 @@ export default function PersonelListesiTablo({ isActive, assignmentRequestKey })
           const responseData = Array.isArray(response) ? response : response?.data || [];
           const fetchedData = responseData.map(normalizePersonnelItem);
           setData(fetchedData);
+          setValue("iscilikMaliyetiGercek", maliyetToplami(fetchedData, "IDK_MALIYET"));
           setSelectedRowKeys([]);
           setSelectedRows([]);
         })
@@ -267,7 +269,7 @@ export default function PersonelListesiTablo({ isActive, assignmentRequestKey })
         })
         .finally(() => setLoading(false));
     }
-  }, [secilenIsEmriID, isActive]);
+  }, [secilenIsEmriID, isActive, setValue]);
 
   const refreshTable = useCallback(() => {
     fetch();
