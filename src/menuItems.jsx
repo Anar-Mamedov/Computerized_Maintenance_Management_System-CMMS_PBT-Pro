@@ -220,6 +220,8 @@ export const rawItems = [
       getItem("İş Talebi Kullanıcıları", "isTalebiKullanicilari", true, undefined, true, "KLL_WEB_ISTKUL"),
       getItem("Ayarlar", "Ayarlar", undefined, undefined, false, "KLL_WEB_AYARLAR"),
     ],
-    false
+    false,
+    // Müşteriler Yönetim'i alt ekranlarıyla tek tek değil, tek yetkiyle kapatıyor (yetki ekranında "Yönetim Modülü").
+    "KLL_WEB_AYARLAR"
   ),
 ];
