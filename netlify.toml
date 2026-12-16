@@ -1,3 +1,9 @@
+# Netlify derlemesinin (pbtpro.netlify.app) ortam değişkenleri.
+# PBT Firma Servisi kök adresi: giriş ekranında firma adı → baseURL. Gizli değil, derlenen JS'e gömülür.
+# GitHub Actions (FTP) derlemesi aynı değeri repo Variables'tan alır (.github/workflows/deploy.yml).
+[build.environment]
+VITE_FIRMA_SERVISI_URL = "https://apiba.pbtpro.net"
+
 [[redirects]]
 from = "/*"
 to = "/index.html"
