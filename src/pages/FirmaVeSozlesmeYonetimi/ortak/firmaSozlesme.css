@@ -947,10 +947,6 @@
   line-height: 1.7;
 }
 
-.fs-section-gap {
-  margin-top: 28px;
-}
-
 .fs-person-card,
 .fs-custom-row {
   background: var(--fs-muted);
