@@ -1,0 +1,73 @@
+import React, { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import SiralamaDugmesi from "../../ortak/components/SiralamaDugmesi";
+import DurumRozeti from "../../ortak/components/DurumRozeti";
+import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { bos, kalanGunMetni, kalanGunSinifi, tarihMetni, tutarMetni } from "../../ortak/bicim";
+import { sozlesmeDetayYolu } from "../sozlesmeYollari";
+import { firmaDetayYolu } from "../../FirmaTanimlari/firmaYollari";
+
+/** Sözleşme listesi kolonları (tasarımdaki sıra ve oranlar); Sektör kolonu filtre satırındaki kutuyla açılır. */
+export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster) {
+  const { t, i18n } = useTranslation();
+  const paraBirimi = useParaBirimi();
+
+  return useMemo(() => {
+    const baslik = (anahtar, alan) => <SiralamaDugmesi etiket={t(anahtar)} alan={alan} siralama={siralama} onSirala={onSirala} />;
+    const kolonlar = [
+      {
+        key: "CAS_TANIM",
+        width: 213,
+        title: baslik("firmaSozlesme.sozlesme.sozlesmeTanimi", "CAS_TANIM"),
+        render: (_, satir) => (
+          <>
+            <Link to={sozlesmeDetayYolu(satir.TB_CARI_SOZLESME_ID)}>{satir.CAS_TANIM}</Link>
+            <small>{bos(satir.CAS_SOZLESME_NO)}</small>
+          </>
+        ),
+      },
+      {
+        key: "FIRMA_TANIM",
+        width: 184,
+        title: baslik("firmaSozlesme.sozlesme.firma", "FIRMA_TANIM"),
+        render: (_, satir) => (
+          <>
+            {satir.CAS_CARI_ID ? (
+              <Link className="fs-subtle-link" to={firmaDetayYolu(satir.CAS_CARI_ID, { sekme: "sozlesmeler" })}>
+                {bos(satir.FIRMA_TANIM)}
+              </Link>
+            ) : (
+              "—"
+            )}
+            <small>{bos(satir.FIRMA_KOD)}</small>
+          </>
+        ),
+      },
+      ...(sektorGoster ? [{ key: "SEKTOR", width: 100, title: baslik("firmaSozlesme.firma.sektor", "SEKTOR"), render: (_, satir) => bos(satir.SEKTOR) }] : []),
+      { key: "SOZLESME_TIPI", width: 129, title: baslik("firmaSozlesme.sozlesme.sozlesmeTipi", "SOZLESME_TIPI"), render: (_, satir) => bos(satir.SOZLESME_TIPI) },
+      { key: "LOKASYON", width: 103, title: baslik("firmaSozlesme.lokasyon", "LOKASYON"), render: (_, satir) => bos(satir.LOKASYON) },
+      {
+        key: "CAS_SOZLESME_BEDELI",
+        width: 125,
+        align: "right",
+        title: baslik("firmaSozlesme.sozlesme.sozlesmeBedeli", "CAS_SOZLESME_BEDELI"),
+        render: (_, satir) => (
+          <span className="fs-money-cell">
+            {tutarMetni(satir.CAS_SOZLESME_BEDELI, i18n.language)} <span>{paraBirimi}</span>
+          </span>
+        ),
+      },
+      { key: "CAS_BASLANGIC_TARIH", width: 91, title: baslik("firmaSozlesme.sozlesme.baslangic", "CAS_BASLANGIC_TARIH"), render: (_, satir) => tarihMetni(satir.CAS_BASLANGIC_TARIH, i18n.language) },
+      { key: "CAS_BITIS_TARIH", width: 90, title: baslik("firmaSozlesme.sozlesme.bitis", "CAS_BITIS_TARIH"), render: (_, satir) => tarihMetni(satir.CAS_BITIS_TARIH, i18n.language) },
+      {
+        key: "KALAN_GUN",
+        width: 95,
+        title: baslik("firmaSozlesme.sozlesme.kalanGun", "KALAN_GUN"),
+        render: (_, satir) => <span className={kalanGunSinifi(satir.KALAN_GUN, satir.DURUM)}>{kalanGunMetni(satir.KALAN_GUN, t)}</span>,
+      },
+      { key: "DURUM", width: 77, title: baslik("firmaSozlesme.durum.baslik", "DURUM"), render: (_, satir) => <DurumRozeti deger={satir.DURUM} /> },
+    ];
+    return kolonlar;
+  }, [t, i18n.language, paraBirimi, siralama, onSirala, sektorGoster]);
+}
