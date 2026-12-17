@@ -3,15 +3,15 @@ import { ConfigProvider, Grid, message } from "antd";
 import { FormProvider, useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LuCalendarClock, LuCheckCircle2, LuClock, LuFileText, LuSettings2, LuX } from "react-icons/lu";
+import { LuCalendarClock, LuCheckCircle2, LuClock, LuFileText, LuSettings2 } from "react-icons/lu";
 import { FS_TEMA } from "../../ortak/components/tema";
 import KpiKarti from "../../ortak/components/KpiKarti";
 import ListeAracCubugu from "../../ortak/components/ListeAracCubugu";
 import ListeTablosu from "../../ortak/components/ListeTablosu";
 import Sayfalama from "../../ortak/components/Sayfalama";
-import OnayModali from "../../ortak/components/OnayModali";
 import useListeVerisi from "../../ortak/useListeVerisi";
 import useSayfaliListe from "../../ortak/useSayfaliListe";
+import useKayitDrawer from "../../ortak/useKayitDrawer";
 import { hataMetni, sozlesmeExcelGetir, sozlesmeListesiGetir, sozlesmeOzetiGetir, sozlesmeSil } from "../../ortak/firmaSozlesmeServisi";
 import useDebounce from "../../../../hooks/useDebounce";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
@@ -20,7 +20,7 @@ import useSozlesmeKolonlari from "./useSozlesmeKolonlari";
 import { sozlesmeleriExceleYaz } from "./sozlesmeExceli";
 import { SOZLESME_FILTRE_VARSAYILANLARI, sozlesmeFiltreGovdesi, sozlesmeFiltresiVar } from "./sozlesmeListeGovdesi";
 import SozlesmeTipiModali from "../SozlesmeTipleri/SozlesmeTipiModali";
-import { YENI_SOZLESME, sozlesmeDetayYolu } from "../sozlesmeYollari";
+import SozlesmeDrawer from "../Detay/SozlesmeDrawer";
 import { firmaDetayYolu } from "../../FirmaTanimlari/firmaYollari";
 import "../../ortak/firmaSozlesme.css";
 
@@ -29,6 +29,7 @@ const VARSAYILAN_SIRALAMA = { SortField: "CAS_BITIS_TARIH", SortDir: "asc" };
 /**
  * Firma Sözleşmeleri listesi. Üstteki 4 KPI kartı listeden ayrı (GetSozlesmeOzet), aynı filtre gövdesiyle gelir.
  * Seçili sözleşmeler için Düzenle, Firma Kartını Aç, Seçilenleri İndir ve Sil; araç çubuğunda Sözleşme Tipleri.
+ * Sözleşme, liste yerinde kalırken sağdan açılan sözleşme drawer'ında düzenlenir (uygulamadaki diğer ekranlar gibi).
  */
 export default function SozlesmeListesi() {
   const { t, i18n } = useTranslation();
@@ -48,11 +49,10 @@ export default function SozlesmeListesi() {
   const [filtreAcik, setFiltreAcik] = useState(false);
   const [sektorGoster, setSektorGoster] = useState(false);
   const [seciliAnahtarlar, setSeciliAnahtarlar] = useState([]);
-  const [uyari, setUyari] = useState("");
-  const [silinecekler, setSilinecekler] = useState([]);
   const [islemSuruyor, setIslemSuruyor] = useState(false);
   const [indiriliyor, setIndiriliyor] = useState(false);
   const [tipModaliAcik, setTipModaliAcik] = useState(false);
+  const sozlesmeDrawer = useKayitDrawer();
 
   const satirlar = useMemo(
     () => (listeVerisi.yanit?.data || []).map((satir, sira) => ({ ...satir, clientKey: `${satir.TB_CARI_SOZLESME_ID}-${sira}` })),
@@ -60,19 +60,15 @@ export default function SozlesmeListesi() {
   );
   const ozet = ozetVerisi.yanit?.data || {};
   const toplam = listeVerisi.yanit?.pagination?.TotalRecords ?? 0;
-  const kolonlar = useSozlesmeKolonlari(liste.siralama, liste.setSiralama, sektorGoster);
+  const kolonlar = useSozlesmeKolonlari(liste.siralama, liste.setSiralama, sektorGoster, { onSozlesmeAc: sozlesmeDrawer.ac });
 
   useEffect(() => {
     setSeciliAnahtarlar([]);
   }, [satirlar]);
 
   useEffect(() => {
-    setUyari("");
-  }, [filtreGovdesi]);
-
-  useEffect(() => {
     const hata = listeVerisi.hata || ozetVerisi.hata;
-    if (hata) setUyari(hataMetni(hata, t));
+    if (hata) message.error(hataMetni(hata, t));
   }, [listeVerisi.hata, ozetVerisi.hata, t]);
 
   const seciliSatirlar = satirlar.filter((satir) => seciliAnahtarlar.includes(satir.clientKey));
@@ -99,14 +95,12 @@ export default function SozlesmeListesi() {
   const sil = async () => {
     setIslemSuruyor(true);
     try {
-      const sonuc = await sozlesmeSil(silinecekler);
+      const sonuc = await sozlesmeSil(seciliIdler);
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
-      setUyari("");
       yenile();
     } catch (islemHatasi) {
-      setUyari(hataMetni(islemHatasi, t));
+      message.error(hataMetni(islemHatasi, t));
     } finally {
-      setSilinecekler([]);
       setIslemSuruyor(false);
     }
   };
@@ -115,16 +109,16 @@ export default function SozlesmeListesi() {
     { key: "duzenle", label: t("firmaSozlesme.duzenle"), disabled: !tekSecili },
     { key: "firmaKarti", label: t("firmaSozlesme.sozlesme.firmaKartiniAc"), disabled: !tekSecili?.CAS_CARI_ID },
     { key: "indir", label: t("firmaSozlesme.sozlesme.secilenleriIndir"), disabled: indiriliyor },
-    { key: "sil", label: t("firmaSozlesme.sil"), disabled: islemSuruyor },
+    { key: "sil", label: t("firmaSozlesme.sil"), disabled: islemSuruyor, silmeOnayi: t("firmaSozlesme.sozlesme.silMetni", { sayi: seciliIdler.length }) },
     { type: "divider" },
     { key: "secimiTemizle", label: t("firmaSozlesme.secimiTemizle") },
   ];
 
   const menuSecildi = (anahtar) => {
-    if (anahtar === "duzenle") navigate(sozlesmeDetayYolu(tekSecili.TB_CARI_SOZLESME_ID));
+    if (anahtar === "duzenle") sozlesmeDrawer.ac({ sozlesmeId: tekSecili.TB_CARI_SOZLESME_ID });
     if (anahtar === "firmaKarti") navigate(firmaDetayYolu(tekSecili.CAS_CARI_ID, { sekme: "sozlesmeler" }));
     if (anahtar === "indir") indir();
-    if (anahtar === "sil") setSilinecekler(seciliIdler);
+    if (anahtar === "sil") sil();
     if (anahtar === "secimiTemizle") setSeciliAnahtarlar([]);
   };
 
@@ -149,7 +143,7 @@ export default function SozlesmeListesi() {
               seciliSayisi={seciliIdler.length}
               menuOgeleri={menuOgeleri}
               onMenu={menuSecildi}
-              onEkle={() => navigate(sozlesmeDetayYolu(YENI_SOZLESME))}
+              onEkle={() => sozlesmeDrawer.ac()}
               ekDugmeler={
                 <button type="button" className="fs-button" onClick={() => setTipModaliAcik(true)}>
                   <LuSettings2 size={15} />
@@ -161,15 +155,6 @@ export default function SozlesmeListesi() {
               <SozlesmeFiltreleri onTemizle={() => filtreFormu.reset(SOZLESME_FILTRE_VARSAYILANLARI)} sektorGoster={sektorGoster} onSektorGoster={setSektorGoster} />
             )}
           </FormProvider>
-
-          {uyari && (
-            <div className="fs-error-message" role="alert">
-              {uyari}
-              <button type="button" className="fs-icon-button" aria-label={t("firmaSozlesme.uyariyiKapat")} onClick={() => setUyari("")}>
-                <LuX size={16} />
-              </button>
-            </div>
-          )}
 
           <ListeTablosu
             kolonlar={kolonlar}
@@ -192,16 +177,8 @@ export default function SozlesmeListesi() {
           />
         </section>
 
-        <OnayModali
-          acik={silinecekler.length > 0}
-          baslik={t("firmaSozlesme.sozlesme.silBaslik")}
-          metin={t("firmaSozlesme.sozlesme.silMetni", { sayi: silinecekler.length })}
-          onayMetni={t("firmaSozlesme.sil")}
-          yukleniyor={islemSuruyor}
-          onOnay={sil}
-          onKapat={() => setSilinecekler([])}
-        />
         <SozlesmeTipiModali acik={tipModaliAcik} onKapat={() => setTipModaliAcik(false)} />
+        <SozlesmeDrawer key={sozlesmeDrawer.anahtar} acik={sozlesmeDrawer.acik} {...sozlesmeDrawer.secenekler} onKapat={sozlesmeDrawer.kapat} onKaydedildi={yenile} />
       </div>
     </ConfigProvider>
   );

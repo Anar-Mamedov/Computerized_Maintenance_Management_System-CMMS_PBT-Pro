@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { LuPlus, LuTrash2 } from "react-icons/lu";
 import MakineTablo from "../../../../../utils/components/Machina/MakineTablo";
 import BosDurum from "../../../ortak/components/BosDurum";
-import OnayModali from "../../../ortak/components/OnayModali";
+import SilmeOnayi from "../../../ortak/components/SilmeOnayi";
 import { bos } from "../../../ortak/bicim";
 import { ekipmanEkle, ekipmanlariCikar, ekipmanlariGetir, hataMetni } from "../../../ortak/firmaSozlesmeServisi";
 
@@ -19,8 +19,6 @@ export default function IlgiliEkipmanlar({ sozlesmeId, onSayiDegisti }) {
   const [yukleniyor, setYukleniyor] = useState(false);
   const [seciciAcik, setSeciciAcik] = useState(false);
   const [seciliAnahtarlar, setSeciliAnahtarlar] = useState([]);
-  const [cikarOnayi, setCikarOnayi] = useState(false);
-  const [uyari, setUyari] = useState("");
 
   const getir = useCallback(async () => {
     setYukleniyor(true);
@@ -31,7 +29,7 @@ export default function IlgiliEkipmanlar({ sozlesmeId, onSayiDegisti }) {
       setSeciliAnahtarlar([]);
       onSayiDegisti(liste.length);
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     } finally {
       setYukleniyor(false);
     }
@@ -48,10 +46,9 @@ export default function IlgiliEkipmanlar({ sozlesmeId, onSayiDegisti }) {
     try {
       const sonuc = await ekipmanEkle(sozlesmeId, makineIds);
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
-      setUyari("");
       await getir();
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     }
   };
 
@@ -61,12 +58,9 @@ export default function IlgiliEkipmanlar({ sozlesmeId, onSayiDegisti }) {
     try {
       const sonuc = await ekipmanlariCikar(seciliIdler);
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
-      setUyari("");
       await getir();
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
-    } finally {
-      setCikarOnayi(false);
+      message.error(hataMetni(hata, t));
     }
   };
 
@@ -90,10 +84,12 @@ export default function IlgiliEkipmanlar({ sozlesmeId, onSayiDegisti }) {
         </div>
         <div className="fs-toolbar-actions">
           {seciliIdler.length > 0 && (
-            <button type="button" className="fs-button fs-danger-button" onClick={() => setCikarOnayi(true)}>
-              <LuTrash2 size={15} />
-              {t("firmaSozlesme.sozlesme.secilenleriCikar", { sayi: seciliIdler.length })}
-            </button>
+            <SilmeOnayi metin={t("firmaSozlesme.sozlesme.ekipmanCikarMetni", { sayi: seciliIdler.length })} onOnay={cikar}>
+              <button type="button" className="fs-button fs-danger-button">
+                <LuTrash2 size={15} />
+                {t("firmaSozlesme.sozlesme.secilenleriCikar", { sayi: seciliIdler.length })}
+              </button>
+            </SilmeOnayi>
           )}
           <button type="button" className="fs-button fs-primary" onClick={() => setSeciciAcik(true)}>
             <LuPlus size={15} />
@@ -101,11 +97,6 @@ export default function IlgiliEkipmanlar({ sozlesmeId, onSayiDegisti }) {
           </button>
         </div>
       </div>
-      {uyari && (
-        <div role="alert" className="fs-error-message fs-form-error">
-          {uyari}
-        </div>
-      )}
       {!yukleniyor && satirlar.length === 0 ? (
         <BosDurum baslik={t("firmaSozlesme.sozlesme.ekipmanYok")} metin={t("firmaSozlesme.sozlesme.ekipmanYokMetni")} />
       ) : (
@@ -122,14 +113,6 @@ export default function IlgiliEkipmanlar({ sozlesmeId, onSayiDegisti }) {
         />
       )}
       <MakineTablo hideHeader suppressFormFields selectionType="checkbox" controlledOpen={seciciAcik} onControlledOk={ekle} onControlledCancel={() => setSeciciAcik(false)} />
-      <OnayModali
-        acik={cikarOnayi}
-        baslik={t("firmaSozlesme.sozlesme.ekipmanCikarBaslik")}
-        metin={t("firmaSozlesme.sozlesme.ekipmanCikarMetni", { sayi: seciliIdler.length })}
-        onayMetni={t("firmaSozlesme.sozlesme.cikar")}
-        onOnay={cikar}
-        onKapat={() => setCikarOnayi(false)}
-      />
     </>
   );
 }

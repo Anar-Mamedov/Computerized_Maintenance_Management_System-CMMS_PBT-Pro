@@ -8,7 +8,7 @@ import TextInput from "../../../../../utils/components/Form/TextInput";
 import NumberInput from "../../../../../utils/components/NumberInput";
 import Alan from "../../../ortak/components/Alan";
 import BosDurum from "../../../ortak/components/BosDurum";
-import OnayModali from "../../../ortak/components/OnayModali";
+import SilmeOnayi from "../../../ortak/components/SilmeOnayi";
 import { hataMetni, kosulKaydet, kosullariGetir, kosullariSil } from "../../../ortak/firmaSozlesmeServisi";
 
 const bosKosul = () => ({ TB_CARI_SOZLESME_KOSUL_ID: 0, CSK_SIRA_NO: null, CSK_KOSUL: "" });
@@ -23,8 +23,6 @@ export default function KosulListesi({ sozlesmeId }) {
   const { fields, append, remove } = useFieldArray({ control: form.control, name: "kosullar", keyName: "clientKey" });
   const [yukleniyor, setYukleniyor] = useState(false);
   const [kaydedilen, setKaydedilen] = useState(null);
-  const [silinecek, setSilinecek] = useState(null);
-  const [uyari, setUyari] = useState("");
 
   const getir = useCallback(async () => {
     setYukleniyor(true);
@@ -32,7 +30,7 @@ export default function KosulListesi({ sozlesmeId }) {
       const yanit = await kosullariGetir(sozlesmeId);
       form.reset({ kosullar: (yanit.data || []).map((kosul) => ({ ...bosKosul(), ...kosul })) });
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     } finally {
       setYukleniyor(false);
     }
@@ -45,11 +43,10 @@ export default function KosulListesi({ sozlesmeId }) {
   const kaydet = async (sira) => {
     const kosul = form.getValues(`kosullar.${sira}`);
     if (!(kosul.CSK_KOSUL || "").trim()) {
-      setUyari(t("firmaSozlesme.sozlesme.kosulBos"));
+      message.warning(t("firmaSozlesme.sozlesme.kosulBos"));
       return;
     }
     setKaydedilen(sira);
-    setUyari("");
     try {
       const sonuc = await kosulKaydet({
         TB_CARI_SOZLESME_KOSUL_ID: kosul.TB_CARI_SOZLESME_KOSUL_ID || 0,
@@ -60,31 +57,21 @@ export default function KosulListesi({ sozlesmeId }) {
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
       await getir();
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     } finally {
       setKaydedilen(null);
     }
   };
 
-  const sil = async () => {
-    const { sira, id } = silinecek;
+  const sil = async (sira, id) => {
     try {
       const sonuc = await kosullariSil([id]);
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
       remove(sira);
       await getir();
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
-    } finally {
-      setSilinecek(null);
+      message.error(hataMetni(hata, t));
     }
-  };
-
-  const silTiklandi = (sira) => {
-    const id = form.getValues(`kosullar.${sira}.TB_CARI_SOZLESME_KOSUL_ID`);
-    // Henüz kaydedilmemiş satır yalnızca ekrandan kaldırılır.
-    if (!id) remove(sira);
-    else setSilinecek({ sira, id });
   };
 
   return (
@@ -99,11 +86,6 @@ export default function KosulListesi({ sozlesmeId }) {
           {t("firmaSozlesme.sozlesme.kosulEkle")}
         </button>
       </div>
-      {uyari && (
-        <div role="alert" className="fs-error-message fs-form-error">
-          {uyari}
-        </div>
-      )}
       <Spin spinning={yukleniyor}>
         {fields.length === 0 ? (
           <BosDurum baslik={t("firmaSozlesme.sozlesme.kosulYok")} metin={t("firmaSozlesme.sozlesme.kosulYokMetni")} />
@@ -120,22 +102,23 @@ export default function KosulListesi({ sozlesmeId }) {
                 <button type="button" className="fs-icon-button" aria-label={t("firmaSozlesme.kaydet")} disabled={kaydedilen !== null} onClick={() => kaydet(sira)}>
                   <LuSave size={16} />
                 </button>
-                <button type="button" className="fs-icon-button" aria-label={t("firmaSozlesme.sil")} disabled={kaydedilen !== null} onClick={() => silTiklandi(sira)}>
-                  <LuTrash2 size={16} />
-                </button>
+                {kosul.TB_CARI_SOZLESME_KOSUL_ID ? (
+                  <SilmeOnayi metin={t("firmaSozlesme.sozlesme.kosulSilMetni")} onOnay={() => sil(sira, kosul.TB_CARI_SOZLESME_KOSUL_ID)} disabled={kaydedilen !== null}>
+                    <button type="button" className="fs-icon-button" aria-label={t("firmaSozlesme.sil")} disabled={kaydedilen !== null}>
+                      <LuTrash2 size={16} />
+                    </button>
+                  </SilmeOnayi>
+                ) : (
+                  // Henüz kaydedilmemiş satır yalnızca ekrandan kaldırılır.
+                  <button type="button" className="fs-icon-button" aria-label={t("firmaSozlesme.sil")} disabled={kaydedilen !== null} onClick={() => remove(sira)}>
+                    <LuTrash2 size={16} />
+                  </button>
+                )}
               </div>
             </div>
           ))
         )}
       </Spin>
-      <OnayModali
-        acik={silinecek !== null}
-        baslik={t("firmaSozlesme.sozlesme.kosulSilBaslik")}
-        metin={t("firmaSozlesme.sozlesme.kosulSilMetni")}
-        onayMetni={t("firmaSozlesme.sil")}
-        onOnay={sil}
-        onKapat={() => setSilinecek(null)}
-      />
     </FormProvider>
   );
 }

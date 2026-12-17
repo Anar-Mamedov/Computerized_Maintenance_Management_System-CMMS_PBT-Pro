@@ -5,11 +5,13 @@ import SiralamaDugmesi from "../../ortak/components/SiralamaDugmesi";
 import DurumRozeti from "../../ortak/components/DurumRozeti";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { bos, kalanGunMetni, kalanGunSinifi, tarihMetni, tutarMetni } from "../../ortak/bicim";
-import { sozlesmeDetayYolu } from "../sozlesmeYollari";
 import { firmaDetayYolu } from "../../FirmaTanimlari/firmaYollari";
 
-/** Sözleşme listesi kolonları (tasarımdaki sıra ve oranlar); Sektör kolonu filtre satırındaki kutuyla açılır. */
-export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster) {
+/**
+ * Sözleşme listesi kolonları (tasarımdaki sıra ve oranlar); Sektör kolonu filtre satırındaki kutuyla açılır.
+ * Sözleşme tanımı sözleşme drawer'ını açar.
+ */
+export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, { onSozlesmeAc }) {
   const { t, i18n } = useTranslation();
   const paraBirimi = useParaBirimi();
 
@@ -22,7 +24,9 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster) {
         title: baslik("firmaSozlesme.sozlesme.sozlesmeTanimi", "CAS_TANIM"),
         render: (_, satir) => (
           <>
-            <Link to={sozlesmeDetayYolu(satir.TB_CARI_SOZLESME_ID)}>{satir.CAS_TANIM}</Link>
+            <button type="button" className="fs-link-button" onClick={() => onSozlesmeAc({ sozlesmeId: satir.TB_CARI_SOZLESME_ID })}>
+              {satir.CAS_TANIM}
+            </button>
             <small>{bos(satir.CAS_SOZLESME_NO)}</small>
           </>
         ),
@@ -69,5 +73,5 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster) {
       { key: "DURUM", width: 77, title: baslik("firmaSozlesme.durum.baslik", "DURUM"), render: (_, satir) => <DurumRozeti deger={satir.DURUM} /> },
     ];
     return kolonlar;
-  }, [t, i18n.language, paraBirimi, siralama, onSirala, sektorGoster]);
+  }, [t, i18n.language, paraBirimi, siralama, onSirala, sektorGoster, onSozlesmeAc]);
 }

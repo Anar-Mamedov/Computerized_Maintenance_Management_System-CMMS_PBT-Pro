@@ -5,7 +5,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { LuPlus, LuSave, LuTrash2 } from "react-icons/lu";
 import TasarimModali from "../../ortak/components/TasarimModali";
-import OnayModali from "../../ortak/components/OnayModali";
+import SilmeOnayi from "../../ortak/components/SilmeOnayi";
 import BosDurum from "../../ortak/components/BosDurum";
 import DurumRozeti from "../../ortak/components/DurumRozeti";
 import Alan from "../../ortak/components/Alan";
@@ -33,8 +33,6 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
   const [seciliId, setSeciliId] = useState(0);
   const [formYukleniyor, setFormYukleniyor] = useState(false);
   const [islemSuruyor, setIslemSuruyor] = useState(false);
-  const [silOnayi, setSilOnayi] = useState(false);
-  const [uyari, setUyari] = useState("");
 
   const listeyiGetir = useCallback(async () => {
     setListeYukleniyor(true);
@@ -42,7 +40,7 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
       const yanit = await sozlesmeTipleriniGetir(false);
       setTipler(yanit.data || []);
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     } finally {
       setListeYukleniyor(false);
     }
@@ -50,7 +48,6 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
 
   useEffect(() => {
     if (!acik) return;
-    setUyari("");
     setSeciliId(0);
     form.reset(bosTip());
     listeyiGetir();
@@ -58,13 +55,12 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
 
   const tipSec = async (id) => {
     setSeciliId(id);
-    setUyari("");
     setFormYukleniyor(true);
     try {
       const yanit = await sozlesmeTipiGetir(id);
       form.reset({ ...bosTip(), ...yanit.data });
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     } finally {
       setFormYukleniyor(false);
     }
@@ -72,13 +68,11 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
 
   const yeniTip = () => {
     setSeciliId(0);
-    setUyari("");
     form.reset(bosTip());
   };
 
   const kaydet = form.handleSubmit(async (degerler) => {
     setIslemSuruyor(true);
-    setUyari("");
     try {
       const govde = { ...degerler, TB_CARI_SOZLESME_TIPI_ID: seciliId, CST_TANIM: degerler.CST_TANIM.trim() };
       const sonuc = await sozlesmeTipiKaydet(govde);
@@ -91,7 +85,7 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
       }
       onDegisti?.();
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     } finally {
       setIslemSuruyor(false);
     }
@@ -106,20 +100,14 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
       await listeyiGetir();
       onDegisti?.();
     } catch (hata) {
-      setUyari(hataMetni(hata, t));
+      message.error(hataMetni(hata, t));
     } finally {
-      setSilOnayi(false);
       setIslemSuruyor(false);
     }
   };
 
   return (
     <TasarimModali acik={acik} baslik={t("firmaSozlesme.tip.baslik")} aciklama={t("firmaSozlesme.tip.aciklama")} onKapat={onKapat}>
-      {uyari && (
-        <div role="alert" className="fs-error-message fs-form-error">
-          {uyari}
-        </div>
-      )}
       <div className="fs-tip-layout">
         <div>
           <div className="fs-section-heading">
@@ -168,10 +156,12 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
               </div>
               <div className="fs-tip-form-actions">
                 {seciliId ? (
-                  <button type="button" className="fs-button fs-danger-button" onClick={() => setSilOnayi(true)} disabled={islemSuruyor}>
-                    <LuTrash2 size={15} />
-                    {t("firmaSozlesme.sil")}
-                  </button>
+                  <SilmeOnayi metin={t("firmaSozlesme.tip.silMetni", { tanim: form.getValues("CST_TANIM") })} onOnay={sil} disabled={islemSuruyor}>
+                    <button type="button" className="fs-button fs-danger-button" disabled={islemSuruyor}>
+                      <LuTrash2 size={15} />
+                      {t("firmaSozlesme.sil")}
+                    </button>
+                  </SilmeOnayi>
                 ) : (
                   <span />
                 )}
@@ -184,15 +174,6 @@ export default function SozlesmeTipiModali({ acik, onKapat, onDegisti }) {
           </FormProvider>
         </Spin>
       </div>
-      <OnayModali
-        acik={silOnayi}
-        baslik={t("firmaSozlesme.tip.silBaslik")}
-        metin={t("firmaSozlesme.tip.silMetni", { tanim: form.getValues("CST_TANIM") })}
-        onayMetni={t("firmaSozlesme.sil")}
-        yukleniyor={islemSuruyor}
-        onOnay={sil}
-        onKapat={() => setSilOnayi(false)}
-      />
     </TasarimModali>
   );
 }
