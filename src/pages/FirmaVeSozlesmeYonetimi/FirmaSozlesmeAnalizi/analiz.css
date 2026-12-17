@@ -1,0 +1,521 @@
+/* Firma ve Sözleşme Analizleri (PBT-73). Tasarımdaki analysis-* / donut / legend / type / calendar / upcoming /
+   firm-value / location / drill sınıfları "fs-" önekiyle; değişkenler ortak/firmaSozlesme.css'teki .fs-tokenlar'dan. */
+
+.fs-tokenlar {
+  --fs-teal: oklch(67% 0.125 185);
+}
+
+.fs-kpi-grid--bes {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.fs-analysis-filter {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 15px 18px;
+  display: flex;
+}
+
+.fs-analysis-filter > .fs-filtre {
+  width: 205px;
+}
+
+.fs-analysis-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  display: grid;
+}
+
+.fs-analysis-panel {
+  min-width: 0;
+  min-height: 290px;
+  padding: 22px;
+}
+
+.fs-panel-heading {
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  display: flex;
+}
+
+.fs-tokenlar .fs-panel-heading h3 {
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  display: flex;
+}
+
+.fs-panel-heading h3 svg {
+  color: var(--fs-muted-foreground);
+}
+
+.fs-tokenlar .fs-panel-heading select {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  color: var(--fs-foreground);
+  border-radius: 6px;
+  min-height: 28px;
+  padding: 5px 25px 5px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.fs-panel-tag {
+  color: var(--fs-muted-foreground);
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  display: flex;
+}
+
+.fs-donut-content {
+  align-items: center;
+  gap: 22px;
+  padding: 8px 0;
+  display: flex;
+}
+
+.fs-donut {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  position: relative;
+}
+
+.fs-donut svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.fs-donut-center {
+  pointer-events: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.fs-donut-center strong {
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.fs-tokenlar .fs-donut-center small {
+  margin-top: 4px;
+  font-size: 10px;
+}
+
+.fs-legend {
+  flex-direction: column;
+  flex: 1 1 0%;
+  gap: 10px;
+  min-width: 0;
+  display: flex;
+}
+
+.fs-legend-row {
+  width: 100%;
+  color: var(--fs-muted-foreground);
+  text-align: left;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 11px;
+  display: flex;
+}
+
+.fs-legend-row strong {
+  color: var(--fs-foreground);
+  margin-left: auto;
+}
+
+.fs-tokenlar .fs-legend-row > small {
+  text-align: right;
+  width: 28px;
+  margin: 0 0 0 6px;
+}
+
+.fs-color-dot {
+  border-radius: 50%;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+}
+
+.fs-type-list {
+  flex-direction: column;
+  gap: 13px;
+  display: flex;
+}
+
+.fs-type-row {
+  width: 100%;
+  color: var(--fs-muted-foreground);
+  grid-template-columns: 128px 1fr 20px;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  display: grid;
+}
+
+.fs-type-row > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fs-bar-track {
+  background: var(--fs-info-soft);
+  border-radius: 3px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.fs-bar-fill {
+  background: var(--fs-primary);
+  border-radius: 3px;
+  height: 100%;
+}
+
+.fs-type-row strong {
+  color: var(--fs-foreground);
+  text-align: right;
+}
+
+.fs-calendar-chart {
+  border-bottom: 1px solid var(--fs-border);
+  align-items: end;
+  gap: 20px;
+  height: 180px;
+  margin-top: 25px;
+  padding: 5px 8px 0;
+  display: flex;
+}
+
+.fs-month-column {
+  color: var(--fs-primary);
+  flex-direction: column;
+  flex: 1 1 0%;
+  justify-content: end;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  display: flex;
+}
+
+.fs-month-bar {
+  background: var(--fs-primary);
+  border-radius: 4px 4px 0 0;
+  width: 100%;
+  max-width: 38px;
+  min-height: 2px;
+}
+
+.fs-month-labels {
+  color: var(--fs-muted-foreground);
+  gap: 20px;
+  padding: 9px 8px 0;
+  font-size: 10px;
+  display: flex;
+}
+
+.fs-month-labels span {
+  text-align: center;
+  flex: 1 1 0%;
+}
+
+.fs-upcoming-list {
+  flex-direction: column;
+  display: flex;
+}
+
+.fs-tokenlar .fs-upcoming-item {
+  border-bottom: 1px solid var(--fs-border);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  display: grid;
+}
+
+.fs-tokenlar .fs-upcoming-item:first-child {
+  padding-top: 0;
+}
+
+.fs-tokenlar .fs-upcoming-item:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+
+.fs-upcoming-item strong {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 550;
+  display: block;
+  overflow: hidden;
+}
+
+.fs-tokenlar .fs-upcoming-item small {
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.fs-days-badge {
+  color: var(--fs-warning);
+  background: var(--fs-warning-soft);
+  white-space: nowrap;
+  border-radius: 4px;
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+.fs-firm-value-list {
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 15px;
+  display: flex;
+}
+
+.fs-firm-value-row {
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  display: flex;
+}
+
+.fs-rank {
+  color: var(--fs-muted-foreground);
+  background: var(--fs-muted);
+  border-radius: 5px;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  font-size: 10px;
+  display: grid;
+}
+
+.fs-firm-value-row > div {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.fs-firm-value-row strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fs-firm-value-row .fs-value {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.fs-location-segments {
+  border-radius: 6px;
+  width: 100%;
+  height: 31px;
+  margin: 20px 0 15px;
+  display: flex;
+  overflow: hidden;
+}
+
+.fs-location-segments > div {
+  color: var(--fs-primary-foreground);
+  min-width: 0;
+  place-items: center;
+  font-size: 11px;
+  display: grid;
+}
+
+.fs-location-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+}
+
+.fs-location-table th {
+  color: var(--fs-muted-foreground);
+  text-align: right;
+  border-bottom: 1px solid var(--fs-border);
+  padding: 8px 0;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.fs-location-table th:first-child {
+  text-align: left;
+}
+
+.fs-location-table td {
+  text-align: right;
+  border-bottom: 1px solid var(--fs-border);
+  padding: 11px 0;
+}
+
+.fs-location-table tr:last-child td {
+  border: 0;
+}
+
+.fs-location-table td:first-child {
+  text-align: left;
+}
+
+.fs-location-name {
+  align-items: center;
+  gap: 7px;
+  display: flex;
+}
+
+.fs-location-name svg {
+  width: 15px;
+}
+
+.fs-location-count {
+  font-weight: 600;
+}
+
+.fs-drill-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.fs-drill-table th {
+  text-align: left;
+  background: var(--fs-muted);
+  padding: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fs-drill-table td {
+  border-bottom: 1px solid var(--fs-border);
+  padding: 13px 12px;
+}
+
+.fs-tokenlar .fs-drill-table a {
+  color: var(--fs-primary);
+}
+
+.fs-drill-scroll {
+  width: 100%;
+  overflow: auto;
+}
+
+@media (width <= 1200px) {
+  .fs-kpi-grid--bes {
+    gap: 10px;
+  }
+
+  .fs-kpi-grid--bes .fs-kpi-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .fs-donut-content {
+    gap: 14px;
+  }
+
+  .fs-donut {
+    width: 150px;
+    height: 150px;
+  }
+
+  .fs-analysis-panel {
+    padding: 18px;
+  }
+
+  .fs-type-row {
+    grid-template-columns: 110px 1fr 18px;
+  }
+}
+
+@media (width <= 1024px) {
+  .fs-donut-content {
+    flex-direction: column;
+  }
+
+  .fs-legend {
+    width: 100%;
+  }
+
+  .fs-calendar-chart,
+  .fs-month-labels {
+    gap: 10px;
+  }
+
+  .fs-analysis-filter {
+    flex-wrap: wrap;
+  }
+
+  .fs-analysis-filter > .fs-filtre {
+    flex: 1 1 0%;
+    min-width: 145px;
+  }
+}
+
+@media (width <= 760px) {
+  .fs-kpi-grid--bes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fs-kpi-grid--bes .fs-kpi-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .fs-kpi-grid--bes .fs-kpi-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .fs-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-analysis-filter {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .fs-analysis-filter > .fs-filtre {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .fs-analysis-panel {
+    min-height: 270px;
+  }
+
+  .fs-donut-content {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .fs-donut {
+    width: 140px;
+    height: 140px;
+  }
+
+  .fs-legend-row {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .fs-type-row {
+    grid-template-columns: 120px 1fr 20px;
+  }
+
+  .fs-drill-table {
+    min-width: 680px;
+  }
+}

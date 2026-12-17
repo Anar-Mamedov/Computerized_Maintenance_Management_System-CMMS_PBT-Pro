@@ -169,7 +169,7 @@ export const rawItems = [
     "Firma ve Sözleşme Yönetimi",
     "firmaVeSozlesmeYonetimi",
     <ShoppingCartOutlined />,
-    [getItem("Firma Sözleşmeleri", "firmaSozlesme", true), getItem("Firma Tanımları", "firmaTanimlari", true)],
+    [getItem("Firma Sözleşmeleri", "firmaSozlesme", true), getItem("Firma Tanımları", "firmaTanimlari", true), getItem("Sözleşme Analizleri", "firmaSozlesmeAnalizi", true)],
     false,
     "KLL_WEB_FIRMA_SOZLESME_MODUL"
   ),

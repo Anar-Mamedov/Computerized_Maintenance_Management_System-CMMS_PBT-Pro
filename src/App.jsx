@@ -84,6 +84,7 @@ import PersonelIzinleri from "./pages/PersonelYonetimi/PersonelIzinYonetimi/Pers
 import Amortisman from "./pages/MakineEkipman/Amortisman/Amortisman.jsx";
 import FirmaSozlesmeleri from "./pages/FirmaVeSozlesmeYonetimi/FirmaSozlesmeleri/FirmaSozlesmeleri.jsx";
 import FirmaTanimlari from "./pages/FirmaVeSozlesmeYonetimi/FirmaTanimlari/FirmaTanimlari.jsx";
+import FirmaSozlesmeAnalizi from "./pages/FirmaVeSozlesmeYonetimi/FirmaSozlesmeAnalizi/FirmaSozlesmeAnalizi.jsx";
 import IsEmriAnaliz from "./pages/Analizler/IsEmriAnaliz/IsEmriAnaliz.jsx";
 import EkipmanAnaliz from "./pages/Analizler/EkipmanAnalizi/EkipmanAnaliz.jsx";
 import ArizaAnaliz from "./pages/Analizler/ArizaAnalizi/ArizaAnaliz.jsx";
@@ -360,6 +361,7 @@ export default function App() {
           <Route path="/amortisman" element={<Amortisman/>} />
           <Route path="/firmaSozlesme" element={<FirmaSozlesmeleri />} />
           <Route path="/firmaTanimlari" element={<FirmaTanimlari />} />
+          <Route path="/firmaSozlesmeAnalizi" element={<FirmaSozlesmeAnalizi />} />
           <Route path="/isEmriAnaliz" element={<IsEmriAnaliz />} />
           <Route path="/ekipmanAnaliz" element={<EkipmanAnaliz />} />
           <Route path="/arizaAnaliz" element={<ArizaAnaliz />} />
@@ -399,7 +401,7 @@ const BaseLayout = () => {
   const isOmega = hostname === "omegaerp.net" || hostname === "www.omegaerp.net";
   // Bu rotalarda icerik sarmalayicisi beyaz zemin ve padding vermez; Ekipman Listesi (/makine) kendi kartlarini cizer.
   // Omega dashboard'u (O-MEGA Dashboard 2.0: Omega'da "/", her ortamda /yonetimDashboard) da kendi zeminini ve boslugunu cizer.
-  const layoutExcludedPaths = ["/isEmri1", "/makine", "/yonetimDashboard", "/omegaDash", "/firmaTanimlari", "/firmaSozlesme"];
+  const layoutExcludedPaths = ["/isEmri1", "/makine", "/yonetimDashboard", "/omegaDash", "/firmaTanimlari", "/firmaSozlesme", "/firmaSozlesmeAnalizi"];
   const isLayoutExcluded = layoutExcludedPaths.includes(location.pathname) || (isOmega && location.pathname === "/");
   // Bu liste ekranlari kisa pencerede kendi icinde kayar (RULES.md kural 14); sarmalayici 360px'te kalirsa footer ekranin disina itilir.
   const kendiIcindeKayanListeler = ["/makine", "/ekipmanTransferi", "/sayacHareketleri", "/ekipmanVeritabani", "/yakitAnalizleri", "/yakitStokIslemleri", "/firmaTanimlari", "/firmaSozlesme"];
