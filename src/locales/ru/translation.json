@@ -1416,6 +1416,8 @@
   "aramaYap": "Поиск...",
   "sutunlarYonetAciklama": "На экранах ниже вы можете показать / скрыть столбцы и настроить их порядок.",
   "silmeIslemi": "Операция Удаления",
+  "iptalEtmekIstedigindenEminMisin": "Вы уверены, что хотите отменить?",
+  "kaydedilmemisDegisikliklerKaybolacaktir": "Несохранённые изменения будут потеряны.",
   "lokasyonlar": "Местоположения",
   "planlamaTakvimi.menu.isEmriOlustur": "Создать наряд",
   "planlamaTakvimi.menu.isEmriOlusturAciklama": "Создаёт наряд по выбранному обслуживанию.",

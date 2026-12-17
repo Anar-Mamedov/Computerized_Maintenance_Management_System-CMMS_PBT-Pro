@@ -97,6 +97,15 @@
   outline-offset: 3px;
 }
 
+/* Kayıt drawer'ını açan, bağlantı görünümlü düğme (tasarımdaki <a> yerine; sayfa değiştirmez). */
+.fs-tokenlar .fs-link-button {
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
 /* Sayfa kökü (tasarımdaki main-content). Anar'ın isteğiyle iç boşluk yok (2026-12-17); kartlar kenara dayanır. */
 .fs-modul {
   height: 100%;
@@ -434,12 +443,14 @@
   padding-right: 7px !important;
 }
 
-.fs-tokenlar .fs-records-table a {
+.fs-tokenlar .fs-records-table a,
+.fs-tokenlar .fs-records-table .fs-link-button {
   font-weight: 500;
   color: inherit;
 }
 
-.fs-tokenlar .fs-records-table a:hover {
+.fs-tokenlar .fs-records-table a:hover,
+.fs-tokenlar .fs-records-table .fs-link-button:hover {
   color: var(--fs-primary);
 }
 
@@ -475,7 +486,8 @@
   display: flex;
 }
 
-.fs-tokenlar .fs-firm-cell a {
+.fs-tokenlar .fs-firm-cell a,
+.fs-tokenlar .fs-firm-cell .fs-link-button {
   white-space: normal;
   max-width: 160px;
   font-weight: 550;
@@ -498,6 +510,7 @@
   color: var(--fs-primary);
   background: var(--fs-info-soft);
   text-align: center;
+  border: 0;
   border-radius: 5px;
   min-width: 28px;
   padding: 3px 9px;
@@ -638,6 +651,11 @@
   opacity: 0.4;
 }
 
+/* Silme onayı (Popconfirm) isteyen menü öğesi: onay balonu satırın tamamına tıklanınca açılsın. */
+.fs-tokenlar .fs-menu-onayli {
+  display: block;
+}
+
 .fs-tokenlar.fs-dropdown .ant-dropdown-menu-item-divider {
   background: var(--fs-border);
   margin: 4px 0;
@@ -718,6 +736,25 @@
 .fs-modal-footer {
   justify-content: flex-end;
   margin-top: 20px;
+}
+
+/*
+ * Kayıt drawer'ı (KayitDrawer): uygulamadaki ekleme/güncelleme drawer'ları gibi sağdan açılır. Başlıkta tasarımın
+ * form başlığı (ikon, başlık, alt başlık), gövdede tasarımın detay ekranı (genel kart, sekmeler) sayfa zemininde.
+ */
+.fs-tokenlar.fs-drawer .ant-drawer-content {
+  color: var(--fs-foreground);
+  font-family: var(--fs-font);
+}
+
+.fs-tokenlar.fs-drawer .ant-drawer-header {
+  border-bottom: 1px solid var(--fs-border);
+  padding: 14px 20px;
+}
+
+.fs-tokenlar.fs-drawer .ant-drawer-body {
+  background: var(--fs-background);
+  padding: 20px;
 }
 
 /* Detay ekranları */
@@ -1121,7 +1158,8 @@
 }
 
 @media (width >= 1500px) {
-  .fs-tokenlar .fs-firm-cell a {
+  .fs-tokenlar .fs-firm-cell a,
+  .fs-tokenlar .fs-firm-cell .fs-link-button {
     max-width: 220px;
   }
 
@@ -1284,6 +1322,10 @@
     gap: 10px;
     padding: 14px 12px;
     font-size: 10px;
+  }
+
+  .fs-tokenlar.fs-drawer .ant-drawer-body {
+    padding: 14px;
   }
 
   .fs-form-heading {

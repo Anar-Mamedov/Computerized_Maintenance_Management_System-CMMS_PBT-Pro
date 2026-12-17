@@ -1421,6 +1421,8 @@
   "aramaYap": "Axtarış...",
   "sutunlarYonetAciklama": "Aşağıdakı ekranlardan sütunları göstərə / gizlədə və sıralamalarını tənzimləyə bilərsiniz.",
   "silmeIslemi": "Silmə Əməliyyatı",
+  "iptalEtmekIstedigindenEminMisin": "Ləğv etmək istədiyinizə əminsiniz?",
+  "kaydedilmemisDegisikliklerKaybolacaktir": "Yadda saxlanmamış dəyişikliklər itəcək.",
   "planlamaTakvimi.menu.isEmriOlustur": "İş Əmri Yarat",
   "planlamaTakvimi.menu.isEmriOlusturAciklama": "Seçilmiş baxımdan iş əmri yaradır.",
   "planlamaTakvimi.menu.ileriTarihePlanla": "İrəli Tarixə Planla",
