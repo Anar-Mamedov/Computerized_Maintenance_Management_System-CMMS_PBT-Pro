@@ -837,6 +837,18 @@
   display: grid;
 }
 
+/* Seçici + ekleme düğmesi: uygulamadaki İş Emri Tipi alanı gibi + düğmesi seçicinin sağında. */
+.fs-secici-ekle {
+  align-items: flex-start;
+  gap: 8px;
+  display: flex;
+}
+
+.fs-secici-ekle-alani {
+  flex: 1;
+  min-width: 0;
+}
+
 /* Taşan metin: uygulamadaki gibi kolon ellipsis'i; iki satırlı hücrelerde her satır ayrı kesilir. */
 .fs-tokenlar .fs-records-table .ant-table-cell-ellipsis small,
 .fs-tokenlar .fs-records-table .ant-table-cell-ellipsis .fs-link-button {
