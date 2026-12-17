@@ -32,11 +32,11 @@ export default function FirmaGenelKarti() {
       </div>
       <div className="fs-form-columns">
         <div className="fs-form-column">
-          <Alan etiket={t("firmaSozlesme.firma.firmaKodu")}>
-            <TextInput name="CAR_KOD" />
+          <Alan etiket={t("firmaSozlesme.firma.firmaKodu")} zorunlu>
+            <TextInput name="CAR_KOD" required />
           </Alan>
-          <Alan etiket={t("firmaSozlesme.firma.firmaTipi")}>
-            <KodIDSelectbox name1="firmaTipi" kodID={FIRMA_TIPI_KOD_GRUBU} placeholder={t("firmaSozlesme.seciniz")} />
+          <Alan etiket={t("firmaSozlesme.firma.firmaTipi")} zorunlu>
+            <KodIDSelectbox name1="firmaTipi" kodID={FIRMA_TIPI_KOD_GRUBU} isRequired placeholder={t("firmaSozlesme.seciniz")} />
           </Alan>
           <Alan etiket={t("firmaSozlesme.firma.sektor")}>
             <KodIDSelectbox name1="sektor" kodID={SEKTOR_KOD_GRUBU} placeholder={t("firmaSozlesme.seciniz")} />
