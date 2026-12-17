@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ConfigProvider, Grid, message } from "antd";
 import { FormProvider, useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuCalendarClock, LuCheckCircle2, LuClock, LuFileText, LuSettings2 } from "react-icons/lu";
 import { FS_TEMA } from "../../ortak/components/tema";
@@ -21,7 +20,7 @@ import { sozlesmeleriExceleYaz } from "./sozlesmeExceli";
 import { SOZLESME_FILTRE_VARSAYILANLARI, sozlesmeFiltreGovdesi, sozlesmeFiltresiVar } from "./sozlesmeListeGovdesi";
 import SozlesmeTipiModali from "../SozlesmeTipleri/SozlesmeTipiModali";
 import SozlesmeDrawer from "../Detay/SozlesmeDrawer";
-import { firmaDetayYolu } from "../../FirmaTanimlari/firmaYollari";
+import FirmaDrawer from "../../FirmaTanimlari/Detay/FirmaDrawer";
 import "../../ortak/firmaSozlesme.css";
 
 const VARSAYILAN_SIRALAMA = { SortField: "CAS_BITIS_TARIH", SortDir: "asc" };
@@ -29,11 +28,10 @@ const VARSAYILAN_SIRALAMA = { SortField: "CAS_BITIS_TARIH", SortDir: "asc" };
 /**
  * Firma Sözleşmeleri listesi. Üstteki 4 KPI kartı listeden ayrı (GetSozlesmeOzet), aynı filtre gövdesiyle gelir.
  * Seçili sözleşmeler için Düzenle, Firma Kartını Aç, Seçilenleri İndir ve Sil; araç çubuğunda Sözleşme Tipleri.
- * Sözleşme, liste yerinde kalırken sağdan açılan sözleşme drawer'ında düzenlenir (uygulamadaki diğer ekranlar gibi).
+ * Sözleşme ve firma, liste yerinde kalırken sağdan açılan drawer'larda düzenlenir (uygulamadaki diğer ekranlar gibi).
  */
 export default function SozlesmeListesi() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const paraBirimi = useParaBirimi();
   const govdeKayar = Boolean(Grid.useBreakpoint().lg);
   const filtreFormu = useForm({ defaultValues: SOZLESME_FILTRE_VARSAYILANLARI });
@@ -53,6 +51,7 @@ export default function SozlesmeListesi() {
   const [indiriliyor, setIndiriliyor] = useState(false);
   const [tipModaliAcik, setTipModaliAcik] = useState(false);
   const sozlesmeDrawer = useKayitDrawer();
+  const firmaDrawer = useKayitDrawer();
 
   const satirlar = useMemo(
     () => (listeVerisi.yanit?.data || []).map((satir, sira) => ({ ...satir, clientKey: `${satir.TB_CARI_SOZLESME_ID}-${sira}` })),
@@ -60,7 +59,7 @@ export default function SozlesmeListesi() {
   );
   const ozet = ozetVerisi.yanit?.data || {};
   const toplam = listeVerisi.yanit?.pagination?.TotalRecords ?? 0;
-  const kolonlar = useSozlesmeKolonlari(liste.siralama, liste.setSiralama, sektorGoster, { onSozlesmeAc: sozlesmeDrawer.ac });
+  const kolonlar = useSozlesmeKolonlari(liste.siralama, liste.setSiralama, sektorGoster, { onSozlesmeAc: sozlesmeDrawer.ac, onFirmaAc: firmaDrawer.ac });
 
   useEffect(() => {
     setSeciliAnahtarlar([]);
@@ -116,7 +115,7 @@ export default function SozlesmeListesi() {
 
   const menuSecildi = (anahtar) => {
     if (anahtar === "duzenle") sozlesmeDrawer.ac({ sozlesmeId: tekSecili.TB_CARI_SOZLESME_ID });
-    if (anahtar === "firmaKarti") navigate(firmaDetayYolu(tekSecili.CAS_CARI_ID, { sekme: "sozlesmeler" }));
+    if (anahtar === "firmaKarti") firmaDrawer.ac({ firmaId: tekSecili.CAS_CARI_ID, baslangicSekmesi: "sozlesmeler" });
     if (anahtar === "indir") indir();
     if (anahtar === "sil") sil();
     if (anahtar === "secimiTemizle") setSeciliAnahtarlar([]);
@@ -179,6 +178,7 @@ export default function SozlesmeListesi() {
 
         <SozlesmeTipiModali acik={tipModaliAcik} onKapat={() => setTipModaliAcik(false)} />
         <SozlesmeDrawer key={sozlesmeDrawer.anahtar} acik={sozlesmeDrawer.acik} {...sozlesmeDrawer.secenekler} onKapat={sozlesmeDrawer.kapat} onKaydedildi={yenile} />
+        <FirmaDrawer key={`firma-${firmaDrawer.anahtar}`} acik={firmaDrawer.acik} {...firmaDrawer.secenekler} onKapat={firmaDrawer.kapat} onKaydedildi={yenile} />
       </div>
     </ConfigProvider>
   );

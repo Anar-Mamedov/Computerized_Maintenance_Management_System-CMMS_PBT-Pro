@@ -1,17 +1,15 @@
 import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import SiralamaDugmesi from "../../ortak/components/SiralamaDugmesi";
 import DurumRozeti from "../../ortak/components/DurumRozeti";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { bos, kalanGunMetni, kalanGunSinifi, tarihMetni, tutarMetni } from "../../ortak/bicim";
-import { firmaDetayYolu } from "../../FirmaTanimlari/firmaYollari";
 
 /**
  * Sözleşme listesi kolonları (tasarımdaki sıra ve oranlar); Sektör kolonu filtre satırındaki kutuyla açılır.
- * Sözleşme tanımı sözleşme drawer'ını açar.
+ * Sözleşme tanımı sözleşme drawer'ını, firma adı firma drawer'ını (sözleşmeler sekmesinde) açar.
  */
-export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, { onSozlesmeAc }) {
+export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, { onSozlesmeAc, onFirmaAc }) {
   const { t, i18n } = useTranslation();
   const paraBirimi = useParaBirimi();
 
@@ -38,9 +36,13 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, {
         render: (_, satir) => (
           <>
             {satir.CAS_CARI_ID ? (
-              <Link className="fs-subtle-link" to={firmaDetayYolu(satir.CAS_CARI_ID, { sekme: "sozlesmeler" })}>
+              <button
+                type="button"
+                className="fs-link-button fs-subtle-link"
+                onClick={() => onFirmaAc({ firmaId: satir.CAS_CARI_ID, baslangicSekmesi: "sozlesmeler" })}
+              >
                 {bos(satir.FIRMA_TANIM)}
-              </Link>
+              </button>
             ) : (
               "—"
             )}
@@ -73,5 +75,5 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, {
       { key: "DURUM", width: 77, title: baslik("firmaSozlesme.durum.baslik", "DURUM"), render: (_, satir) => <DurumRozeti deger={satir.DURUM} /> },
     ];
     return kolonlar;
-  }, [t, i18n.language, paraBirimi, siralama, onSirala, sektorGoster, onSozlesmeAc]);
+  }, [t, i18n.language, paraBirimi, siralama, onSirala, sektorGoster, onSozlesmeAc, onFirmaAc]);
 }
