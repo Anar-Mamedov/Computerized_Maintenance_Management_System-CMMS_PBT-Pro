@@ -7,7 +7,7 @@ import LocalizedDateText from "../../../../utils/components/LocalizedDateText";
 
 export const PERSPEKTIFLER = ["yonetim", "operasyon", "depo"];
 
-/** Sayfa basligi: ad ve surum, son guncelleme, perspektif sekmeleri, rol secici ve Yenile. */
+/** Sayfa basligi: son guncelleme, perspektif sekmeleri, rol secici ve Yenile. */
 export default function DashboardBasligi({ sonGuncelleme, perspektif, onPerspektifDegisti, roller, rol, onRolDegisti, onYenile }) {
   const { t } = useTranslation();
   const rolKapsami = (item) => (item.Lokasyonlar ? t("yonetimPaneli.rol.lokasyonSayisi", { adet: item.Lokasyonlar.length }) : t("yonetimPaneli.rol.tumLokasyonlar"));
@@ -29,15 +29,9 @@ export default function DashboardBasligi({ sonGuncelleme, perspektif, onPerspekt
 
   return (
     <header className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="yp-display text-xl font-extrabold tracking-tight text-(--yp-on) sm:text-2xl">{t("yonetimPaneli.baslik")}</h1>
-          <span className="inline-flex items-center rounded-md border border-(--yp-cizgi) bg-white px-2 py-0.5 text-[11px] font-semibold text-(--yp-marka)">2.0</span>
-        </div>
-        <p className="mt-1 text-xs text-(--yp-soluk)">
-          {t("sonGuncelleme")}: {sonGuncelleme ? <LocalizedDateText value={sonGuncelleme} dateFormat="L LT" /> : "—"} · {t("yonetimPaneli.mutabakatNotu")}
-        </p>
-      </div>
+      <p className="min-w-0 text-xs text-(--yp-soluk)">
+        {t("sonGuncelleme")}: {sonGuncelleme ? <LocalizedDateText value={sonGuncelleme} dateFormat="L LT" /> : "—"}
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex items-center rounded-lg border border-(--yp-cizgi) bg-white p-0.5 shadow-xs" role="tablist" aria-label={t("yonetimPaneli.perspektif.aria")}>
           {PERSPEKTIFLER.map((id) => {

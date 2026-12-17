@@ -1860,8 +1860,6 @@
   "yakitStokIslemleri.sil.baslik": "Удалить запись",
   "yakitStokIslemleri.sil.onay": "Удалить выбранную операцию с запасами топлива?",
   "yakitStokIslemleri.sil.cokluOnay": "Удалить выбранные операции с запасами топлива ({{adet}})?",
-  "yonetimPaneli.baslik": "O-MEGA Dashboard",
-  "yonetimPaneli.mutabakatNotu": "Все затраты и движения сверены с уникальными каноническими записями",
   "yonetimPaneli.verileriYenile": "Обновить данные",
   "yonetimPaneli.veriAlinamadi": "Не удалось загрузить данные панели",
   "yonetimPaneli.karsilastirma": "Сравнение",

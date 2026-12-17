@@ -1946,8 +1946,6 @@
   "yakitStokIslemleri.sil.baslik": "Delete Record",
   "yakitStokIslemleri.sil.onay": "Are you sure you want to delete the selected fuel stock transaction?",
   "yakitStokIslemleri.sil.cokluOnay": "Are you sure you want to delete the {{adet}} selected fuel stock transactions?",
-  "yonetimPaneli.baslik": "O-MEGA Dashboard",
-  "yonetimPaneli.mutabakatNotu": "All costs and movements are reconciled with unique canonical records",
   "yonetimPaneli.verileriYenile": "Refresh data",
   "yonetimPaneli.veriAlinamadi": "Dashboard data could not be loaded",
   "yonetimPaneli.karsilastirma": "Comparison",

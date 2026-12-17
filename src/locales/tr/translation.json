@@ -2546,8 +2546,6 @@
   "yakitStokIslemleri.sil.baslik": "Kaydı Sil",
   "yakitStokIslemleri.sil.onay": "Seçili yakıt stok işlemini silmek istediğinize emin misiniz?",
   "yakitStokIslemleri.sil.cokluOnay": "Seçili {{adet}} yakıt stok işlemini silmek istediğinize emin misiniz?",
-  "yonetimPaneli.baslik": "O-MEGA Dashboard",
-  "yonetimPaneli.mutabakatNotu": "Tüm maliyet ve hareketler tekil kanonik kayıtlarla mutabıktır",
   "yonetimPaneli.verileriYenile": "Verileri yenile",
   "yonetimPaneli.veriAlinamadi": "Panel verileri alınamadı",
   "yonetimPaneli.karsilastirma": "Karşılaştırma",
