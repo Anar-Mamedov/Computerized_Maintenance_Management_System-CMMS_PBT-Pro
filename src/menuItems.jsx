@@ -180,14 +180,16 @@ export const rawItems = [
     "analizler1",
     <BarChartOutlined />,
     [
-      getItem("Müdahale Süreleri Analizi", "mudaheleSuresi", true, undefined, true, "KLL_WEB_MUDANALIZ"),
-      getItem("Personel KPI Analizi", "analizler", true, undefined, true, "KLL_WEB_ANALIZ"),
-      getItem("Bakım KPI Analizi", "bakimKpi", true),
-      getItem("İş Emri Analizi", "isEmriAnaliz", true),
-      getItem("Ekipman Analizi", "ekipmanAnaliz", true),
-      getItem("Arıza Analizi", "arizaAnaliz", true),
+      getItem("Ekipman Analizleri", "ekipmanAnaliz", true),
       // Yakıt Yönetimi menüsünden taşındı; yakıt modülü kapalı olan müşteride önceki gibi gizli kalır
       getItem("Yakıt Analizleri", "yakitAnalizleri", true, undefined, true, "KLL_WEB_YAKIT_MODUL"),
+      getDivider(),
+      getItem("İş Emri Analizleri", "isEmriAnaliz", true),
+      getItem("Arıza Analizleri", "arizaAnaliz", true),
+      getItem("Müdahale Süreleri Analizi", "mudaheleSuresi", true, undefined, true, "KLL_WEB_MUDANALIZ"),
+      getDivider(),
+      getItem("Bakım KPI Analizleri", "bakimKpi", true),
+      getItem("Personel KPI Analizleri", "analizler", true, undefined, true, "KLL_WEB_ANALIZ"),
     ],
     false
   ),
