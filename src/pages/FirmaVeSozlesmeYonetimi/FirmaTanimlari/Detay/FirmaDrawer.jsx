@@ -22,19 +22,18 @@ const SEKMELER = ["iletisim", "ilgiliKisiler", "sozlesmeler", "ozelAlanlar", "be
 
 /**
  * Firma ekleme ve güncelleme drawer'ı (firmaId yoksa "Yeni Firma"). Veri GetFirmaById + GetFirmaIlgiliKisiList'ten
- * gelir, AddUpdateFirma ile tek istekte (ilgili kişilerle birlikte) kaydedilir. Kayıtlı firma kaydedilince drawer
- * kapanır; yeni firma kaydedilince belge, resim ve sözleşme sekmeleri kullanılabilsin diye o kaydın düzenlemesine geçer.
+ * gelir, AddUpdateFirma ile tek istekte (ilgili kişilerle birlikte) kaydedilir. Kayıt başarılı olunca (ekleme de
+ * güncelleme de) liste yenilenir ve drawer kapanır, uygulamadaki diğer ekleme/güncelleme drawer'ları gibi.
  */
-export default function FirmaDrawer({ acik, firmaId: acilanFirmaId = null, baslangicSekmesi = "iletisim", yalnizAktifSozlesmeler = false, onKapat, onKaydedildi }) {
+export default function FirmaDrawer({ acik, firmaId = null, baslangicSekmesi = "iletisim", yalnizAktifSozlesmeler = false, onKapat, onKaydedildi }) {
   const { t } = useTranslation();
-  const [firmaId, setFirmaId] = useState(acilanFirmaId);
   // Backend'in ilk kayda verdiği ID 0 da bir kayıttır; yalnızca ID verilmeden açılan drawer yeni kayıttır.
   const yeniKayit = firmaId === null;
   const [aktifSekme, setAktifSekme] = useState(SEKMELER.includes(baslangicSekmesi) ? baslangicSekmesi : "iletisim");
 
   const form = useForm({ defaultValues: firmaFormunaCevir() });
   const [orijinal, setOrijinal] = useState(null);
-  const [yukleme, setYukleme] = useState({ yukleniyor: acilanFirmaId !== null, bulunamadi: false });
+  const [yukleme, setYukleme] = useState({ yukleniyor: !yeniKayit, bulunamadi: false });
   const [kaydediliyor, setKaydediliyor] = useState(false);
   const [sozlesmeSayisi, setSozlesmeSayisi] = useState(0);
 
@@ -74,8 +73,7 @@ export default function FirmaDrawer({ acik, firmaId: acilanFirmaId = null, basla
         message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
         form.reset(degerler);
         onKaydedildi?.();
-        if (yeniKayit && sonuc.id) setFirmaId(sonuc.id);
-        else onKapat();
+        onKapat();
       } catch (hata) {
         message.error(hataMetni(hata, t));
       } finally {
