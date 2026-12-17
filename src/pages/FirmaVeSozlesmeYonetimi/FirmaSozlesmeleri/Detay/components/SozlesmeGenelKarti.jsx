@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import PropTypes from "prop-types";
-import { Input } from "antd";
+import { Button, Input } from "antd";
+import { PlusOutlined } from "@ant-design/icons";
 import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import TextInput from "../../../../../utils/components/Form/TextInput";
@@ -15,16 +16,21 @@ import Alan from "../../../ortak/components/Alan";
 import KontrolAlani from "../../../ortak/components/KontrolAlani";
 import { tutarMetni } from "../../../ortak/bicim";
 import { KATEGORI_KOD_GRUBU, ODEME_SEKLI_KOD_GRUBU } from "../../sozlesmeKodGruplari";
+import SozlesmeTipiModali from "../../SozlesmeTipleri/SozlesmeTipiModali";
 
 /**
  * Sözleşme genel kartı: Genel Bilgiler, Sözleşme Bilgileri ve Ticari Bilgiler kolonları. Seçili sözleşme tipinin
  * zorunlu kıldığı alanlar (zorunlu) yıldızla gösterilir. Para birimi sistem ayarından gelir, backend'e gitmez.
+ * Sözleşme tipi KodID değil kendi tablosu olduğu için, uygulamadaki İş Emri Tipi alanı gibi seçicinin yanındaki +
+ * düğmesi Sözleşme Tipleri penceresini açar; orada tip eklenince ya da değişince seçici yeniden yüklenir.
  */
 export default function SozlesmeGenelKarti({ zorunlu, mevcutTipEtiketi, onTiplerYuklendi }) {
   const { t, i18n } = useTranslation();
   const { watch } = useFormContext();
   const paraBirimi = useParaBirimi();
   const [bedel, kdvDahil] = watch(["CAS_SOZLESME_BEDELI", "CAS_KDV_DAHIL"]);
+  const [tipModaliAcik, setTipModaliAcik] = useState(false);
+  const [tipSurumu, setTipSurumu] = useState(0);
 
   return (
     <section className="fs-surface fs-general-card">
@@ -41,7 +47,18 @@ export default function SozlesmeGenelKarti({ zorunlu, mevcutTipEtiketi, onTipler
             <FirmaTablo firmaFieldName="firma" firmaIdFieldName="firmaID" workshopSelectedId={watch("firmaID")} />
           </Alan>
           <Alan etiket={t("firmaSozlesme.sozlesme.sozlesmeTipi")}>
-            <SozlesmeTipiSelectbox name="sozlesmeTipiID" placeholder={t("firmaSozlesme.seciniz")} mevcutEtiket={mevcutTipEtiketi} onTiplerYuklendi={onTiplerYuklendi} />
+            <div className="fs-secici-ekle">
+              <div className="fs-secici-ekle-alani">
+                <SozlesmeTipiSelectbox
+                  name="sozlesmeTipiID"
+                  placeholder={t("firmaSozlesme.seciniz")}
+                  mevcutEtiket={mevcutTipEtiketi}
+                  onTiplerYuklendi={onTiplerYuklendi}
+                  yenilemeAnahtari={tipSurumu}
+                />
+              </div>
+              <Button icon={<PlusOutlined />} aria-label={t("firmaSozlesme.tip.baslik")} onClick={() => setTipModaliAcik(true)} />
+            </div>
           </Alan>
           <Alan etiket={t("firmaSozlesme.sozlesme.alan.kategori")} zorunlu={zorunlu.CST_KATEGORI_KOD_ID}>
             <KodIDSelectbox name1="kategori" kodID={KATEGORI_KOD_GRUBU} placeholder={t("firmaSozlesme.seciniz")} />
@@ -103,6 +120,7 @@ export default function SozlesmeGenelKarti({ zorunlu, mevcutTipEtiketi, onTipler
           </div>
         </div>
       </div>
+      <SozlesmeTipiModali acik={tipModaliAcik} onKapat={() => setTipModaliAcik(false)} onDegisti={() => setTipSurumu((surum) => surum + 1)} />
     </section>
   );
 }
