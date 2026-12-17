@@ -27,18 +27,18 @@ const SEKMELER = ["bakimServis", "kosullar", "ekipmanlar", "belgeler", "ozelAlan
  * Sözleşme ekleme ve güncelleme drawer'ı (sozlesmeId yoksa "Yeni Sözleşme"). GetSozlesmeById ile yüklenir,
  * AddUpdateSozlesme ile kaydedilir. Seçili sözleşme tipinin zorunlu alanları formda işaretlenir ve kaydetmeden önce
  * kontrol edilir; backend de aynı kontrolü yapar (400 + missing_fields). Koşullar, ekipmanlar ve belgeler kayıtlı
- * sözleşmede kendi uçlarıyla yönetilir; bu yüzden yeni sözleşme kaydedilince drawer o kaydın düzenlemesine geçer.
+ * sözleşmede kendi uçlarıyla yönetilir. Kayıt başarılı olunca (ekleme de güncelleme de) liste yenilenir ve drawer
+ * kapanır, uygulamadaki diğer ekleme/güncelleme drawer'ları gibi.
  */
-export default function SozlesmeDrawer({ acik, sozlesmeId: acilanSozlesmeId = null, baslangicSekmesi = "bakimServis", onKapat, onKaydedildi }) {
+export default function SozlesmeDrawer({ acik, sozlesmeId = null, baslangicSekmesi = "bakimServis", onKapat, onKaydedildi }) {
   const { t } = useTranslation();
-  const [sozlesmeId, setSozlesmeId] = useState(acilanSozlesmeId);
   // Backend'in ilk kayda verdiği ID 0 da bir kayıttır; yalnızca ID verilmeden açılan drawer yeni kayıttır.
   const yeniKayit = sozlesmeId === null;
   const [aktifSekme, setAktifSekme] = useState(SEKMELER.includes(baslangicSekmesi) ? baslangicSekmesi : "bakimServis");
 
   const form = useForm({ defaultValues: sozlesmeFormunaCevir() });
   const [orijinal, setOrijinal] = useState(null);
-  const [yukleme, setYukleme] = useState({ yukleniyor: acilanSozlesmeId !== null, bulunamadi: false });
+  const [yukleme, setYukleme] = useState({ yukleniyor: !yeniKayit, bulunamadi: false });
   const [kaydediliyor, setKaydediliyor] = useState(false);
   const [tipler, setTipler] = useState([]);
   const [ekipmanSayisi, setEkipmanSayisi] = useState(0);
@@ -86,8 +86,7 @@ export default function SozlesmeDrawer({ acik, sozlesmeId: acilanSozlesmeId = nu
         message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
         form.reset(degerler);
         onKaydedildi?.();
-        if (yeniKayit && sonuc.id) setSozlesmeId(sonuc.id);
-        else onKapat();
+        onKapat();
       } catch (hata) {
         message.error(hataMetni(hata, t));
       } finally {
