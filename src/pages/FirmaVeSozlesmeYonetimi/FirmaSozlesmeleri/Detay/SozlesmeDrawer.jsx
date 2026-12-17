@@ -21,7 +21,7 @@ import KosulListesi from "./components/KosulListesi";
 import IlgiliEkipmanlar from "./components/IlgiliEkipmanlar";
 import IslemGecmisi from "./components/IslemGecmisi";
 
-const SEKMELER = ["kosullar", "ekipmanlar", "belgeler", "ozelAlanlar", "aciklama", "islemGecmisi"];
+const SEKMELER = ["bakimServis", "kosullar", "ekipmanlar", "belgeler", "ozelAlanlar", "aciklama", "islemGecmisi"];
 
 /**
  * Sözleşme ekleme ve güncelleme drawer'ı (sozlesmeId yoksa "Yeni Sözleşme"). GetSozlesmeById ile yüklenir,
@@ -29,12 +29,12 @@ const SEKMELER = ["kosullar", "ekipmanlar", "belgeler", "ozelAlanlar", "aciklama
  * kontrol edilir; backend de aynı kontrolü yapar (400 + missing_fields). Koşullar, ekipmanlar ve belgeler kayıtlı
  * sözleşmede kendi uçlarıyla yönetilir; bu yüzden yeni sözleşme kaydedilince drawer o kaydın düzenlemesine geçer.
  */
-export default function SozlesmeDrawer({ acik, sozlesmeId: acilanSozlesmeId = null, baslangicSekmesi = "kosullar", onKapat, onKaydedildi }) {
+export default function SozlesmeDrawer({ acik, sozlesmeId: acilanSozlesmeId = null, baslangicSekmesi = "bakimServis", onKapat, onKaydedildi }) {
   const { t } = useTranslation();
   const [sozlesmeId, setSozlesmeId] = useState(acilanSozlesmeId);
   // Backend'in ilk kayda verdiği ID 0 da bir kayıttır; yalnızca ID verilmeden açılan drawer yeni kayıttır.
   const yeniKayit = sozlesmeId === null;
-  const [aktifSekme, setAktifSekme] = useState(SEKMELER.includes(baslangicSekmesi) ? baslangicSekmesi : "kosullar");
+  const [aktifSekme, setAktifSekme] = useState(SEKMELER.includes(baslangicSekmesi) ? baslangicSekmesi : "bakimServis");
 
   const form = useForm({ defaultValues: sozlesmeFormunaCevir() });
   const [orijinal, setOrijinal] = useState(null);
@@ -100,6 +100,7 @@ export default function SozlesmeDrawer({ acik, sozlesmeId: acilanSozlesmeId = nu
   const ekipmanSayisiDegisti = useCallback((sayi) => setEkipmanSayisi(sayi), []);
 
   const sekmeler = [
+    { anahtar: "bakimServis", etiket: t("firmaSozlesme.sozlesme.bakimKosullari") },
     { anahtar: "kosullar", etiket: t("firmaSozlesme.sozlesme.sekme.kosullar") },
     { anahtar: "ekipmanlar", etiket: t("firmaSozlesme.sozlesme.sekme.ekipmanlar"), sayi: ekipmanSayisi },
     { anahtar: "belgeler", etiket: t("firmaSozlesme.ekliBelgeler"), sayi: orijinal?.BELGE_SAYISI ?? 0 },
@@ -121,12 +122,10 @@ export default function SozlesmeDrawer({ acik, sozlesmeId: acilanSozlesmeId = nu
         </Alan>
       );
     if (aktifSekme === "islemGecmisi") return !yeniKayit ? <IslemGecmisi sozlesmeId={sozlesmeId} /> : kayitGerekli;
-    return (
-      <>
-        <SureKosullari zorunlu={zorunlu} />
-        {!yeniKayit ? <KosulListesi sozlesmeId={sozlesmeId} /> : <div className="fs-section-gap">{kayitGerekli}</div>}
-      </>
-    );
+    // Sözleşme koşulları kendi uçlarıyla satır satır kaydedilir; bu yüzden yalnız kayıtlı sözleşmede.
+    if (aktifSekme === "kosullar") return !yeniKayit ? <KosulListesi sozlesmeId={sozlesmeId} /> : kayitGerekli;
+    // Bakım ve servis süreleri sözleşme formunun parçasıdır; drawer'ın Kaydet'iyle gider.
+    return <SureKosullari zorunlu={zorunlu} />;
   };
 
   const icerik = () => {

@@ -76,7 +76,7 @@ export default function KosulListesi({ sozlesmeId }) {
 
   return (
     <FormProvider {...form}>
-      <div className="fs-section-heading fs-section-gap">
+      <div className="fs-section-heading">
         <div>
           <h3>{t("firmaSozlesme.sozlesme.sekme.kosullar")}</h3>
           <p>{t("firmaSozlesme.sozlesme.kosullarAciklama")}</p>
