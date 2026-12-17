@@ -1,20 +1,24 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { Spin } from "antd";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuClock } from "react-icons/lu";
 import AnalizPaneli from "./AnalizPaneli";
 import BosDurum from "../../ortak/components/BosDurum";
+import useKayitDrawer from "../../ortak/useKayitDrawer";
 import { bos, kalanGunMetni, tarihMetni } from "../../ortak/bicim";
-import { sozlesmeDetayYolu } from "../../FirmaSozlesmeleri/sozlesmeYollari";
+import SozlesmeDrawer from "../../FirmaSozlesmeleri/Detay/SozlesmeDrawer";
 import { YAKLASAN_GUNLER } from "../analizGovdesi";
 
 const GOSTERILEN_KAYIT = 5;
 
-/** Süresi Yaklaşan Sözleşmeler: seçilen gün (30 / 60 / 90) içinde bitecek aktif sözleşmelerin ilk beşi. */
-export default function SuresiYaklasanlar({ sozlesmeler, gun, onGun, yukleniyor, hata }) {
+/**
+ * Süresi Yaklaşan Sözleşmeler: seçilen gün (30 / 60 / 90) içinde bitecek aktif sözleşmelerin ilk beşi. Bir sözleşme
+ * sözleşme drawer'ını açar; orada kaydedilince analiz yenilenir.
+ */
+export default function SuresiYaklasanlar({ sozlesmeler, gun, onGun, yukleniyor, onKayitDegisti }) {
   const { t, i18n } = useTranslation();
+  const sozlesmeDrawer = useKayitDrawer();
 
   const gunSecici = (
     <select aria-label={t("firmaSozlesme.analiz.yaklasanDonem")} value={gun} onChange={(olay) => onGun(Number(olay.target.value))}>
@@ -28,14 +32,18 @@ export default function SuresiYaklasanlar({ sozlesmeler, gun, onGun, yukleniyor,
 
   return (
     <AnalizPaneli ikon={LuClock} baslik={t("firmaSozlesme.analiz.suresiYaklasanlar")} sag={gunSecici}>
-      {hata && <div className="fs-error-message fs-form-error">{hata}</div>}
       <Spin spinning={yukleniyor}>
         {sozlesmeler.length === 0 ? (
           <BosDurum baslik={t("firmaSozlesme.analiz.yaklasanYok")} metin={t("firmaSozlesme.analiz.yaklasanYokMetni", { gun })} />
         ) : (
           <div className="fs-upcoming-list">
             {sozlesmeler.slice(0, GOSTERILEN_KAYIT).map((sozlesme, sira) => (
-              <Link className="fs-upcoming-item" key={`${sozlesme.TB_CARI_SOZLESME_ID}-${sira}`} to={sozlesmeDetayYolu(sozlesme.TB_CARI_SOZLESME_ID)}>
+              <button
+                type="button"
+                className="fs-upcoming-item"
+                key={`${sozlesme.TB_CARI_SOZLESME_ID}-${sira}`}
+                onClick={() => sozlesmeDrawer.ac({ sozlesmeId: sozlesme.TB_CARI_SOZLESME_ID })}
+              >
                 <div>
                   <strong>{sozlesme.CAS_TANIM}</strong>
                   <small>
@@ -45,11 +53,12 @@ export default function SuresiYaklasanlar({ sozlesmeler, gun, onGun, yukleniyor,
                   </small>
                 </div>
                 <span className="fs-days-badge">{kalanGunMetni(sozlesme.KALAN_GUN, t)}</span>
-              </Link>
+              </button>
             ))}
           </div>
         )}
       </Spin>
+      <SozlesmeDrawer key={sozlesmeDrawer.anahtar} acik={sozlesmeDrawer.acik} {...sozlesmeDrawer.secenekler} onKapat={sozlesmeDrawer.kapat} onKaydedildi={onKayitDegisti} />
     </AnalizPaneli>
   );
 }
@@ -59,5 +68,5 @@ SuresiYaklasanlar.propTypes = {
   gun: PropTypes.number.isRequired,
   onGun: PropTypes.func.isRequired,
   yukleniyor: PropTypes.bool.isRequired,
-  hata: PropTypes.string,
+  onKayitDegisti: PropTypes.func.isRequired,
 };

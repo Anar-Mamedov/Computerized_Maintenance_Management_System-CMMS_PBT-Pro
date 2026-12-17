@@ -237,8 +237,13 @@
   display: flex;
 }
 
+/* Sözleşme drawer'ını açan düğme (tasarımda bağlantı); düğme kenarlığı ve zemini sıfırlanır. */
 .fs-tokenlar .fs-upcoming-item {
+  text-align: left;
+  background: transparent;
+  border: 0;
   border-bottom: 1px solid var(--fs-border);
+  width: 100%;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
@@ -402,7 +407,7 @@
   padding: 13px 12px;
 }
 
-.fs-tokenlar .fs-drill-table a {
+.fs-tokenlar .fs-drill-table .fs-link-button {
   color: var(--fs-primary);
 }
 

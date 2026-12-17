@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { ConfigProvider, Spin } from "antd";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { ConfigProvider, Spin, message } from "antd";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { LuBuilding2, LuCalendarClock, LuCheckCircle2, LuClock, LuFileText } from "react-icons/lu";
@@ -34,24 +34,40 @@ export default function FirmaSozlesmeAnalizi() {
   const analiz = useListeVerisi(analizGetir, filtreGovdesi);
 
   const [yaklasanGun, setYaklasanGun] = useState(VARSAYILAN_YAKLASAN_GUN);
-  const [yaklasan, setYaklasan] = useState({ liste: null, yukleniyor: false, hata: "" });
+  const [yaklasan, setYaklasan] = useState({ liste: null, yukleniyor: false });
   const [acikKart, setAcikKart] = useState(null);
+  // Drawer'da firma / sözleşme kaydedilince analiz ve (başka gün seçiliyse) süresi yaklaşanlar listesi yeniden alınır.
+  const [kayitSurumu, setKayitSurumu] = useState(0);
+  const analiziYenile = analiz.yenile;
+  const kayitDegisti = useCallback(() => {
+    analiziYenile();
+    setKayitSurumu((surum) => surum + 1);
+  }, [analiziYenile]);
 
   // Varsayılan gün GetAnaliz cevabındaki listeyi kullanır; başka gün seçilince yalnız liste ayrıca alınır.
   useEffect(() => {
     if (yaklasanGun === VARSAYILAN_YAKLASAN_GUN) {
-      setYaklasan({ liste: null, yukleniyor: false, hata: "" });
+      setYaklasan({ liste: null, yukleniyor: false });
       return undefined;
     }
     let iptal = false;
     setYaklasan((onceki) => ({ ...onceki, yukleniyor: true }));
     suresiYaklasanlariGetir({ ...filtreGovdesi, YaklasanGun: yaklasanGun })
-      .then((yanit) => !iptal && setYaklasan({ liste: yanit.data || [], yukleniyor: false, hata: "" }))
-      .catch((hata) => !iptal && setYaklasan({ liste: [], yukleniyor: false, hata: hataMetni(hata, t) }));
+      .then((yanit) => !iptal && setYaklasan({ liste: yanit.data || [], yukleniyor: false }))
+      .catch((hata) => {
+        if (iptal) return;
+        setYaklasan({ liste: [], yukleniyor: false });
+        message.error(hataMetni(hata, t));
+      });
     return () => {
       iptal = true;
     };
-  }, [yaklasanGun, filtreGovdesi, t]);
+  }, [yaklasanGun, filtreGovdesi, kayitSurumu, t]);
+
+  // Uygulamadaki gibi hata ekranın üstünde antd mesajıyla çıkar.
+  useEffect(() => {
+    if (analiz.hata) message.error(hataMetni(analiz.hata, t));
+  }, [analiz.hata, t]);
 
   const veri = analiz.yanit?.data;
   const kpi = veri?.kpi || {};
@@ -69,8 +85,6 @@ export default function FirmaSozlesmeAnalizi() {
           <AnalizFiltresi onSifirla={sifirla} />
         </FormProvider>
 
-        {analiz.hata && <div className="fs-error-message fs-form-error">{hataMetni(analiz.hata, t)}</div>}
-
         <Spin spinning={analiz.yukleniyor}>
           <div className="fs-kpi-grid fs-kpi-grid--bes">
             <KpiKarti etiket={t("firmaSozlesme.analiz.kpi.aktifFirma")} deger={kpi.AktifSozlesmeliFirma} ikon={LuBuilding2} ton="info" onClick={() => setAcikKart("FIRMA")} />
@@ -84,13 +98,13 @@ export default function FirmaSozlesmeAnalizi() {
             <DurumDagilimi dagilim={veri?.durumDagilimi || []} />
             <TipDagilimi dagilim={veri?.tipDagilimi || []} />
             <BitisTakvimi aylar={veri?.bitisTakvimi || []} />
-            <SuresiYaklasanlar sozlesmeler={yaklasanlar} gun={yaklasanGun} onGun={setYaklasanGun} yukleniyor={yaklasan.yukleniyor} hata={yaklasan.hata} />
+            <SuresiYaklasanlar sozlesmeler={yaklasanlar} gun={yaklasanGun} onGun={setYaklasanGun} yukleniyor={yaklasan.yukleniyor} onKayitDegisti={kayitDegisti} />
             <EnYuksekBedelliFirmalar ozet={veri?.enYuksekBedelliFirmalar} />
             <LokasyonDagilimi lokasyonlar={veri?.lokasyonDagilimi || []} />
           </div>
         </Spin>
 
-        <KpiDetayModali kart={acikKart} filtre={filtreGovdesi} onKapat={() => setAcikKart(null)} />
+        <KpiDetayModali kart={acikKart} filtre={filtreGovdesi} onKapat={() => setAcikKart(null)} onKayitDegisti={kayitDegisti} />
       </div>
     </ConfigProvider>
   );
