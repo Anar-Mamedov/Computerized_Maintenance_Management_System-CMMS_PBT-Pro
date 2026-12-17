@@ -1,14 +1,15 @@
 import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuBuilding2 } from "react-icons/lu";
 import SiralamaDugmesi from "../../ortak/components/SiralamaDugmesi";
 import DurumRozeti from "../../ortak/components/DurumRozeti";
 import { bos } from "../../ortak/bicim";
-import { firmaDetayYolu } from "../firmaYollari";
 
-/** Firma listesi kolonları (tasarımdaki sıra ve oranlar); başlıklar sunucu tarafı sıralama düğmesidir. */
-export default function useFirmaKolonlari(siralama, onSirala) {
+/**
+ * Firma listesi kolonları (tasarımdaki sıra ve oranlar); başlıklar sunucu tarafı sıralama düğmesidir. Firma adı ve
+ * aktif sözleşme sayısı firma drawer'ını açar (sayı, sözleşmeler sekmesinde yalnız aktiflerle).
+ */
+export default function useFirmaKolonlari(siralama, onSirala, onFirmaAc) {
   const { t } = useTranslation();
 
   return useMemo(() => {
@@ -24,7 +25,9 @@ export default function useFirmaKolonlari(siralama, onSirala) {
               <LuBuilding2 size={17} />
             </div>
             <div>
-              <Link to={firmaDetayYolu(satir.TB_CARI_ID)}>{satir.CAR_TANIM}</Link>
+              <button type="button" className="fs-link-button" onClick={() => onFirmaAc({ firmaId: satir.TB_CARI_ID })}>
+                {satir.CAR_TANIM}
+              </button>
               <small>{bos(satir.CAR_KOD)}</small>
             </div>
           </div>
@@ -61,12 +64,16 @@ export default function useFirmaKolonlari(siralama, onSirala) {
         align: "right",
         title: baslik("firmaSozlesme.firma.aktifSozlesme", "AKTIF_SOZLESME_SAYISI"),
         render: (_, satir) => (
-          <Link className="fs-count-link" to={firmaDetayYolu(satir.TB_CARI_ID, { sekme: "sozlesmeler", aktif: true })}>
+          <button
+            type="button"
+            className="fs-link-button fs-count-link"
+            onClick={() => onFirmaAc({ firmaId: satir.TB_CARI_ID, baslangicSekmesi: "sozlesmeler", yalnizAktifSozlesmeler: true })}
+          >
             {satir.AKTIF_SOZLESME_SAYISI ?? 0}
-          </Link>
+          </button>
         ),
       },
       { key: "CAR_AKTIF", width: 77, title: baslik("firmaSozlesme.durum.baslik", "CAR_AKTIF"), render: (_, satir) => <DurumRozeti deger={satir.CAR_AKTIF ? "Aktif" : "Pasif"} /> },
     ];
-  }, [t, siralama, onSirala]);
+  }, [t, siralama, onSirala, onFirmaAc]);
 }

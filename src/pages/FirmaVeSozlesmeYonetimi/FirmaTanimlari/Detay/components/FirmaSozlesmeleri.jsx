@@ -1,32 +1,40 @@
 import React, { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
-import { Checkbox, Table } from "antd";
+import { Checkbox, Table, message } from "antd";
 import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import BosDurum from "../../../ortak/components/BosDurum";
+import useKayitDrawer from "../../../ortak/useKayitDrawer";
 import { firmaSozlesmeleriniGetir, hataMetni } from "../../../ortak/firmaSozlesmeServisi";
+import SozlesmeDrawer from "../../../FirmaSozlesmeleri/Detay/SozlesmeDrawer";
 import useFirmaSozlesmeKolonlari from "./useFirmaSozlesmeKolonlari";
 import SozlesmeBaglaModali from "./SozlesmeBaglaModali";
 
 /**
  * Firma Sözleşmeleri sekmesi: firmaya bağlı sözleşmeler (GetFirmaSozlesmeList, "Yalnız aktif" filtresiyle) ve
- * "+ Sözleşme Ekle" ile firması boş olan sözleşmelerin bu firmaya bağlanması.
+ * "+ Sözleşme Ekle" ile firması boş olan sözleşmelerin bu firmaya bağlanması. Sözleşmenin adı, firma drawer'ının
+ * üstünde sözleşme drawer'ını açar; orada kaydedilince liste yenilenir.
  */
 export default function FirmaSozlesmeleri({ firmaId, firmaAktif, baslangictaYalnizAktif, onBaglandi }) {
   const { t } = useTranslation();
   const [yalnizAktif, setYalnizAktif] = useState(baslangictaYalnizAktif);
-  const [durum, setDurum] = useState({ satirlar: [], yukleniyor: false, hata: "" });
+  const [durum, setDurum] = useState({ satirlar: [], yukleniyor: false });
   const [yenileme, setYenileme] = useState(0);
   const [modalAcik, setModalAcik] = useState(false);
-  const kolonlar = useFirmaSozlesmeKolonlari();
+  const sozlesmeDrawer = useKayitDrawer();
+  const kolonlar = useFirmaSozlesmeKolonlari({ onSozlesmeAc: sozlesmeDrawer.ac });
 
   useEffect(() => {
     if (!firmaId) return undefined;
     let iptal = false;
     setDurum((onceki) => ({ ...onceki, yukleniyor: true }));
     firmaSozlesmeleriniGetir(firmaId, yalnizAktif)
-      .then((yanit) => !iptal && setDurum({ satirlar: yanit.data || [], yukleniyor: false, hata: "" }))
-      .catch((hata) => !iptal && setDurum({ satirlar: [], yukleniyor: false, hata: hataMetni(hata, t) }));
+      .then((yanit) => !iptal && setDurum({ satirlar: yanit.data || [], yukleniyor: false }))
+      .catch((hata) => {
+        if (iptal) return;
+        setDurum({ satirlar: [], yukleniyor: false });
+        message.error(hataMetni(hata, t));
+      });
     return () => {
       iptal = true;
     };
@@ -55,7 +63,6 @@ export default function FirmaSozlesmeleri({ firmaId, firmaAktif, baslangictaYaln
           )}
         </div>
       </div>
-      {durum.hata && <div className="fs-error-message fs-form-error">{durum.hata}</div>}
       {!durum.yukleniyor && satirlar.length === 0 ? (
         <BosDurum
           baslik={t("firmaSozlesme.firma.sozlesmeYok")}
@@ -73,6 +80,13 @@ export default function FirmaSozlesmeleri({ firmaId, firmaAktif, baslangictaYaln
           setYenileme((sayac) => sayac + 1);
           onBaglandi(sayi);
         }}
+      />
+      <SozlesmeDrawer
+        key={sozlesmeDrawer.anahtar}
+        acik={sozlesmeDrawer.acik}
+        {...sozlesmeDrawer.secenekler}
+        onKapat={sozlesmeDrawer.kapat}
+        onKaydedildi={() => setYenileme((sayac) => sayac + 1)}
       />
     </>
   );

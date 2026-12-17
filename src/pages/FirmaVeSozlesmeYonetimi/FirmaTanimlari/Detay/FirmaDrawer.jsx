@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { ConfigProvider, Spin, message } from "antd";
+import PropTypes from "prop-types";
+import { Spin, message } from "antd";
 import { FormProvider, useForm } from "react-hook-form";
-import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LuBuilding2 } from "react-icons/lu";
-import { FS_TEMA } from "../../ortak/components/tema";
-import DetayBasligi from "../../ortak/components/DetayBasligi";
+import KayitDrawer from "../../ortak/components/KayitDrawer";
 import SekmeCubugu from "../../ortak/components/SekmeCubugu";
 import BosDurum from "../../ortak/components/BosDurum";
 import OzelAlanlar from "../../ortak/components/OzelAlanlar";
@@ -13,43 +12,34 @@ import EkDosyalar from "../../ortak/components/EkDosyalar";
 import Textarea from "../../../../utils/components/Form/Textarea";
 import Alan from "../../ortak/components/Alan";
 import { firmaGetir, firmaKaydet, hataMetni, ilgiliKisileriGetir } from "../../ortak/firmaSozlesmeServisi";
-import { FIRMA_LISTE_YOLU, FIRMA_PARAMETRESI, YENI_FIRMA, firmaDetayYolu } from "../firmaYollari";
 import { firmaFormunaCevir, firmaKayitGovdesi } from "./firmaFormu";
 import FirmaGenelKarti from "./components/FirmaGenelKarti";
 import IletisimBilgileri from "./components/IletisimBilgileri";
 import IlgiliKisiler from "./components/IlgiliKisiler";
 import FirmaSozlesmeleri from "./components/FirmaSozlesmeleri";
-import "../../ortak/firmaSozlesme.css";
 
 const SEKMELER = ["iletisim", "ilgiliKisiler", "sozlesmeler", "ozelAlanlar", "belgeler", "resimler", "aciklama"];
 
 /**
- * Firma Detay ve Düzenleme (yeni kayıtta "Yeni Firma"). Veri GetFirmaById + GetFirmaIlgiliKisiList'ten gelir,
- * AddUpdateFirma ile tek istekte (ilgili kişilerle birlikte) kaydedilir.
+ * Firma ekleme ve güncelleme drawer'ı (firmaId yoksa "Yeni Firma"). Veri GetFirmaById + GetFirmaIlgiliKisiList'ten
+ * gelir, AddUpdateFirma ile tek istekte (ilgili kişilerle birlikte) kaydedilir. Kayıtlı firma kaydedilince drawer
+ * kapanır; yeni firma kaydedilince belge, resim ve sözleşme sekmeleri kullanılabilsin diye o kaydın düzenlemesine geçer.
  */
-export default function FirmaDetay() {
+export default function FirmaDrawer({ acik, firmaId: acilanFirmaId = null, baslangicSekmesi = "iletisim", yalnizAktifSozlesmeler = false, onKapat, onKaydedildi }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [sorgu, setSorgu] = useSearchParams();
-  const firmaParametresi = sorgu.get(FIRMA_PARAMETRESI);
-  const yeniKayit = firmaParametresi === YENI_FIRMA;
-  const firmaId = yeniKayit ? null : Number(firmaParametresi);
-  const aktifSekme = SEKMELER.includes(sorgu.get("sekme")) ? sorgu.get("sekme") : "iletisim";
+  const [firmaId, setFirmaId] = useState(acilanFirmaId);
+  // Backend'in ilk kayda verdiği ID 0 da bir kayıttır; yalnızca ID verilmeden açılan drawer yeni kayıttır.
+  const yeniKayit = firmaId === null;
+  const [aktifSekme, setAktifSekme] = useState(SEKMELER.includes(baslangicSekmesi) ? baslangicSekmesi : "iletisim");
 
   const form = useForm({ defaultValues: firmaFormunaCevir() });
   const [orijinal, setOrijinal] = useState(null);
-  const [yukleme, setYukleme] = useState({ yukleniyor: !yeniKayit, bulunamadi: false });
-  const [uyari, setUyari] = useState("");
+  const [yukleme, setYukleme] = useState({ yukleniyor: acilanFirmaId !== null, bulunamadi: false });
   const [kaydediliyor, setKaydediliyor] = useState(false);
   const [sozlesmeSayisi, setSozlesmeSayisi] = useState(0);
 
   useEffect(() => {
-    if (yeniKayit) {
-      setOrijinal(null);
-      form.reset(firmaFormunaCevir());
-      setYukleme({ yukleniyor: false, bulunamadi: false });
-      return undefined;
-    }
+    if (!acik || yeniKayit) return undefined;
     let iptal = false;
     setYukleme({ yukleniyor: true, bulunamadi: false });
     Promise.all([firmaGetir(firmaId), ilgiliKisileriGetir(firmaId)])
@@ -67,50 +57,33 @@ export default function FirmaDetay() {
       })
       .catch((hata) => {
         if (iptal) return;
-        setUyari(hataMetni(hata, t));
+        message.error(hataMetni(hata, t));
         setYukleme({ yukleniyor: false, bulunamadi: true });
       });
     return () => {
       iptal = true;
     };
     // form nesnesi sabittir; yalnızca açılan kayıt değişince yeniden yüklenir.
-  }, [firmaId, yeniKayit, form, t]);
-
-  const cik = () => (window.history.length > 1 ? navigate(-1) : navigate(FIRMA_LISTE_YOLU));
-
-  const geriDon = () => {
-    if (form.formState.isDirty) {
-      setUyari(t("firmaSozlesme.degisiklikVar"));
-      return;
-    }
-    cik();
-  };
+  }, [acik, firmaId, yeniKayit, form, t]);
 
   const kaydet = form.handleSubmit(
     async (degerler) => {
       setKaydediliyor(true);
-      setUyari("");
       try {
         const sonuc = await firmaKaydet(firmaKayitGovdesi(degerler, orijinal || {}));
         message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
         form.reset(degerler);
-        // Yeni firma kaydedilince belge, resim ve sözleşme sekmeleri kullanılabilsin diye kaydın kendisi açılır.
-        if (yeniKayit && sonuc.id) navigate(firmaDetayYolu(sonuc.id), { replace: true });
-        else cik();
+        onKaydedildi?.();
+        if (yeniKayit && sonuc.id) setFirmaId(sonuc.id);
+        else onKapat();
       } catch (hata) {
-        setUyari(hataMetni(hata, t));
+        message.error(hataMetni(hata, t));
       } finally {
         setKaydediliyor(false);
       }
     },
-    () => setUyari(t("firmaSozlesme.zorunluAlanlarEksik"))
+    () => message.warning(t("firmaSozlesme.zorunluAlanlarEksik"))
   );
-
-  const sekmeSec = (sekme) => {
-    const yeniSorgu = new URLSearchParams(sorgu);
-    yeniSorgu.set("sekme", sekme);
-    setSorgu(yeniSorgu, { replace: true });
-  };
 
   const ilgiliKisiSayisi = form.watch("ilgiliKisiler")?.length ?? 0;
   const sekmeler = [
@@ -130,7 +103,7 @@ export default function FirmaDetay() {
         <FirmaSozlesmeleri
           firmaId={firmaId}
           firmaAktif={Boolean(orijinal?.CAR_AKTIF)}
-          baslangictaYalnizAktif={sorgu.get("aktif") === "1"}
+          baslangictaYalnizAktif={yalnizAktifSozlesmeler}
           onBaglandi={(sayi) => setSozlesmeSayisi((onceki) => onceki + sayi)}
         />
       );
@@ -149,45 +122,50 @@ export default function FirmaDetay() {
   const firmaKodu = form.watch("CAR_KOD");
   const altBaslik = yeniKayit ? t("firmaSozlesme.firma.yeniFirmaAciklama") : [firmaKodu, orijinal?.CAR_TANIM].filter(Boolean).join(" · ");
 
+  const icerik = () => {
+    if (yukleme.yukleniyor)
+      return (
+        <Spin>
+          <BosDurum baslik={t("firmaSozlesme.firma.yukleniyor")} />
+        </Spin>
+      );
+    if (yukleme.bulunamadi)
+      return <BosDurum baslik={t("firmaSozlesme.firma.bulunamadi")} metin={t("firmaSozlesme.firma.bulunamadiMetni")} />;
+    return (
+      <FormProvider {...form}>
+        <FirmaGenelKarti />
+        <section className="fs-surface">
+          <SekmeCubugu sekmeler={sekmeler} aktif={aktifSekme} onSec={setAktifSekme} etiket={t("firmaSozlesme.firma.sekmeEtiketi")} />
+          <div className="fs-tab-content" role="tabpanel">
+            {sekmeIcerigi()}
+          </div>
+        </section>
+      </FormProvider>
+    );
+  };
+
   return (
-    <ConfigProvider theme={FS_TEMA}>
-      <div className="fs-modul fs-tokenlar">
-        {yukleme.yukleniyor ? (
-          <Spin>
-            <BosDurum baslik={t("firmaSozlesme.firma.yukleniyor")} />
-          </Spin>
-        ) : yukleme.bulunamadi ? (
-          <>
-            {uyari && <div className="fs-error-message fs-form-error">{uyari}</div>}
-            <BosDurum baslik={t("firmaSozlesme.firma.bulunamadi")} metin={t("firmaSozlesme.firma.bulunamadiMetni")} />
-          </>
-        ) : (
-          <FormProvider {...form}>
-            <DetayBasligi
-              geriMetni={t("firmaSozlesme.firma.firmalaraDon")}
-              onGeri={geriDon}
-              ikon={LuBuilding2}
-              baslik={yeniKayit ? t("firmaSozlesme.firma.yeniFirma") : t("firmaSozlesme.firma.detayBaslik")}
-              altBaslik={altBaslik}
-              onVazgec={cik}
-              onKaydet={kaydet}
-              kaydediliyor={kaydediliyor}
-            />
-            {uyari && (
-              <div role="alert" className="fs-error-message fs-form-error">
-                {uyari}
-              </div>
-            )}
-            <FirmaGenelKarti />
-            <section className="fs-surface">
-              <SekmeCubugu sekmeler={sekmeler} aktif={aktifSekme} onSec={sekmeSec} etiket={t("firmaSozlesme.firma.sekmeEtiketi")} />
-              <div className="fs-tab-content" role="tabpanel">
-                {sekmeIcerigi()}
-              </div>
-            </section>
-          </FormProvider>
-        )}
-      </div>
-    </ConfigProvider>
+    <KayitDrawer
+      acik={acik}
+      ikon={LuBuilding2}
+      baslik={yeniKayit ? t("firmaSozlesme.firma.yeniFirma") : t("firmaSozlesme.firma.detayBaslik")}
+      altBaslik={altBaslik}
+      degisiklikVar={form.formState.isDirty}
+      onKapat={onKapat}
+      onKaydet={kaydet}
+      kaydediliyor={kaydediliyor}
+      kaydedilebilir={!yukleme.yukleniyor && !yukleme.bulunamadi}
+    >
+      {icerik()}
+    </KayitDrawer>
   );
 }
+
+FirmaDrawer.propTypes = {
+  acik: PropTypes.bool.isRequired,
+  firmaId: PropTypes.number,
+  baslangicSekmesi: PropTypes.oneOf(SEKMELER),
+  yalnizAktifSozlesmeler: PropTypes.bool,
+  onKapat: PropTypes.func.isRequired,
+  onKaydedildi: PropTypes.func,
+};

@@ -1,12 +1,13 @@
 import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import DurumRozeti from "../../../ortak/components/DurumRozeti";
 import { bos, kalanGunMetni, kalanGunSinifi, tarihMetni } from "../../../ortak/bicim";
-import { sozlesmeDetayYolu } from "../../../FirmaSozlesmeleri/sozlesmeYollari";
 
-/** Firmanın sözleşmeleri tablosu ve sözleşme bağlama penceresi için ortak kolonlar (tasarımdaki sıra). */
-export default function useFirmaSozlesmeKolonlari({ baglantili = true } = {}) {
+/**
+ * Firmanın sözleşmeleri tablosu ve sözleşme bağlama penceresi için ortak kolonlar (tasarımdaki sıra). `onSozlesmeAc`
+ * verilirse sözleşme tanımı sözleşme drawer'ını açar; bağlama penceresinde düz metindir.
+ */
+export default function useFirmaSozlesmeKolonlari({ onSozlesmeAc } = {}) {
   const { t, i18n } = useTranslation();
   return useMemo(
     () => [
@@ -15,7 +16,14 @@ export default function useFirmaSozlesmeKolonlari({ baglantili = true } = {}) {
         key: "tanim",
         width: 200,
         title: t("firmaSozlesme.sozlesme.sozlesmeTanimi"),
-        render: (_, satir) => (baglantili ? <Link to={sozlesmeDetayYolu(satir.TB_CARI_SOZLESME_ID)}>{satir.CAS_TANIM}</Link> : bos(satir.CAS_TANIM)),
+        render: (_, satir) =>
+          onSozlesmeAc ? (
+            <button type="button" className="fs-link-button" onClick={() => onSozlesmeAc({ sozlesmeId: satir.TB_CARI_SOZLESME_ID })}>
+              {satir.CAS_TANIM}
+            </button>
+          ) : (
+            bos(satir.CAS_TANIM)
+          ),
       },
       { key: "tip", width: 130, title: t("firmaSozlesme.sozlesme.sozlesmeTipi"), render: (_, satir) => bos(satir.SOZLESME_TIPI) },
       { key: "baslangic", width: 95, title: t("firmaSozlesme.sozlesme.baslangic"), render: (_, satir) => tarihMetni(satir.CAS_BASLANGIC_TARIH, i18n.language) },
@@ -28,6 +36,6 @@ export default function useFirmaSozlesmeKolonlari({ baglantili = true } = {}) {
       },
       { key: "durum", width: 90, title: t("firmaSozlesme.durum.baslik"), render: (_, satir) => <DurumRozeti deger={satir.DURUM} /> },
     ],
-    [t, i18n.language, baglantili]
+    [t, i18n.language, onSozlesmeAc]
   );
 }

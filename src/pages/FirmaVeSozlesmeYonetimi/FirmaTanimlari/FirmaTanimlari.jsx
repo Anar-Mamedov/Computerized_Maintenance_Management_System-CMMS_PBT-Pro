@@ -1,12 +1,7 @@
 import React from "react";
-import { useSearchParams } from "react-router-dom";
 import FirmaListesi from "./liste/FirmaListesi";
-import FirmaDetay from "./Detay/FirmaDetay";
-import { FIRMA_PARAMETRESI } from "./firmaYollari";
 
-/** /firmaTanimlari: firma listesi; ?firma=<id | yeni> ile aynı rotada firma detayı açılır. */
+/** /firmaTanimlari: firma listesi; ekleme ve düzenleme listenin üstünde açılan firma drawer'ındadır. */
 export default function FirmaTanimlari() {
-  const [sorgu] = useSearchParams();
-  const firma = sorgu.get(FIRMA_PARAMETRESI);
-  return firma ? <FirmaDetay key={firma} /> : <FirmaListesi />;
+  return <FirmaListesi />;
 }

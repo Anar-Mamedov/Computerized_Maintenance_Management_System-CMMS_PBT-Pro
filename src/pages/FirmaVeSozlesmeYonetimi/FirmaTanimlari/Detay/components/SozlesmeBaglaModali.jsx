@@ -18,10 +18,10 @@ export default function SozlesmeBaglaModali({ acik, firmaId, onKapat, onBaglandi
   const [haricIdler, setHaricIdler] = useState(null);
   const [sayfa, setSayfa] = useState(1);
   const [sayfaBoyutu, setSayfaBoyutu] = useState(SAYFA_BOYUTLARI[0]);
-  const [durum, setDurum] = useState({ satirlar: [], toplam: 0, yukleniyor: false, hata: "" });
+  const [durum, setDurum] = useState({ satirlar: [], toplam: 0, yukleniyor: false });
   const [seciliAnahtarlar, setSeciliAnahtarlar] = useState([]);
   const [baglaniyor, setBaglaniyor] = useState(false);
-  const kolonlar = useFirmaSozlesmeKolonlari({ baglantili: false });
+  const kolonlar = useFirmaSozlesmeKolonlari();
 
   // Pencere her açıldığında firmanın mevcut sözleşmeleri (ExcludeIds) yeniden alınır, seçim ve sayfa sıfırlanır.
   useEffect(() => {
@@ -43,8 +43,12 @@ export default function SozlesmeBaglaModali({ acik, firmaId, onKapat, onBaglandi
     let iptal = false;
     setDurum((onceki) => ({ ...onceki, yukleniyor: true }));
     sozlesmeListesiGetir({ SadeceBostaOlanlar: true, ExcludeIds: haricIdler, Page: sayfa, PageSize: sayfaBoyutu })
-      .then((yanit) => !iptal && setDurum({ satirlar: yanit.data || [], toplam: yanit.pagination?.TotalRecords ?? 0, yukleniyor: false, hata: "" }))
-      .catch((hata) => !iptal && setDurum({ satirlar: [], toplam: 0, yukleniyor: false, hata: hataMetni(hata, t) }));
+      .then((yanit) => !iptal && setDurum({ satirlar: yanit.data || [], toplam: yanit.pagination?.TotalRecords ?? 0, yukleniyor: false }))
+      .catch((hata) => {
+        if (iptal) return;
+        setDurum({ satirlar: [], toplam: 0, yukleniyor: false });
+        message.error(hataMetni(hata, t));
+      });
     return () => {
       iptal = true;
     };
@@ -60,7 +64,7 @@ export default function SozlesmeBaglaModali({ acik, firmaId, onKapat, onBaglandi
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
       onBaglandi(seciliIdler.length);
     } catch (hata) {
-      setDurum((onceki) => ({ ...onceki, hata: hataMetni(hata, t) }));
+      message.error(hataMetni(hata, t));
     } finally {
       setBaglaniyor(false);
     }
@@ -68,7 +72,6 @@ export default function SozlesmeBaglaModali({ acik, firmaId, onKapat, onBaglandi
 
   return (
     <TasarimModali acik={acik} baslik={t("firmaSozlesme.firma.sozlesmeEkle")} aciklama={t("firmaSozlesme.firma.sozlesmeEkleAciklama")} onKapat={onKapat}>
-      {durum.hata && <div className="fs-error-message fs-form-error">{durum.hata}</div>}
       {!durum.yukleniyor && haricIdler !== null && satirlar.length === 0 ? (
         <BosDurum baslik={t("firmaSozlesme.firma.bostaSozlesmeYok")} metin={t("firmaSozlesme.firma.bostaSozlesmeYokMetni")} />
       ) : (

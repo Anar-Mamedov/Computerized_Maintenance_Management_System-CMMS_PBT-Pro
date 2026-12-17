@@ -1,35 +1,34 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ConfigProvider, Grid, message } from "antd";
 import { FormProvider, useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LuBuilding2, LuCheckCircle2, LuFileText, LuX, LuXCircle } from "react-icons/lu";
+import { LuBuilding2, LuCheckCircle2, LuFileText, LuXCircle } from "react-icons/lu";
 import { FS_TEMA } from "../../ortak/components/tema";
 import KpiKarti from "../../ortak/components/KpiKarti";
 import ListeAracCubugu from "../../ortak/components/ListeAracCubugu";
 import ListeTablosu from "../../ortak/components/ListeTablosu";
 import Sayfalama from "../../ortak/components/Sayfalama";
-import OnayModali from "../../ortak/components/OnayModali";
 import useListeVerisi from "../../ortak/useListeVerisi";
 import useSayfaliListe from "../../ortak/useSayfaliListe";
+import useKayitDrawer from "../../ortak/useKayitDrawer";
 import { firmaDurumuGuncelle, firmaExcelGetir, firmaListesiGetir, firmaSil, hataMetni } from "../../ortak/firmaSozlesmeServisi";
 import useDebounce from "../../../../hooks/useDebounce";
 import FirmaFiltreleri from "./FirmaFiltreleri";
 import useFirmaKolonlari from "./useFirmaKolonlari";
 import { firmalariExceleYaz } from "./firmaExceli";
 import { FIRMA_FILTRE_VARSAYILANLARI, firmaFiltreGovdesi, firmaFiltresiVar } from "./firmaListeGovdesi";
-import { YENI_FIRMA, firmaDetayYolu } from "../firmaYollari";
+import FirmaDrawer from "../Detay/FirmaDrawer";
 import "../../ortak/firmaSozlesme.css";
 
 const VARSAYILAN_SIRALAMA = { SortField: "CAR_TANIM", SortDir: "asc" };
 
 /**
  * Firma Tanımları (Firmalar) listesi: KPI kartları ve sayfalama tek istekte (GetFirmaList) filtrelere göre gelir.
- * Seçili firmalar için Düzenle, İlgili Kişiler, Sözleşmeler, Aktifleştir, Pasife Al ve Sil işlemleri.
+ * Seçili firmalar için Düzenle, İlgili Kişiler, Sözleşmeler, Aktifleştir, Pasife Al ve Sil işlemleri. Ekleme ve
+ * düzenleme, liste yerinde kalırken sağdan açılan firma drawer'ındadır (uygulamadaki diğer ekranlar gibi).
  */
 export default function FirmaListesi() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const govdeKayar = Boolean(Grid.useBreakpoint().lg);
   const filtreFormu = useForm({ defaultValues: FIRMA_FILTRE_VARSAYILANLARI });
   const filtre = filtreFormu.watch();
@@ -42,27 +41,22 @@ export default function FirmaListesi() {
 
   const [filtreAcik, setFiltreAcik] = useState(false);
   const [seciliAnahtarlar, setSeciliAnahtarlar] = useState([]);
-  const [uyari, setUyari] = useState("");
-  const [silinecekler, setSilinecekler] = useState([]);
   const [islemSuruyor, setIslemSuruyor] = useState(false);
   const [indiriliyor, setIndiriliyor] = useState(false);
+  const firmaDrawer = useKayitDrawer();
 
   const satirlar = useMemo(() => (yanit?.data || []).map((satir, sira) => ({ ...satir, clientKey: `${satir.TB_CARI_ID}-${sira}` })), [yanit]);
   const ozet = yanit?.ozet || {};
   const toplam = yanit?.pagination?.TotalRecords ?? 0;
-  const kolonlar = useFirmaKolonlari(liste.siralama, liste.setSiralama);
+  const kolonlar = useFirmaKolonlari(liste.siralama, liste.setSiralama, firmaDrawer.ac);
 
-  // Liste yenilenince (filtre, sıralama, sayfa) seçim ve uyarı sıfırlanır.
+  // Liste yenilenince (filtre, sıralama, sayfa) seçim sıfırlanır.
   useEffect(() => {
     setSeciliAnahtarlar([]);
   }, [satirlar]);
 
   useEffect(() => {
-    setUyari("");
-  }, [filtreGovdesi]);
-
-  useEffect(() => {
-    if (hata) setUyari(hataMetni(hata, t));
+    if (hata) message.error(hataMetni(hata, t));
   }, [hata, t]);
 
   const seciliIdler = satirlar.filter((satir) => seciliAnahtarlar.includes(satir.clientKey)).map((satir) => satir.TB_CARI_ID);
@@ -73,10 +67,9 @@ export default function FirmaListesi() {
     try {
       const sonuc = await firmaDurumuGuncelle(seciliIdler, aktif);
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
-      setUyari("");
       yenile();
     } catch (islemHatasi) {
-      setUyari(hataMetni(islemHatasi, t));
+      message.error(hataMetni(islemHatasi, t));
     } finally {
       setIslemSuruyor(false);
     }
@@ -85,14 +78,11 @@ export default function FirmaListesi() {
   const sil = async () => {
     setIslemSuruyor(true);
     try {
-      const sonuc = await firmaSil(silinecekler);
+      const sonuc = await firmaSil(seciliIdler);
       message.success(sonuc.status || t("firmaSozlesme.islemBasarili"));
-      setUyari("");
-      setSilinecekler([]);
       yenile();
     } catch (islemHatasi) {
-      setSilinecekler([]);
-      setUyari(hataMetni(islemHatasi, t));
+      message.error(hataMetni(islemHatasi, t));
     } finally {
       setIslemSuruyor(false);
     }
@@ -116,18 +106,18 @@ export default function FirmaListesi() {
     { key: "sozlesmeler", label: t("firmaSozlesme.firma.sekme.sozlesmeler"), disabled: !tekSecili },
     { key: "aktiflestir", label: t("firmaSozlesme.firma.aktiflestir"), disabled: islemSuruyor },
     { key: "pasifeAl", label: t("firmaSozlesme.firma.pasifeAl"), disabled: islemSuruyor },
-    { key: "sil", label: t("firmaSozlesme.sil"), disabled: islemSuruyor },
+    { key: "sil", label: t("firmaSozlesme.sil"), disabled: islemSuruyor, silmeOnayi: t("firmaSozlesme.firma.silMetni", { sayi: seciliIdler.length }) },
     { type: "divider" },
     { key: "secimiTemizle", label: t("firmaSozlesme.secimiTemizle") },
   ];
 
   const menuSecildi = (anahtar) => {
-    if (anahtar === "duzenle") navigate(firmaDetayYolu(tekSecili));
-    if (anahtar === "ilgiliKisiler") navigate(firmaDetayYolu(tekSecili, { sekme: "ilgiliKisiler" }));
-    if (anahtar === "sozlesmeler") navigate(firmaDetayYolu(tekSecili, { sekme: "sozlesmeler" }));
+    if (anahtar === "duzenle") firmaDrawer.ac({ firmaId: tekSecili });
+    if (anahtar === "ilgiliKisiler") firmaDrawer.ac({ firmaId: tekSecili, baslangicSekmesi: "ilgiliKisiler" });
+    if (anahtar === "sozlesmeler") firmaDrawer.ac({ firmaId: tekSecili, baslangicSekmesi: "sozlesmeler" });
     if (anahtar === "aktiflestir") durumuDegistir(true);
     if (anahtar === "pasifeAl") durumuDegistir(false);
-    if (anahtar === "sil") setSilinecekler(seciliIdler);
+    if (anahtar === "sil") sil();
     if (anahtar === "secimiTemizle") setSeciliAnahtarlar([]);
   };
 
@@ -152,19 +142,10 @@ export default function FirmaListesi() {
               seciliSayisi={seciliIdler.length}
               menuOgeleri={menuOgeleri}
               onMenu={menuSecildi}
-              onEkle={() => navigate(firmaDetayYolu(YENI_FIRMA))}
+              onEkle={() => firmaDrawer.ac()}
             />
             {filtreAcik && <FirmaFiltreleri onTemizle={() => filtreFormu.reset(FIRMA_FILTRE_VARSAYILANLARI)} />}
           </FormProvider>
-
-          {uyari && (
-            <div className="fs-error-message" role="alert">
-              {uyari}
-              <button type="button" className="fs-icon-button" aria-label={t("firmaSozlesme.uyariyiKapat")} onClick={() => setUyari("")}>
-                <LuX size={16} />
-              </button>
-            </div>
-          )}
 
           <ListeTablosu
             kolonlar={kolonlar}
@@ -187,15 +168,7 @@ export default function FirmaListesi() {
           />
         </section>
 
-        <OnayModali
-          acik={silinecekler.length > 0}
-          baslik={t("firmaSozlesme.firma.silBaslik")}
-          metin={t("firmaSozlesme.firma.silMetni", { sayi: silinecekler.length })}
-          onayMetni={t("firmaSozlesme.sil")}
-          yukleniyor={islemSuruyor}
-          onOnay={sil}
-          onKapat={() => setSilinecekler([])}
-        />
+        <FirmaDrawer key={firmaDrawer.anahtar} acik={firmaDrawer.acik} {...firmaDrawer.secenekler} onKapat={firmaDrawer.kapat} onKaydedildi={yenile} />
       </div>
     </ConfigProvider>
   );
