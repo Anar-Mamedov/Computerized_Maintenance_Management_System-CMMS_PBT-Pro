@@ -399,10 +399,10 @@ const BaseLayout = () => {
   const isOmega = hostname === "omegaerp.net" || hostname === "www.omegaerp.net";
   // Bu rotalarda icerik sarmalayicisi beyaz zemin ve padding vermez; Ekipman Listesi (/makine) kendi kartlarini cizer.
   // Omega dashboard'u (O-MEGA Dashboard 2.0: Omega'da "/", her ortamda /yonetimDashboard) da kendi zeminini ve boslugunu cizer.
-  const layoutExcludedPaths = ["/isEmri1", "/makine", "/yonetimDashboard", "/omegaDash"];
+  const layoutExcludedPaths = ["/isEmri1", "/makine", "/yonetimDashboard", "/omegaDash", "/firmaTanimlari"];
   const isLayoutExcluded = layoutExcludedPaths.includes(location.pathname) || (isOmega && location.pathname === "/");
   // Bu liste ekranlari kisa pencerede kendi icinde kayar (RULES.md kural 14); sarmalayici 360px'te kalirsa footer ekranin disina itilir.
-  const kendiIcindeKayanListeler = ["/makine", "/ekipmanTransferi", "/sayacHareketleri", "/ekipmanVeritabani", "/yakitAnalizleri", "/yakitStokIslemleri"];
+  const kendiIcindeKayanListeler = ["/makine", "/ekipmanTransferi", "/sayacHareketleri", "/ekipmanVeritabani", "/yakitAnalizleri", "/yakitStokIslemleri", "/firmaTanimlari"];
   const isKendiIcindeKayanListe = kendiIcindeKayanListeler.includes(location.pathname);
   const hasFixedDashboardHeader = location.pathname === "/omegaDash";
   // Dashboard ekraninda breadcrumb gosterilmez; bosalan alani icerik kaplar.
