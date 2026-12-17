@@ -61,9 +61,6 @@ export default function SozlesmeGenelKarti({ zorunlu, mevcutTipEtiketi, onTipler
               <Button icon={<PlusOutlined />} aria-label={t("firmaSozlesme.tip.baslik")} onClick={() => setTipModaliAcik(true)} />
             </div>
           </Alan>
-          <Alan etiket={t("firmaSozlesme.sozlesme.alan.kategori")} zorunlu={zorunlu.CST_KATEGORI_KOD_ID}>
-            <KodIDSelectbox name1="kategori" kodID={KATEGORI_KOD_GRUBU} placeholder={t("firmaSozlesme.seciniz")} />
-          </Alan>
           <Alan etiket={t("firmaSozlesme.lokasyon")} zorunlu={zorunlu.CST_LOKASYON_ID}>
             <LokasyonTablo lokasyonFieldName="lokasyonTanim" lokasyonIdFieldName="lokasyonID" workshopSelectedId={watch("lokasyonID")} placeholder={t("firmaSozlesme.seciniz")} />
           </Alan>
@@ -87,6 +84,9 @@ export default function SozlesmeGenelKarti({ zorunlu, mevcutTipEtiketi, onTipler
           </Alan>
           <Alan etiket={t("firmaSozlesme.sozlesme.hatirlatmaSuresi")}>
             <NumberInput name1="CAS_HATIRLATICI_SURE" minNumber={0} />
+          </Alan>
+          <Alan etiket={t("firmaSozlesme.sozlesme.alan.kategori")} zorunlu={zorunlu.CST_KATEGORI_KOD_ID}>
+            <KodIDSelectbox name1="kategori" kodID={KATEGORI_KOD_GRUBU} placeholder={t("firmaSozlesme.seciniz")} />
           </Alan>
         </div>
 
