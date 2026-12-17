@@ -837,6 +837,16 @@
   display: grid;
 }
 
+/* Taşan metin: uygulamadaki gibi kolon ellipsis'i; iki satırlı hücrelerde her satır ayrı kesilir. */
+.fs-tokenlar .fs-records-table .ant-table-cell-ellipsis small,
+.fs-tokenlar .fs-records-table .ant-table-cell-ellipsis .fs-link-button {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: block;
+  overflow: hidden;
+}
+
 .fs-tokenlar .fs-salt-okunur.ant-input,
 .fs-tokenlar .fs-salt-okunur .ant-input {
   background: var(--fs-muted);
