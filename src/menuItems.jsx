@@ -133,7 +133,6 @@ export const rawItems = [
     "yakitYonetimi",
     <FireOutlined />,
     [
-      getItem("Yakıt Analizleri", "yakitAnalizleri", true),
       getItem("Yakıt Tanımları", "yakitTanimlari", true),
       getItem("Yakıt Depoları / Tanklar", "yakitStoklari", true),
       getItem("Yakıt Stok İşlemleri", "yakitStokIslemleri", true),
@@ -184,6 +183,8 @@ export const rawItems = [
       getItem("İş Emri Analizi", "isEmriAnaliz", true),
       getItem("Ekipman Analizi", "ekipmanAnaliz", true),
       getItem("Arıza Analizi", "arizaAnaliz", true),
+      // Yakıt Yönetimi menüsünden taşındı; yakıt modülü kapalı olan müşteride önceki gibi gizli kalır
+      getItem("Yakıt Analizleri", "yakitAnalizleri", true, undefined, true, "KLL_WEB_YAKIT_MODUL"),
     ],
     false
   ),
