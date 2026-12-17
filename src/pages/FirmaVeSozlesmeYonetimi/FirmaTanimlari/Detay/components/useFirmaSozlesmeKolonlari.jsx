@@ -11,21 +11,22 @@ export default function useFirmaSozlesmeKolonlari({ onSozlesmeAc } = {}) {
   const { t, i18n } = useTranslation();
   return useMemo(
     () => [
-      { key: "no", width: 100, title: t("firmaSozlesme.sozlesme.sozlesmeNo"), render: (_, satir) => bos(satir.CAS_SOZLESME_NO) },
+      { key: "no", ellipsis: true, width: 100, title: t("firmaSozlesme.sozlesme.sozlesmeNo"), render: (_, satir) => bos(satir.CAS_SOZLESME_NO) },
       {
         key: "tanim",
+        ellipsis: true,
         width: 200,
         title: t("firmaSozlesme.sozlesme.sozlesmeTanimi"),
         render: (_, satir) =>
           onSozlesmeAc ? (
-            <button type="button" className="fs-link-button" onClick={() => onSozlesmeAc({ sozlesmeId: satir.TB_CARI_SOZLESME_ID })}>
+            <button type="button" className="fs-link-button" title={satir.CAS_TANIM} onClick={() => onSozlesmeAc({ sozlesmeId: satir.TB_CARI_SOZLESME_ID })}>
               {satir.CAS_TANIM}
             </button>
           ) : (
             bos(satir.CAS_TANIM)
           ),
       },
-      { key: "tip", width: 130, title: t("firmaSozlesme.sozlesme.sozlesmeTipi"), render: (_, satir) => bos(satir.SOZLESME_TIPI) },
+      { key: "tip", ellipsis: true, width: 130, title: t("firmaSozlesme.sozlesme.sozlesmeTipi"), render: (_, satir) => bos(satir.SOZLESME_TIPI) },
       { key: "baslangic", width: 95, title: t("firmaSozlesme.sozlesme.baslangic"), render: (_, satir) => tarihMetni(satir.CAS_BASLANGIC_TARIH, i18n.language) },
       { key: "bitis", width: 95, title: t("firmaSozlesme.sozlesme.bitis"), render: (_, satir) => tarihMetni(satir.CAS_BITIS_TARIH, i18n.language) },
       {

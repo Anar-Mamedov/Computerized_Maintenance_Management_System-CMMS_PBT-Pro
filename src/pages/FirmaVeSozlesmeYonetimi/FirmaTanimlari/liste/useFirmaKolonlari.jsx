@@ -33,11 +33,12 @@ export default function useFirmaKolonlari(siralama, onSirala, onFirmaAc) {
           </div>
         ),
       },
-      { key: "FIRMA_TIPI", width: 108, title: baslik("firmaSozlesme.firma.firmaTipi", "FIRMA_TIPI"), render: (_, satir) => bos(satir.FIRMA_TIPI) },
-      { key: "LOKASYON", width: 108, title: baslik("firmaSozlesme.lokasyon", "LOKASYON"), render: (_, satir) => bos(satir.LOKASYON) },
-      { key: "SEKTOR", width: 76, title: baslik("firmaSozlesme.firma.sektor", "SEKTOR"), render: (_, satir) => bos(satir.SEKTOR) },
+      { key: "FIRMA_TIPI", ellipsis: true, width: 108, title: baslik("firmaSozlesme.firma.firmaTipi", "FIRMA_TIPI"), render: (_, satir) => bos(satir.FIRMA_TIPI) },
+      { key: "LOKASYON", ellipsis: true, width: 108, title: baslik("firmaSozlesme.lokasyon", "LOKASYON"), render: (_, satir) => bos(satir.LOKASYON) },
+      { key: "SEKTOR", ellipsis: true, width: 76, title: baslik("firmaSozlesme.firma.sektor", "SEKTOR"), render: (_, satir) => bos(satir.SEKTOR) },
       {
         key: "CAR_SEHIR",
+        ellipsis: true,
         width: 71,
         title: baslik("firmaSozlesme.firma.sehir", "CAR_SEHIR"),
         render: (_, satir) => (
@@ -49,6 +50,7 @@ export default function useFirmaKolonlari(siralama, onSirala, onFirmaAc) {
       },
       {
         key: "CAR_TEL1",
+        ellipsis: true,
         width: 164,
         title: baslik("firmaSozlesme.firma.telefon", "CAR_TEL1"),
         render: (_, satir) => (
