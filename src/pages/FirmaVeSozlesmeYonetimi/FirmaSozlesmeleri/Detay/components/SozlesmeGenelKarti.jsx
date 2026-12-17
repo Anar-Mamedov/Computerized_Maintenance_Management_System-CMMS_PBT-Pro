@@ -37,8 +37,8 @@ export default function SozlesmeGenelKarti({ zorunlu, mevcutTipEtiketi, onTipler
       <div className="fs-form-columns fs-contract-columns">
         <div className="fs-form-column">
           <h3>{t("firmaSozlesme.sozlesme.genelBilgiler")}</h3>
-          <Alan etiket={t("firmaSozlesme.sozlesme.sozlesmeNo")}>
-            <TextInput name="CAS_SOZLESME_NO" />
+          <Alan etiket={t("firmaSozlesme.sozlesme.sozlesmeNo")} zorunlu>
+            <TextInput name="CAS_SOZLESME_NO" required />
           </Alan>
           <Alan etiket={t("firmaSozlesme.sozlesme.sozlesmeTanimi")} zorunlu>
             <TextInput name="CAS_TANIM" required />
@@ -46,11 +46,12 @@ export default function SozlesmeGenelKarti({ zorunlu, mevcutTipEtiketi, onTipler
           <Alan etiket={t("firmaSozlesme.sozlesme.firma")}>
             <FirmaTablo firmaFieldName="firma" firmaIdFieldName="firmaID" workshopSelectedId={watch("firmaID")} />
           </Alan>
-          <Alan etiket={t("firmaSozlesme.sozlesme.sozlesmeTipi")}>
+          <Alan etiket={t("firmaSozlesme.sozlesme.sozlesmeTipi")} zorunlu>
             <div className="fs-secici-ekle">
               <div className="fs-secici-ekle-alani">
                 <SozlesmeTipiSelectbox
                   name="sozlesmeTipiID"
+                  isRequired
                   placeholder={t("firmaSozlesme.seciniz")}
                   mevcutEtiket={mevcutTipEtiketi}
                   onTiplerYuklendi={onTiplerYuklendi}
