@@ -18,11 +18,12 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, {
     const kolonlar = [
       {
         key: "CAS_TANIM",
+        ellipsis: true,
         width: 213,
         title: baslik("firmaSozlesme.sozlesme.sozlesmeTanimi", "CAS_TANIM"),
         render: (_, satir) => (
           <>
-            <button type="button" className="fs-link-button" onClick={() => onSozlesmeAc({ sozlesmeId: satir.TB_CARI_SOZLESME_ID })}>
+            <button type="button" className="fs-link-button" title={satir.CAS_TANIM} onClick={() => onSozlesmeAc({ sozlesmeId: satir.TB_CARI_SOZLESME_ID })}>
               {satir.CAS_TANIM}
             </button>
             <small>{bos(satir.CAS_SOZLESME_NO)}</small>
@@ -31,6 +32,7 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, {
       },
       {
         key: "FIRMA_TANIM",
+        ellipsis: true,
         width: 184,
         title: baslik("firmaSozlesme.sozlesme.firma", "FIRMA_TANIM"),
         render: (_, satir) => (
@@ -39,6 +41,7 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, {
               <button
                 type="button"
                 className="fs-link-button fs-subtle-link"
+                title={satir.FIRMA_TANIM}
                 onClick={() => onFirmaAc({ firmaId: satir.CAS_CARI_ID, baslangicSekmesi: "sozlesmeler" })}
               >
                 {bos(satir.FIRMA_TANIM)}
@@ -50,9 +53,9 @@ export default function useSozlesmeKolonlari(siralama, onSirala, sektorGoster, {
           </>
         ),
       },
-      ...(sektorGoster ? [{ key: "SEKTOR", width: 100, title: baslik("firmaSozlesme.firma.sektor", "SEKTOR"), render: (_, satir) => bos(satir.SEKTOR) }] : []),
-      { key: "SOZLESME_TIPI", width: 129, title: baslik("firmaSozlesme.sozlesme.sozlesmeTipi", "SOZLESME_TIPI"), render: (_, satir) => bos(satir.SOZLESME_TIPI) },
-      { key: "LOKASYON", width: 103, title: baslik("firmaSozlesme.lokasyon", "LOKASYON"), render: (_, satir) => bos(satir.LOKASYON) },
+      ...(sektorGoster ? [{ key: "SEKTOR", ellipsis: true, width: 100, title: baslik("firmaSozlesme.firma.sektor", "SEKTOR"), render: (_, satir) => bos(satir.SEKTOR) }] : []),
+      { key: "SOZLESME_TIPI", ellipsis: true, width: 129, title: baslik("firmaSozlesme.sozlesme.sozlesmeTipi", "SOZLESME_TIPI"), render: (_, satir) => bos(satir.SOZLESME_TIPI) },
+      { key: "LOKASYON", ellipsis: true, width: 103, title: baslik("firmaSozlesme.lokasyon", "LOKASYON"), render: (_, satir) => bos(satir.LOKASYON) },
       {
         key: "CAS_SOZLESME_BEDELI",
         width: 125,
