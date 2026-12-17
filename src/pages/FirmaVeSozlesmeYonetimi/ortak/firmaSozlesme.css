@@ -443,13 +443,11 @@
   padding-right: 7px !important;
 }
 
-.fs-tokenlar .fs-records-table a,
 .fs-tokenlar .fs-records-table .fs-link-button {
   font-weight: 500;
   color: inherit;
 }
 
-.fs-tokenlar .fs-records-table a:hover,
 .fs-tokenlar .fs-records-table .fs-link-button:hover {
   color: var(--fs-primary);
 }
@@ -486,7 +484,6 @@
   display: flex;
 }
 
-.fs-tokenlar .fs-firm-cell a,
 .fs-tokenlar .fs-firm-cell .fs-link-button {
   white-space: normal;
   max-width: 160px;
@@ -661,22 +658,6 @@
   margin: 4px 0;
 }
 
-.fs-error-message {
-  color: var(--fs-danger);
-  background: var(--fs-danger-soft);
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 18px;
-  font-size: 12px;
-  line-height: 1.6;
-  display: flex;
-}
-
-.fs-form-error {
-  margin-bottom: 16px;
-  border-radius: 8px;
-}
-
 .fs-empty-state {
   text-align: center;
   flex-direction: column;
@@ -757,48 +738,24 @@
   padding: 20px;
 }
 
-/* Detay ekranları */
-.fs-tokenlar .fs-form-back {
-  color: var(--fs-muted-foreground);
-  background: transparent;
-  border: 0;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 14px;
-  padding: 0;
-  font-size: 12px;
-  display: inline-flex;
-}
-
 .fs-form-title {
   align-items: center;
   gap: 12px;
   display: flex;
 }
 
-.fs-tokenlar .fs-form-title h1 {
-  font-size: 23px;
-}
-
 .fs-form-title p {
   color: var(--fs-muted-foreground);
-  margin-top: 4px;
+  margin-top: 2px;
   font-size: 12px;
-}
-
-.fs-form-heading {
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 22px;
-  display: flex;
+  font-weight: 400;
 }
 
 .fs-form-symbol {
   background: var(--fs-info-soft);
   color: var(--fs-primary);
   border-radius: 10px;
-  padding: 12px;
+  padding: 10px;
   display: grid;
 }
 
@@ -1158,7 +1115,6 @@
 }
 
 @media (width >= 1500px) {
-  .fs-tokenlar .fs-firm-cell a,
   .fs-tokenlar .fs-firm-cell .fs-link-button {
     max-width: 220px;
   }
@@ -1326,19 +1282,6 @@
 
   .fs-tokenlar.fs-drawer .ant-drawer-body {
     padding: 14px;
-  }
-
-  .fs-form-heading {
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-
-  .fs-form-heading .fs-toolbar-actions {
-    margin-left: auto;
-  }
-
-  .fs-tokenlar .fs-form-title h1 {
-    font-size: 20px;
   }
 
   .fs-form-symbol {
