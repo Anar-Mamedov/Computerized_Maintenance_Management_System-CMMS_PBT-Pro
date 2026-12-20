@@ -1,0 +1,140 @@
+/*
+ * Geçici sunum ekranı (PBT-83): tasarım tokenları ve antd parçalarının tasarıma uydurulması.
+ * Ekran Tailwind sınıflarıyla yazılır. Uygulamada html font-size 12px olduğu için (src/index.css) rem tabanlı ölçüler bu
+ * kapta piksele sabitlenir; renkler `text-(--ld-on)` gibi değişkenlerle verilir. Drawer, Modal ve menüler body'ye portal
+ * edildiği için aynı tokenlar onlara `ld-tokenlar` sınıfıyla verilir. Ana renk (--ld-ana) burada yoktur: sitenin tema
+ * rengidir (PBT mavi, Omega turuncu), tema.js > useAnaRenk ile verilir.
+ */
+.ld-tokenlar {
+  --ld-zemin: oklch(96.5% 0.004 250);
+  --ld-on: oklch(25% 0.025 260);
+  --ld-kart: oklch(100% 0 0);
+  --ld-ana-on: oklch(99% 0 0);
+  --ld-muted: oklch(97.2% 0.004 250);
+  --ld-soluk: oklch(52% 0.02 260);
+  --ld-vurgu: oklch(95.5% 0.012 250);
+  --ld-cizgi: oklch(91.5% 0.007 260);
+  --ld-input: oklch(87% 0.01 260);
+  --ld-basari: oklch(56% 0.15 152);
+  --ld-basari-soft: oklch(95.5% 0.04 152);
+  --ld-basari-dolu: oklch(68% 0.17 152);
+  --ld-bilgi: oklch(55% 0.15 245);
+  --ld-bilgi-soft: oklch(95.5% 0.03 245);
+  --ld-uyari: oklch(62% 0.14 75);
+  --ld-uyari-soft: oklch(96.5% 0.045 90);
+  --ld-tehlike: oklch(58% 0.22 27);
+  --ld-tehlike-soft: oklch(96.5% 0.025 27);
+  --ld-alt-konum: oklch(58% 0.05 250);
+
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  color: var(--ld-on);
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@layer base {
+  .ld-tokenlar * {
+    border-color: var(--ld-cizgi);
+  }
+
+  .ld-tokenlar button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/*
+ * src/index.css'teki katmansız normalize kuralları (h1 2em, button 100% / 1.15 ...) Tailwind'in katmanlı sınıflarını ezer.
+ * Antd'nin kendi öğeleri dışında bu özellikler `revert-layer` ile Tailwind'e bırakılır.
+ */
+.ld-tokenlar :is(h1, h2, h3, h4, p, button, label, table, th, td, dl, dt, dd, input, textarea):not([class*="ant-"]) {
+  margin: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  line-height: revert-layer;
+}
+
+/* İşlem menüsü ve satırın sağ tık menüsü. */
+.ld-menu.ant-dropdown .ant-dropdown-menu {
+  width: 240px;
+  padding: 4px;
+  border: 1px solid var(--ld-cizgi);
+  border-radius: 4px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.ld-menu.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item {
+  padding: 6px 8px;
+  border-radius: 2px;
+  color: var(--ld-on);
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 19.5px;
+}
+
+.ld-menu.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-active {
+  background: var(--ld-vurgu);
+}
+
+.ld-menu.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-danger {
+  color: var(--ld-tehlike);
+}
+
+.ld-menu.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-disabled {
+  background: transparent;
+  opacity: 0.5;
+}
+
+.ld-menu.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-divider {
+  margin: 4px -4px;
+  background: var(--ld-cizgi);
+}
+
+/* Form seçim kutuları. */
+.ld-tokenlar .ld-secim.ant-select .ant-select-selector {
+  padding: 0 12px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.ld-tokenlar .ld-secim.ant-select .ant-select-arrow {
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  inset-inline-end: 13px;
+}
+
+/* src/index.css seçili değeri !important ile siyah yapıyor; tasarımın metin rengi ancak böyle geri gelir. */
+.ld-tokenlar .ld-secim .ant-select-selection-item {
+  color: var(--ld-on) !important;
+}
+
+.ld-secim-acilir.ant-select-dropdown {
+  border: 1px solid var(--ld-cizgi);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.ld-secim-acilir.ant-select-dropdown .ant-select-item-option .ant-select-item-option-state {
+  color: var(--ld-on);
+}
+
+/*
+ * Uygulamanın sağ alttaki yardım ("?") düğmesi z-index 9999 ile pencerelerin üstünde kalır ve tasarımın sağ alttaki
+ * "Kaydet" ile "Sonraki sayfa" düğmelerini kapatır. Yalnız bu ekranın pencereleri açıkken gizlenir.
+ */
+body:has(.ld-tokenlar.ant-drawer-open) .ant-layout-sider .ant-btn-circle {
+  visibility: hidden;
+}

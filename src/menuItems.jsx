@@ -225,6 +225,8 @@ export const rawItems = [
       getItem("Rol Tanımları", "RolTanimlari1", true, undefined, true, "KLL_WEB_ROL"),
       getItem("İş Talebi Kullanıcıları", "isTalebiKullanicilari", true, undefined, true, "KLL_WEB_ISTKUL"),
       getItem("Ayarlar", "Ayarlar", undefined, undefined, false, "KLL_WEB_AYARLAR"),
+      // Geçici sunum ekranı (PBT-83): API'siz demo verisi, sunumdan sonra silinecek. Gerçek ekran yukarıdaki "Lokasyon Tanımları".
+      getItem("Lokasyonlar", "lokasyonlar", true, undefined, true, "KLL_WEB_LOKASYON"),
     ],
     false,
     // Müşteriler Yönetim'i alt ekranlarıyla tek tek değil, tek yetkiyle kapatıyor (yetki ekranında "Yönetim Modülü").
