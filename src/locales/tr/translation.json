@@ -2803,6 +2803,7 @@
   "yonetimPaneli.detay.toplamKayitSon": " kayıt",
   "yonetimPaneli.detay.filtrelendi": " ({{adet}} içinden filtrelendi)",
   "yonetimPaneli.detay.kayitYok": "Arama veya filtre kriterlerine uygun kayıt bulunamadı.",
+  "yonetimPaneli.detay.kayitAcilamadi": "Kayıt açılamadı.",
   "yonetimPaneli.detay.sayfa": "Sayfa",
   "yonetimPaneli.detay.onceki": "Önceki",
   "yonetimPaneli.detay.sonraki": "Sonraki",

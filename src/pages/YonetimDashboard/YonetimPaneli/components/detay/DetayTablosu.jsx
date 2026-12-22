@@ -18,7 +18,7 @@ const mutabakatTipi = ({ Columns, Totals, ReconciledTotal }) => Columns.find((ko
  * sunucuda yapilir. Durumlari seviyede saklandigi icin geri donulunce ayni gorunum gelir. `nextDrilldown`'i olan satira
  * tiklamak sonraki seviyeyi acar.
  */
-export default function DetayTablosu({ veri, arayuz, onArayuzDegisti, onIlerle, aktarim }) {
+export default function DetayTablosu({ veri, arayuz, onArayuzDegisti, onIlerle, onKayitAc, aktarim }) {
   const { t, i18n } = useTranslation();
   const { degerMetni } = useDetayBicim();
   const kaydirmaKabi = useRef(null);
@@ -111,7 +111,7 @@ export default function DetayTablosu({ veri, arayuz, onArayuzDegisti, onIlerle, 
                 >
                   {kolonlar.map((kolon) => (
                     <td key={kolon.Key} className={`px-3 py-2.5 ${hizaSinifi(kolon)}`}>
-                      <DetayHucresi kolon={kolon} metin={degerMetni(satir[kolon.Key], kolon.Type)} />
+                      <DetayHucresi kolon={kolon} satir={satir} metin={degerMetni(satir[kolon.Key], kolon.Type)} onKayitAc={onKayitAc} />
                     </td>
                   ))}
                 </tr>
@@ -166,5 +166,6 @@ DetayTablosu.propTypes = {
   arayuz: PropTypes.object.isRequired,
   onArayuzDegisti: PropTypes.func.isRequired,
   onIlerle: PropTypes.func.isRequired,
+  onKayitAc: PropTypes.func.isRequired,
   aktarim: aktarimSekli.isRequired,
 };

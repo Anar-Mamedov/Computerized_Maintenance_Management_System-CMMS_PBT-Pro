@@ -2117,6 +2117,7 @@
   "yonetimPaneli.detay.toplamKayitSon": " записей",
   "yonetimPaneli.detay.filtrelendi": " (отфильтровано из {{adet}})",
   "yonetimPaneli.detay.kayitYok": "Записи, соответствующие критериям поиска или фильтра, не найдены.",
+  "yonetimPaneli.detay.kayitAcilamadi": "Не удалось открыть запись.",
   "yonetimPaneli.detay.sayfa": "Страница",
   "yonetimPaneli.detay.onceki": "Назад",
   "yonetimPaneli.detay.sonraki": "Далее",

@@ -2203,6 +2203,7 @@
   "yonetimPaneli.detay.toplamKayitSon": " records",
   "yonetimPaneli.detay.filtrelendi": " (filtered from {{adet}})",
   "yonetimPaneli.detay.kayitYok": "No records match the search or filter criteria.",
+  "yonetimPaneli.detay.kayitAcilamadi": "The record could not be opened.",
   "yonetimPaneli.detay.sayfa": "Page",
   "yonetimPaneli.detay.onceki": "Previous",
   "yonetimPaneli.detay.sonraki": "Next",

@@ -2121,6 +2121,7 @@
   "yonetimPaneli.detay.toplamKayitSon": " qeyd",
   "yonetimPaneli.detay.filtrelendi": " ({{adet}} qeyddən süzülüb)",
   "yonetimPaneli.detay.kayitYok": "Axtarış və ya filtr meyarlarına uyğun qeyd tapılmadı.",
+  "yonetimPaneli.detay.kayitAcilamadi": "Qeyd açıla bilmədi.",
   "yonetimPaneli.detay.sayfa": "Səhifə",
   "yonetimPaneli.detay.onceki": "Əvvəlki",
   "yonetimPaneli.detay.sonraki": "Növbəti",

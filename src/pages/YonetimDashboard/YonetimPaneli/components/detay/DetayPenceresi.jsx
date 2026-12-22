@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import PropTypes from "prop-types";
 import dayjs from "dayjs";
@@ -8,6 +8,7 @@ import { usePanelBaglami } from "../../panelBaglami";
 import DetayBasligi from "./DetayBasligi";
 import DetayTablosu from "./DetayTablosu";
 import KayitKarti from "./KayitKarti";
+import KayitModali, { kayitAcilabilirMi } from "./KayitModali";
 import { OzetKartlari } from "./detayOrtak";
 import useDetayAktarimi from "./useDetayAktarimi";
 import useDetayBicim from "./useDetayBicim";
@@ -29,34 +30,39 @@ const useKapsamMetinleri = (seviye, filtre, lokasyonlar) => {
 
 /**
  * Sagdan acilan tek detay penceresi. Ustteki seviyenin NextDrilldown nesnesi GetDrilldown'a gonderilir; yanit ViewType'a
- * gore dinamik tablo ya da kayit karti olarak cizilir.
+ * gore dinamik tablo ya da kayit karti olarak cizilir. Mavi kodlar programdaki gercek kayit ekranini bu pencerenin uzerinde acar.
  */
 export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, onGeri, onSeviyeyeDon, onKapat, onSeviyeyiGuncelle }) {
   const { t, i18n } = useTranslation();
   const { ozetMetni } = useDetayBicim();
   const [genis, setGenis] = useState(false);
+  const [acikKayit, setAcikKayit] = useState(null);
   const ust = yigin[yigin.length - 1];
   const { eylem } = ust;
-  const { veri, yukleniyor, hata, tekrarDene } = useDetayVerisi(ust);
+  const { veri, yukleniyor, hata, tekrarDene, yenile } = useDetayVerisi(ust);
   const { lokasyonMetni, donemMetni } = useKapsamMetinleri(ust, filtre, lokasyonlar);
   const baslik = eylem.Title || veri?.Title || "";
   const altBaslik = eylem.Subtitle || veri?.Subtitle || "";
   const aktarim = useDetayAktarimi({ seviye: ust, veri, baslik, altBaslik, lokasyonMetni, donemMetni });
 
+  // Uzerinde kayit ekrani acikken Esc onu kapatir, detay penceresini kapatmaz.
+  const ustteAcik = Boolean(acikKayit);
   useEffect(() => {
-    const tusaBasildi = (olay) => olay.key === "Escape" && onKapat();
+    const tusaBasildi = (olay) => olay.key === "Escape" && !ustteAcik && onKapat();
     window.addEventListener("keydown", tusaBasildi);
     return () => window.removeEventListener("keydown", tusaBasildi);
-  }, [onKapat]);
+  }, [onKapat, ustteAcik]);
 
   const arayuzDegisti = (arayuz) => onSeviyeyiGuncelle(ust.id, { arayuz });
+  const kaydiKapat = useCallback(() => setAcikKayit(null), []);
+  const kayitAc = (kayit) => kayitAcilabilirMi(kayit.tur) && setAcikKayit(kayit);
 
   const tablo = () => (
     <div className="flex h-full min-h-0 flex-col gap-3">
       {veri.InfoBanner && <p className="text-xs text-(--yp-soluk)">{veri.InfoBanner}</p>}
       {veri.SummaryCards?.length > 0 && <OzetKartlari kartlar={veri.SummaryCards.map((kart) => [kart.Label, ozetMetni(kart)])} />}
       <div className="min-h-0 flex-1">
-        <DetayTablosu veri={veri} arayuz={ust.arayuz} onArayuzDegisti={arayuzDegisti} onIlerle={onIlerle} aktarim={aktarim} />
+        <DetayTablosu veri={veri} arayuz={ust.arayuz} onArayuzDegisti={arayuzDegisti} onIlerle={onIlerle} onKayitAc={kayitAc} aktarim={aktarim} />
       </div>
     </div>
   );
@@ -83,27 +89,32 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
     );
   };
 
-  return createPortal(
-    <div className="yp-tokenlar fixed inset-0 z-[999] flex justify-end" role="dialog" aria-modal="true" aria-label={baslik} lang={i18n.language}>
-      <button type="button" className="flex-1 cursor-default bg-(--yp-lacivert)/45 transition-opacity" onClick={onKapat} aria-label={t("yonetimPaneli.detay.paneliKapat")} />
-      <div
-        className={`relative flex h-full flex-col border-l border-(--yp-cizgi) bg-white shadow-2xl transition-[width] duration-200 ${genis ? "w-[96vw] max-w-[1440px]" : "w-full max-w-[820px]"}`}
-      >
-        <DetayBasligi
-          basliklar={yigin.map((seviye) => ({ id: seviye.id, baslik: seviye === ust ? baslik : seviye.eylem.Title || "…" }))}
-          altBaslik={altBaslik}
-          lokasyonMetni={lokasyonMetni}
-          donemMetni={donemMetni}
-          genis={genis}
-          onGenislikDegisti={() => setGenis((onceki) => !onceki)}
-          onGeri={onGeri}
-          onSeviyeyeDon={onSeviyeyeDon}
-          onKapat={onKapat}
-        />
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-5">{govde()}</div>
-      </div>
-    </div>,
-    document.body
+  return (
+    <>
+      {createPortal(
+        <div className="yp-tokenlar fixed inset-0 z-[999] flex justify-end" role="dialog" aria-modal="true" aria-label={baslik} lang={i18n.language}>
+          <button type="button" className="flex-1 cursor-default bg-(--yp-lacivert)/45 transition-opacity" onClick={onKapat} aria-label={t("yonetimPaneli.detay.paneliKapat")} />
+          <div
+            className={`relative flex h-full flex-col border-l border-(--yp-cizgi) bg-white shadow-2xl transition-[width] duration-200 ${genis ? "w-[96vw] max-w-[1440px]" : "w-full max-w-[820px]"}`}
+          >
+            <DetayBasligi
+              basliklar={yigin.map((seviye) => ({ id: seviye.id, baslik: seviye === ust ? baslik : seviye.eylem.Title || "…" }))}
+              altBaslik={altBaslik}
+              lokasyonMetni={lokasyonMetni}
+              donemMetni={donemMetni}
+              genis={genis}
+              onGenislikDegisti={() => setGenis((onceki) => !onceki)}
+              onGeri={onGeri}
+              onSeviyeyeDon={onSeviyeyeDon}
+              onKapat={onKapat}
+            />
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-5">{govde()}</div>
+          </div>
+        </div>,
+        document.body
+      )}
+      {acikKayit && <KayitModali kayit={acikKayit} onKapat={kaydiKapat} onDegisti={yenile} />}
+    </>
   );
 }
 
