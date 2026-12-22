@@ -9,7 +9,7 @@ import PanelBilgisi from "../PanelBilgisi";
 import DetayBasligi from "./DetayBasligi";
 import DetayTablosu from "./DetayTablosu";
 import KayitKarti from "./KayitKarti";
-import KayitModali, { kayitAcilabilirMi } from "./KayitModali";
+import KayitModali from "./KayitModali";
 import KullanimFiltreleri from "./KullanimFiltreleri";
 import { OzetKartlari } from "./detayOrtak";
 import useDetayAktarimi from "./useDetayAktarimi";
@@ -61,10 +61,9 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
   const arayuzDegisti = (arayuz) => onSeviyeyiGuncelle(ust.id, { arayuz });
   const filtreDegisti = (filtreler) => onSeviyeyiGuncelle(ust.id, { filtreler, arayuz: { sayfa: 1 } });
   const kaydiKapat = useCallback(() => setAcikKayit(null), []);
-  const kayitAc = (kayit) => kayitAcilabilirMi(kayit.tur) && setAcikKayit(kayit);
 
   const tablo = () => {
-    const icerik = <DetayTablosu veri={veri} arayuz={ust.arayuz} onArayuzDegisti={arayuzDegisti} onIlerle={onIlerle} onKayitAc={kayitAc} aktarim={aktarim} />;
+    const icerik = <DetayTablosu veri={veri} arayuz={ust.arayuz} onArayuzDegisti={arayuzDegisti} onIlerle={onIlerle} onKayitAc={setAcikKayit} aktarim={aktarim} />;
     if (eylem.DrilldownType === KULLANIM_ANALIZI) {
       return (
         <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto sm:overflow-hidden">

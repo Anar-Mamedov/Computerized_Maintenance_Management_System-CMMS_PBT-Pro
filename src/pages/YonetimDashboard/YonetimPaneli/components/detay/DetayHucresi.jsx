@@ -1,13 +1,14 @@
 import React from "react";
 import PropTypes from "prop-types";
+import { kayitAcilabilirMi } from "./KayitModali";
 
-/** Hucredeki kod programda acilabilen bir kayitsa { tur, id }; degilse null (ID yok ya da deger "-"). */
+/** Hucredeki kod programda acilabilen bir kayitsa { tur, id }; degilse null (ID yok, deger "-" ya da turun ekrani yok). */
 const baglantiKaydi = (kolon, satir) => {
   const deger = satir[kolon.Key];
   if (!kolon.Clickable || !kolon.LinkIdKey || !deger || deger === "-") return null;
   const id = Number(satir[kolon.LinkIdKey]);
-  if (!(id > 0)) return null;
-  return { tur: kolon.LinkEntityType === "auto" ? satir.entityType : kolon.LinkEntityType, id };
+  const tur = kolon.LinkEntityType === "auto" ? satir.entityType : kolon.LinkEntityType;
+  return id > 0 && kayitAcilabilirMi(tur) ? { tur, id } : null;
 };
 
 /** Tablo hucresi: mavi kod programdaki kayit ekranini acar (satir tiklamasini tetiklemez), digerleri bicimli metindir. */
