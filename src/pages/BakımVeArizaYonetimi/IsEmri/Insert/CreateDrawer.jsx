@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { useForm, FormProvider } from "react-hook-form";
-import { Button, Drawer, Space, ConfigProvider, Modal, message, Alert, Spin } from "antd";
+import { Button, Space, ConfigProvider, Modal, message, Alert, Spin } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import tr_TR from "antd/es/locale/tr_TR";
 import AxiosInstance from "../../../../api/http";
@@ -9,6 +9,7 @@ import MainTabs from "./components/MainTabs/MainTabs";
 import SecondTabs from "./components/SecondTabs/SecondTabs";
 import Footer from "../Footer";
 import dayjs from "dayjs";
+import BoyutlandirilabilirDrawer from "../../../../utils/components/BoyutlandirilabilirDrawer";
 
 // acik/onKapat verilirse cekmece baska bir ekrandan (ör. Ekipman Listesi) kontrollu acilir ve kendi "Ekle" dugmesi gosterilmez.
 // varsayilanDegerler: acilista forma yazilacak alanlar (ör. secili makine ve lokasyonu).
@@ -444,7 +445,8 @@ export default function CreateDrawer({ onRefresh, onOpenEdit, acik, onKapat, var
             Ekle
           </Button>
         )}
-        <Drawer
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="isEmriEkle"
           width="1500px"
           title={
             <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
@@ -499,7 +501,7 @@ export default function CreateDrawer({ onRefresh, onOpenEdit, acik, onKapat, var
               <Footer />
             </form>
           )}
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
       </ConfigProvider>
     </FormProvider>
   );

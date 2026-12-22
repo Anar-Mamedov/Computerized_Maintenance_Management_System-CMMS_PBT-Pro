@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
-import { Button, Drawer, Space, ConfigProvider, Modal, Spin, message, Alert } from "antd";
+import { Button, Space, ConfigProvider, Modal, Spin, message, Alert } from "antd";
 import { QrcodeOutlined } from "@ant-design/icons";
 import tr_TR from "antd/es/locale/tr_TR";
 import AxiosInstance from "../../../../api/http";
@@ -12,6 +12,7 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import { t } from "i18next";
 import QRCodeGenerator from "../../../../utils/components/QRCodeGenerator";
+import BoyutlandirilabilirDrawer from "../../../../utils/components/BoyutlandirilabilirDrawer";
 
 dayjs.extend(customParseFormat);
 
@@ -940,7 +941,8 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
   return (
     <FormProvider {...methods}>
       <ConfigProvider locale={tr_TR}>
-        <Drawer
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="isEmriGuncelle"
           destroyOnClose
           width="1560px"
           title={
@@ -1026,7 +1028,7 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
               <Footer />
             </form>
           )}
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
 
         <QRCodeGenerator
           visible={qrModalOpen}
