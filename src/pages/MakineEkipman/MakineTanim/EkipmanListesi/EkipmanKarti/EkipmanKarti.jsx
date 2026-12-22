@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
-import { ConfigProvider, Drawer, Grid, Spin, message } from "antd";
+import { ConfigProvider, Grid, Spin, message } from "antd";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import KartBasligi from "./components/KartBasligi";
 import SekmeIcerigi from "./components/SekmeIcerigi";
 import OnayModali from "./components/ortak/OnayModali";
+import BoyutlandirilabilirDrawer from "../../../../../utils/components/BoyutlandirilabilirDrawer";
 import QRCodeGenerator from "../../../../../utils/components/QRCodeGenerator";
 import useTemaDegiskenleri from "../useTemaDegiskenleri";
 import useSekmeVerileri from "./useSekmeVerileri";
@@ -215,7 +216,8 @@ export default function EkipmanKarti({ makineId, acik, onKapat, onKaydedildi }) 
   return (
     <ConfigProvider theme={KART_TEMASI}>
       <FormProvider {...methods}>
-        <Drawer
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="ekipmanKarti"
           open={acik}
           onClose={kapatmayiIste}
           width={ekranlar.lg ? "68%" : "100%"}
@@ -256,7 +258,7 @@ export default function EkipmanKarti({ makineId, acik, onKapat, onKaydedildi }) 
               }}
             />
           )}
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
 
         <OnayModali
           acik={kapatmaOnayiAcik}
