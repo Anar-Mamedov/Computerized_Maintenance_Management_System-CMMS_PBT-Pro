@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
-import { Button, Drawer, Space, ConfigProvider, Modal, message, Spin } from "antd";
+import { Button, Space, ConfigProvider, Modal, message, Spin } from "antd";
 import tr_TR from "antd/es/locale/tr_TR";
 import AxiosInstance from "../../../../api/http";
 import dayjs from "dayjs";
 import MainTabs from "./components/MainTabs/MainTabs";
 import Footer from "../Footer";
+import BoyutlandirilabilirDrawer from "../../../../utils/components/BoyutlandirilabilirDrawer";
 
 export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, onRefresh }) {
   const [open, setOpen] = useState(drawerVisible);
@@ -150,7 +151,8 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
   return (
     <FormProvider {...methods}>
       <ConfigProvider locale={tr_TR}>
-        <Drawer
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="altEkipmanGuncelle"
           width="550px"
           title="Ekipman Güncelle"
           placement="right"
@@ -173,7 +175,7 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
               <Footer />
             </form>
           )}
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
       </ConfigProvider>
     </FormProvider>
   );
