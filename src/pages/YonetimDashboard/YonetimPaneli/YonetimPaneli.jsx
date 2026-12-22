@@ -9,6 +9,7 @@ import "@fontsource/ibm-plex-sans/700.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import { kpiKartlariGetir, lokasyonlariGetir } from "./yonetimPaneliServisi";
+import useKartYerlesimi from "./useKartYerlesimi";
 import usePanelVerisi from "./usePanelVerisi";
 import { VARSAYILAN_DONEM, donemHesapla } from "./donemler";
 import { PanelBaglami } from "./panelBaglami";
@@ -37,6 +38,8 @@ export default function YonetimPaneli() {
   const [seciliYil, setSeciliYil] = useState(null);
   const [yenileme, setYenileme] = useState(0);
   const [sonGuncelleme, setSonGuncelleme] = useState(null);
+  const [duzenleniyor, setDuzenleniyor] = useState(false);
+  const yerlesim = useKartYerlesimi();
 
   useEffect(() => {
     lokasyonlariGetir()
@@ -59,6 +62,11 @@ export default function YonetimPaneli() {
   const veriAlindi = useCallback(() => setSonGuncelleme(new Date().toISOString()), []);
   const kpi = usePanelVerisi(kpiKartlariGetir, filtre, yenileme, veriAlindi);
 
+  const perspektifDegisti = (yeniPerspektif) => {
+    setPerspektif(yeniPerspektif);
+    setDuzenleniyor(false);
+  };
+
   const donemDegisti = (yeniDonem) => {
     setDonem(yeniDonem);
     setSeciliYil(null);
@@ -78,7 +86,16 @@ export default function YonetimPaneli() {
         <ConfigProvider theme={ANTD_TEMASI}>
           <div className="yonetim-paneli" lang={i18n.language}>
             <main className="mx-auto w-full max-w-[1680px] min-w-0 flex-1 space-y-5 p-[5px]">
-              <DashboardBasligi sonGuncelleme={sonGuncelleme} perspektif={perspektif} onPerspektifDegisti={setPerspektif} onYenile={() => setYenileme((onceki) => onceki + 1)} />
+              <DashboardBasligi
+                sonGuncelleme={sonGuncelleme}
+                perspektif={perspektif}
+                onPerspektifDegisti={perspektifDegisti}
+                duzenleniyor={duzenleniyor}
+                onDuzenlemeDegisti={setDuzenleniyor}
+                varsayilanMi={yerlesim.varsayilanMi}
+                onVarsayilanaDon={yerlesim.varsayilanaDon}
+                onYenile={() => setYenileme((onceki) => onceki + 1)}
+              />
               <FiltreCubugu
                 lokasyonlar={lokasyonlar}
                 seciliLokasyonlar={seciliLokasyonlar}
@@ -95,6 +112,8 @@ export default function YonetimPaneli() {
                   onMaliyetYiliDegisti={setSeciliYil}
                   yenileme={yenileme}
                   onVeriAlindi={veriAlindi}
+                  yerlesim={yerlesim}
+                  duzenleniyor={duzenleniyor}
                 />
               ) : (
                 <PerspektifHazirlaniyor perspektif={perspektif} onYonetimeDon={() => setPerspektif("yonetim")} />

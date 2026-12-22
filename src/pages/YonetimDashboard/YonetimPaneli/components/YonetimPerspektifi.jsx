@@ -15,6 +15,7 @@ import {
 import usePanelVerisi from "../usePanelVerisi";
 import useSiralama from "../useSiralama";
 import PanelIskeleti from "./PanelIskeleti";
+import KartIzgarasi from "./KartIzgarasi";
 import KpiKartlari from "./KpiKartlari";
 import DonemselMaliyetAnalizi from "./DonemselMaliyetAnalizi";
 import OperasyonelKontrolOzeti from "./OperasyonelKontrolOzeti";
@@ -38,8 +39,11 @@ const KPI_KARTLARI = {
   kpiKullanim: { alan: "EkipmanKullanimOrani", baslikAnahtari: "yonetimPaneli.kpi.kullanimOrani" },
 };
 
-/** Yonetim perspektifinin panelleri. Her panel kendi ucundan yuklenir; mod, yil ve siralama ilgili panelin istegine eklenir. */
-export default function YonetimPerspektifi({ filtre, kpi, maliyetYili, onMaliyetYiliDegisti, yenileme, onVeriAlindi }) {
+/**
+ * Yonetim perspektifinin kartlari. Her panel kendi ucundan yuklenir; mod, yil ve siralama ilgili panelin istegine eklenir.
+ * Kartlarin yeri ve boyutu `yerlesim`den gelir.
+ */
+export default function YonetimPerspektifi({ filtre, kpi, maliyetYili, onMaliyetYiliDegisti, yenileme, onVeriAlindi, yerlesim, duzenleniyor }) {
   const { t } = useTranslation();
   const [arizaModu, setArizaModu] = useState("TIP");
   const [durusModu, setDurusModu] = useState("SURE");
@@ -59,71 +63,53 @@ export default function YonetimPerspektifi({ filtre, kpi, maliyetYili, onMaliyet
   const ekipman = usePanelVerisi(enMaliyetliEkipmanlarGetir, ekipmanIstegi, yenileme, onVeriAlindi);
   const grup = usePanelVerisi(grupAnaliziGetir, filtre, yenileme, onVeriAlindi);
 
-  return (
-    <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-5">
-        {Object.entries(KPI_KARTLARI).map(([anahtar, { alan, baslikAnahtari }]) => (
-          <PanelIskeleti key={anahtar} durum={kpi} baslik={t(baslikAnahtari)} kpi>
-            {(veri) => <KpiKartlari alan={alan} baslik={t(baslikAnahtari)} kpi={veri} />}
-          </PanelIskeleti>
-        ))}
-      </div>
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="h-full min-w-0 xl:col-span-7">
-          <PanelIskeleti durum={maliyet} baslik={t("yonetimPaneli.maliyet.baslik", { yil: maliyetYili })} altBaslik={t("yonetimPaneli.maliyet.altBaslik")}>
-            {(veri) => <DonemselMaliyetAnalizi veri={veri} onYilDegisti={onMaliyetYiliDegisti} />}
-          </PanelIskeleti>
-        </div>
-        <div className="h-full min-w-0 xl:col-span-5">
-          <PanelIskeleti durum={kontrol} baslik={t("yonetimPaneli.kontrol.baslik")}>
-            {(veri) => <OperasyonelKontrolOzeti kontroller={veri} />}
-          </PanelIskeleti>
-        </div>
-      </div>
-      <PanelIskeleti durum={lokasyon} baslik={t("yonetimPaneli.lokasyon.baslik")} altBaslik={t("yonetimPaneli.lokasyon.altBaslik")}>
-        {(veri) => <LokasyonPerformansi veri={veri} istek={lokasyonIstegi} onSirala={lokasyonSiralamasi.sirala} onSiralamaSifirla={lokasyonSiralamasi.sifirla} />}
-      </PanelIskeleti>
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="h-full min-w-0 xl:col-span-6">
-          <PanelIskeleti durum={filo} baslik={t("yonetimPaneli.filo.baslik")} altBaslik={t("yonetimPaneli.filo.altBaslik")}>
-            {(veri) => <FiloVerimliligi veri={veri} />}
-          </PanelIskeleti>
-        </div>
-        <div className="h-full min-w-0 xl:col-span-6">
-          <PanelIskeleti durum={envanter} baslik={t("yonetimPaneli.envanter.baslik")} altBaslik={t("yonetimPaneli.envanter.altBaslik")}>
-            {(veri) => <EnvanterOzeti veri={veri} />}
-          </PanelIskeleti>
-        </div>
-      </div>
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <div className="h-full min-w-0">
-          <PanelIskeleti durum={ariza} baslik={t("yonetimPaneli.ariza.baslik")} altBaslik={t("yonetimPaneli.ariza.altBaslik")}>
-            {(veri) => <ArizaAnalizi veri={veri} mod={arizaModu} onModDegisti={setArizaModu} />}
-          </PanelIskeleti>
-        </div>
-        <div className="h-full min-w-0">
-          <PanelIskeleti durum={durus} baslik={t("yonetimPaneli.durus.baslik")} altBaslik={t("yonetimPaneli.durus.altBaslik")}>
-            {(veri) => <DurusAnalizi veri={veri} mod={durusModu} onModDegisti={setDurusModu} />}
-          </PanelIskeleti>
-        </div>
-      </div>
-      <PanelIskeleti durum={ekipman} baslik={t("yonetimPaneli.ekipman.baslik")} altBaslik={t("yonetimPaneli.ekipman.altBaslik", { adet: GOSTERILEN_EKIPMAN })}>
-        {(veri) => <EnMaliyetliEkipmanlar veri={veri} istek={ekipmanIstegi} onSirala={ekipmanSiralamasi.sirala} onSiralamaSifirla={ekipmanSiralamasi.sifirla} />}
-      </PanelIskeleti>
-      <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-2">
-        <div className="h-full min-w-0">
-          <PanelIskeleti durum={grup} baslik={t("yonetimPaneli.grup.maliyetBaslik")} altBaslik={t("yonetimPaneli.grup.maliyetAltBaslik")}>
-            {(veri) => <GrupMaliyetleri veri={veri} />}
-          </PanelIskeleti>
-        </div>
-        <div className="h-full min-w-0">
-          <PanelIskeleti durum={grup} baslik={t("yonetimPaneli.grup.kullanimBaslik")} altBaslik={t("yonetimPaneli.grup.kullanimAltBaslik")}>
-            {(veri) => <GrupKullanimPerformansi veri={veri} />}
-          </PanelIskeleti>
-        </div>
-      </div>
-    </div>
+  const kpiKartlari = Object.fromEntries(
+    Object.entries(KPI_KARTLARI).map(([anahtar, { alan, baslikAnahtari }]) => {
+      const baslik = t(baslikAnahtari);
+      const icerik = (
+        <PanelIskeleti durum={kpi} baslik={baslik} kpi>
+          {(veri) => <KpiKartlari alan={alan} baslik={baslik} kpi={veri} />}
+        </PanelIskeleti>
+      );
+      return [anahtar, { baslik, icerik }];
+    })
   );
+
+  /** Panel basliklari kartin kendisinde ve tasinirken gosterilir. */
+  const panelKarti = (durum, baslik, altBaslik, panel) => ({
+    baslik,
+    icerik: (
+      <PanelIskeleti durum={durum} baslik={baslik} altBaslik={altBaslik}>
+        {panel}
+      </PanelIskeleti>
+    ),
+  });
+
+  const kartlar = {
+    ...kpiKartlari,
+    maliyet: panelKarti(maliyet, t("yonetimPaneli.maliyet.baslik", { yil: maliyetYili }), t("yonetimPaneli.maliyet.altBaslik"), (veri) => (
+      <DonemselMaliyetAnalizi veri={veri} onYilDegisti={onMaliyetYiliDegisti} />
+    )),
+    kontrol: panelKarti(kontrol, t("yonetimPaneli.kontrol.baslik"), undefined, (veri) => <OperasyonelKontrolOzeti kontroller={veri} />),
+    lokasyon: panelKarti(lokasyon, t("yonetimPaneli.lokasyon.baslik"), t("yonetimPaneli.lokasyon.altBaslik"), (veri) => (
+      <LokasyonPerformansi veri={veri} istek={lokasyonIstegi} onSirala={lokasyonSiralamasi.sirala} onSiralamaSifirla={lokasyonSiralamasi.sifirla} />
+    )),
+    filo: panelKarti(filo, t("yonetimPaneli.filo.baslik"), t("yonetimPaneli.filo.altBaslik"), (veri) => <FiloVerimliligi veri={veri} />),
+    envanter: panelKarti(envanter, t("yonetimPaneli.envanter.baslik"), t("yonetimPaneli.envanter.altBaslik"), (veri) => <EnvanterOzeti veri={veri} />),
+    ariza: panelKarti(ariza, t("yonetimPaneli.ariza.baslik"), t("yonetimPaneli.ariza.altBaslik"), (veri) => (
+      <ArizaAnalizi veri={veri} mod={arizaModu} onModDegisti={setArizaModu} />
+    )),
+    durus: panelKarti(durus, t("yonetimPaneli.durus.baslik"), t("yonetimPaneli.durus.altBaslik"), (veri) => (
+      <DurusAnalizi veri={veri} mod={durusModu} onModDegisti={setDurusModu} />
+    )),
+    ekipman: panelKarti(ekipman, t("yonetimPaneli.ekipman.baslik"), t("yonetimPaneli.ekipman.altBaslik", { adet: GOSTERILEN_EKIPMAN }), (veri) => (
+      <EnMaliyetliEkipmanlar veri={veri} istek={ekipmanIstegi} onSirala={ekipmanSiralamasi.sirala} onSiralamaSifirla={ekipmanSiralamasi.sifirla} />
+    )),
+    grupMaliyet: panelKarti(grup, t("yonetimPaneli.grup.maliyetBaslik"), t("yonetimPaneli.grup.maliyetAltBaslik"), (veri) => <GrupMaliyetleri veri={veri} />),
+    grupKullanim: panelKarti(grup, t("yonetimPaneli.grup.kullanimBaslik"), t("yonetimPaneli.grup.kullanimAltBaslik"), (veri) => <GrupKullanimPerformansi veri={veri} />),
+  };
+
+  return <KartIzgarasi kartlar={kartlar} yerlesim={yerlesim} duzenleniyor={duzenleniyor} />;
 }
 
 YonetimPerspektifi.propTypes = {
@@ -137,4 +123,6 @@ YonetimPerspektifi.propTypes = {
   onMaliyetYiliDegisti: PropTypes.func.isRequired,
   yenileme: PropTypes.number.isRequired,
   onVeriAlindi: PropTypes.func.isRequired,
+  yerlesim: PropTypes.object.isRequired,
+  duzenleniyor: PropTypes.bool.isRequired,
 };

@@ -100,6 +100,154 @@
   height: 100%;
 }
 
+/*
+ * Duzenleme modu. Katman kartin uzerini kaplar: karttan tutup suruklenir, icindeki dugmelere yanlislikla basilmaz.
+ * Tablolarin yapisik kolonlari z-index 10 kullandigi icin katman onlarin ustundedir.
+ */
+.yp-kart-katmani {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border: 1px dashed var(--yp-marka);
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color 0.15s;
+}
+
+.yp-kart-katmani:hover {
+  background: color-mix(in srgb, var(--yp-marka) 5%, transparent);
+}
+
+.yp-kart-katmani:focus-visible {
+  outline: 2px solid var(--yp-marka);
+  outline-offset: 1px;
+}
+
+.yp-kart-tasiniyor {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.yp-kart-kulpu {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  display: inline-flex;
+  height: 20px;
+  width: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--yp-marka);
+  color: #fff;
+}
+
+/* Tasinan kartin birakilacagi kenar. */
+.yp-birakma-sol::after,
+.yp-birakma-sag::after,
+.yp-birakma-ust::after,
+.yp-birakma-alt::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: var(--yp-marka);
+}
+
+.yp-birakma-sol::after,
+.yp-birakma-sag::after {
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.yp-birakma-ust::after,
+.yp-birakma-alt::after {
+  right: 0;
+  left: 0;
+  height: 4px;
+}
+
+.yp-birakma-sol::after {
+  left: -5px;
+}
+
+.yp-birakma-sag::after {
+  right: -5px;
+}
+
+.yp-birakma-ust::after {
+  top: -5px;
+}
+
+.yp-birakma-alt::after {
+  bottom: -5px;
+}
+
+/* Boyutlandirma tutamaclari: sag kenar genislik, alt kenar yukseklik, kose ikisi. */
+.yp-tutamac {
+  position: absolute;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.yp-tutamac::after {
+  content: "";
+  border-radius: 999px;
+  background: var(--yp-marka);
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+.yp-tutamac:hover::after,
+.yp-tutamac:active::after {
+  opacity: 1;
+}
+
+.yp-tutamac-x {
+  top: 16px;
+  right: -5px;
+  bottom: 16px;
+  width: 12px;
+  cursor: col-resize;
+}
+
+.yp-tutamac-x::after {
+  width: 4px;
+  height: 36px;
+}
+
+.yp-tutamac-y {
+  right: 16px;
+  bottom: -5px;
+  left: 16px;
+  height: 12px;
+  cursor: row-resize;
+}
+
+.yp-tutamac-y::after {
+  width: 36px;
+  height: 4px;
+}
+
+.yp-tutamac-xy {
+  right: -5px;
+  bottom: -5px;
+  width: 22px;
+  height: 22px;
+  cursor: nwse-resize;
+}
+
+.yp-tutamac-xy::after {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  opacity: 1;
+}
+
 /* Detay penceresinde yukleniyor sarmalayicisi icerigin yuksekligini tabloya kadar tasir. */
 .yp-detay-spin > .ant-spin-container {
   display: flex;
@@ -152,6 +300,12 @@
 
   .yp-dugme:hover {
     background: var(--yp-vurgu);
+  }
+
+  .yp-dugme:disabled {
+    background: #fff;
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 
   .yp-dugme svg {
