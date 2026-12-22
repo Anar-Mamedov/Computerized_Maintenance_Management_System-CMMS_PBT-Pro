@@ -4,6 +4,9 @@ import PropTypes from "prop-types";
 import dayjs from "dayjs";
 import { Button, Result, Spin } from "antd";
 import { useTranslation } from "react-i18next";
+import useDrawerGenisligi from "../../../../../hooks/useDrawerGenisligi";
+import DrawerTutamaci from "../../../../../utils/components/DrawerTutamaci";
+import { DrawerBoyutlandirmaBaglami } from "../../../../../utils/components/drawerBoyutlandirmaBaglami";
 import { usePanelBaglami } from "../../panelBaglami";
 import PanelBilgisi from "../PanelBilgisi";
 import DetayBasligi from "./DetayBasligi";
@@ -17,6 +20,9 @@ import useDetayBicim from "./useDetayBicim";
 import useDetayVerisi from "./useDetayVerisi";
 
 const KULLANIM_ANALIZI = "EKIPMAN_KULLANIM_ANALIZI";
+
+/** Detay penceresinin varsayilan genisligi: ekranin sagdan yarisindan biraz fazlasi, dar ekranda en az 720 px. */
+const VARSAYILAN_GENISLIK = "max(55.5vw, min(100vw, 720px))";
 
 const gunu = (tarih) => String(tarih ?? "").slice(0, 10);
 
@@ -35,11 +41,12 @@ const useKapsamMetinleri = (seviye, filtre, lokasyonlar) => {
 /**
  * Sagdan acilan tek detay penceresi. Ustteki seviyenin NextDrilldown nesnesi GetDrilldown'a gonderilir; yanit ViewType'a
  * gore dinamik tablo ya da kayit karti olarak cizilir. Mavi kodlar programdaki gercek kayit ekranini bu pencerenin uzerinde acar.
+ * Kullanicinin ayarladigi genislik panelden acilan ilk seviyenin turuyle saklanir; icerideki gezinmede pencere boyut degistirmez.
  */
 export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, onGeri, onSeviyeyeDon, onKapat, onSeviyeyiGuncelle }) {
   const { t, i18n } = useTranslation();
   const { ozetMetni } = useDetayBicim();
-  const [genis, setGenis] = useState(false);
+  const { genislik, tamEkran, ayariDegistir } = useDrawerGenisligi(`yonetimPaneli.${yigin[0].eylem.DrilldownType}`);
   const [bilgi, setBilgi] = useState(null);
   const [acikKayit, setAcikKayit] = useState(null);
   const ust = yigin[yigin.length - 1];
@@ -109,15 +116,17 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
         <div className="yp-tokenlar fixed inset-0 z-[999] flex justify-end" role="dialog" aria-modal="true" aria-label={baslik} lang={i18n.language}>
           <button type="button" className="flex-1 cursor-default bg-(--yp-lacivert)/45 transition-opacity" onClick={onKapat} aria-label={t("yonetimPaneli.detay.paneliKapat")} />
           <div
-            className={`relative flex h-full flex-col border-l border-(--yp-cizgi) bg-white shadow-2xl transition-[width] duration-200 ${genis ? "w-full" : "w-full lg:w-[94vw] lg:max-w-[1600px]"}`}
+            className="relative flex h-full max-w-full flex-col border-l border-(--yp-cizgi) bg-white shadow-2xl transition-[width] duration-200"
+            style={{ width: tamEkran ? "100%" : (genislik ?? VARSAYILAN_GENISLIK) }}
           >
+            <DrawerTutamaci onDegisti={(yeniGenislik) => ayariDegistir({ genislik: yeniGenislik, tamEkran: false })} />
             <DetayBasligi
               basliklar={yigin.map((seviye) => ({ id: seviye.id, baslik: seviye === ust ? baslik : seviye.eylem.Title || "…" }))}
               altBaslik={altBaslik}
               lokasyonMetni={lokasyonMetni}
               donemMetni={donemMetni}
-              genis={genis}
-              onGenislikDegisti={() => setGenis((onceki) => !onceki)}
+              genis={tamEkran}
+              onGenislikDegisti={() => ayariDegistir({ tamEkran: !tamEkran })}
               onGeri={onGeri}
               onSeviyeyeDon={onSeviyeyeDon}
               onKapat={onKapat}
@@ -128,7 +137,11 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
         </div>,
         document.body
       )}
-      {acikKayit && <KayitModali kayit={acikKayit} onKapat={kaydiKapat} onDegisti={yenile} />}
+      {acikKayit && (
+        <DrawerBoyutlandirmaBaglami.Provider value>
+          <KayitModali kayit={acikKayit} onKapat={kaydiKapat} onDegisti={yenile} />
+        </DrawerBoyutlandirmaBaglami.Provider>
+      )}
     </>
   );
 }
