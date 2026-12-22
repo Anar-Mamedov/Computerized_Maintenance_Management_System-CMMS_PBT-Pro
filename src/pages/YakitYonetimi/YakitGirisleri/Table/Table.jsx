@@ -21,6 +21,8 @@ import useDebounce from "../../../../hooks/useDebounce";
 import { useFormContext } from "react-hook-form";
 import { useLocation } from "react-router-dom";
 import { t } from "i18next";
+import { useTranslation } from "react-i18next";
+import { ondalikli } from "../../ortak/yakitBicim";
 
 const { Text } = Typography;
 
@@ -104,6 +106,8 @@ const DraggableRow = ({ id, text, index, moveRow, className, style, visible, onV
 
 const MainTable = () => {
   const paraBirimi = useParaBirimi();
+  const { i18n } = useTranslation();
+  const dil = i18n.language;
   // State definitions...
   const [isModalVisible, setIsModalVisible] = useState(false);
   const { setValue } = useFormContext();
@@ -144,11 +148,11 @@ const MainTable = () => {
   }, [aramaGecikmeli]);
 
   const cardItems = useMemo(() => [
-    { title: "Toplam Çıkış", value: `${cardsData.ToplamCikisLitre || 0} Lt`, subText: cardsData.SeciliZaman },
-    { title: "Toplam Tutar", value: paraBirimiEkle(Number(cardsData.ToplamTutar || 0).toLocaleString('tr-TR'), paraBirimi), subText: cardsData.SeciliZaman },
+    { title: "Toplam Çıkış", value: `${ondalikli(cardsData.ToplamCikisLitre || 0, dil)} Lt`, subText: cardsData.SeciliZaman },
+    { title: "Toplam Tutar", value: paraBirimiEkle(ondalikli(cardsData.ToplamTutar || 0, dil), paraBirimi), subText: cardsData.SeciliZaman },
     { title: "Anormal Tüketim", value: cardsData.AnormalTuketimKayitSayisi || 0, isCritical: (cardsData.AnormalTuketimKayitSayisi > 0), subText: cardsData.SeciliZaman },
-    { title: "Ekipman Başına Maliyet", value: paraBirimiEkle(cardsData.EkipmanBasinaMaliyet || 0, paraBirimi), subText: cardsData.SeciliZaman },
-  ], [cardsData, paraBirimi]);
+    { title: "Ekipman Başına Maliyet", value: paraBirimiEkle(ondalikli(cardsData.EkipmanBasinaMaliyet || 0, dil), paraBirimi), subText: cardsData.SeciliZaman },
+  ], [cardsData, paraBirimi, dil]);
 
   useEffect(() => {
     // API'den veri çekme işlemi
