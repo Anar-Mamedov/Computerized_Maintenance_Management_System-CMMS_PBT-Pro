@@ -1,5 +1,5 @@
 import tr_TR from "antd/es/locale/tr_TR";
-import { Button, Drawer, Space, ConfigProvider, Modal, message, Spin } from "antd";
+import { Button, Space, ConfigProvider, Modal, message, Spin } from "antd";
  
 import React, { useEffect, useRef, useState, useTransition } from "react";
 import { useForm, FormProvider } from "react-hook-form";
@@ -9,6 +9,7 @@ import AxiosInstance from "../../../../api/http";
 import Footer from "./components/Footer";
 import SecondTabs from "./components/SecondTabs/SecondTabs";
 import MainTabs1 from "./components/MainTabs/MainTabs1";
+import BoyutlandirilabilirDrawer from "../../../../utils/components/BoyutlandirilabilirDrawer";
 
 const normalizePeriodSignatureValue = (value) => {
   if (value === null || value === undefined) return "";
@@ -638,7 +639,8 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
   return (
     <FormProvider {...methods}>
       <ConfigProvider locale={tr_TR}>
-        <Drawer
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="periyodikBakimGuncelle"
           width="1460px"
           title={`Periyodik Bakim Güncelle [${selectedRow?.PBK_KOD} - ${selectedRow?.PBK_TANIM}]`}
           placement={"right"}
@@ -681,7 +683,7 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
               <Footer />
             </form>
           )}
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
       </ConfigProvider>
     </FormProvider>
   );
