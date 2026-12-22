@@ -2,13 +2,14 @@ import tr_TR from "antd/es/locale/tr_TR";
 import enUS from "antd/es/locale/en_US";
 import ruRU from "antd/es/locale/ru_RU";
 import azAZ from "antd/es/locale/az_AZ";
-import { Button, Drawer, Space, ConfigProvider, Modal, message, Spin } from "antd";
+import { Button, Space, ConfigProvider, Modal, message, Spin } from "antd";
 import React, { useEffect, useState, useTransition } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import AxiosInstance from "../../../../api/http.jsx";
 import Tablar from "./components/Tablar.jsx";
 import { t } from "i18next";
 import { InfoCircleOutlined } from "@ant-design/icons";
+import BoyutlandirilabilirDrawer from "../../../../utils/components/BoyutlandirilabilirDrawer";
 
 const localeMap = {
   tr: tr_TR,
@@ -203,7 +204,8 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
   return (
     <FormProvider {...methods}>
       <ConfigProvider locale={currentLocale}>
-        <Drawer
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="yakitGuncelle"
           width="1200px"
           title={t("Yakıt Girişi Güncelleme")}
           onClose={onClose}
@@ -215,7 +217,7 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
               <Tablar selectedRowID={selectedRow?.key || selectedRow?.TB_DEPO_ID} />
             </form>
           </Spin>
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
       </ConfigProvider>
     </FormProvider>
   );
