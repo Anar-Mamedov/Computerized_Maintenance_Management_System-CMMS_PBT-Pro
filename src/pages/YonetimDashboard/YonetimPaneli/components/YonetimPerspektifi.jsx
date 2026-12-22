@@ -29,6 +29,15 @@ import GrupKullanimPerformansi from "./GrupKullanimPerformansi";
 
 const GOSTERILEN_EKIPMAN = 5;
 
+/** Tek uctan gelen KPI kartlari; `alan` GetKpiCards yanitindaki bolumdur. */
+const KPI_KARTLARI = {
+  kpiOperasyonelGider: { alan: "OperasyonelGider", baslikAnahtari: "yonetimPaneli.kpi.operasyonelGider" },
+  kpiYakit: { alan: "YakitTuketimi", baslikAnahtari: "yonetimPaneli.kpi.yakitTuketimi" },
+  kpiCalismaSuresi: { alan: "ToplamCalismaSuresi", baslikAnahtari: "yonetimPaneli.kpi.calismaSuresi" },
+  kpiAktif: { alan: "AktifEkipmanPersonel", baslikAnahtari: "yonetimPaneli.kpi.aktifEkipmanPersonel" },
+  kpiKullanim: { alan: "EkipmanKullanimOrani", baslikAnahtari: "yonetimPaneli.kpi.kullanimOrani" },
+};
+
 /** Yonetim perspektifinin panelleri. Her panel kendi ucundan yuklenir; mod, yil ve siralama ilgili panelin istegine eklenir. */
 export default function YonetimPerspektifi({ filtre, kpi, maliyetYili, onMaliyetYiliDegisti, yenileme, onVeriAlindi }) {
   const { t } = useTranslation();
@@ -52,7 +61,13 @@ export default function YonetimPerspektifi({ filtre, kpi, maliyetYili, onMaliyet
 
   return (
     <div className="space-y-5">
-      <PanelIskeleti durum={kpi}>{(veri) => <KpiKartlari kpi={veri} />}</PanelIskeleti>
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-5">
+        {Object.entries(KPI_KARTLARI).map(([anahtar, { alan, baslikAnahtari }]) => (
+          <PanelIskeleti key={anahtar} durum={kpi} baslik={t(baslikAnahtari)} kpi>
+            {(veri) => <KpiKartlari alan={alan} baslik={t(baslikAnahtari)} kpi={veri} />}
+          </PanelIskeleti>
+        ))}
+      </div>
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <div className="h-full min-w-0 xl:col-span-7">
           <PanelIskeleti durum={maliyet} baslik={t("yonetimPaneli.maliyet.baslik", { yil: maliyetYili })} altBaslik={t("yonetimPaneli.maliyet.altBaslik")}>
