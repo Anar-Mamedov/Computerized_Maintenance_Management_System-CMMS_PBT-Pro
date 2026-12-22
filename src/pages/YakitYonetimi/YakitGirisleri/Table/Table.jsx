@@ -658,6 +658,8 @@ const MainTable = () => {
 
       <Spin spinning={loading}>
         <Table
+          // Satır yüksekliği Ekipman Listesi ile aynı (64px); antd'nin 16px hücre boşluğu satırları daha yüksek yapıyordu.
+          className="[&_.ant-table-row>td]:h-[64px]! [&_.ant-table-row>td]:py-[8px]!"
           components={components}
           rowSelection={rowSelection}
           columns={filteredColumns}
