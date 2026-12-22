@@ -109,7 +109,7 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
         <div className="yp-tokenlar fixed inset-0 z-[999] flex justify-end" role="dialog" aria-modal="true" aria-label={baslik} lang={i18n.language}>
           <button type="button" className="flex-1 cursor-default bg-(--yp-lacivert)/45 transition-opacity" onClick={onKapat} aria-label={t("yonetimPaneli.detay.paneliKapat")} />
           <div
-            className={`relative flex h-full flex-col border-l border-(--yp-cizgi) bg-white shadow-2xl transition-[width] duration-200 ${genis ? "w-[96vw] max-w-[1440px]" : "w-full max-w-[820px]"}`}
+            className={`relative flex h-full flex-col border-l border-(--yp-cizgi) bg-white shadow-2xl transition-[width] duration-200 ${genis ? "w-full" : "w-full lg:w-[94vw] lg:max-w-[1600px]"}`}
           >
             <DetayBasligi
               basliklar={yigin.map((seviye) => ({ id: seviye.id, baslik: seviye === ust ? baslik : seviye.eylem.Title || "…" }))}
