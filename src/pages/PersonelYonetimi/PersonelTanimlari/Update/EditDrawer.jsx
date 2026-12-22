@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
-import { Button, Drawer, Space, ConfigProvider, Modal, message } from "antd";
+import { Button, Space, ConfigProvider, Modal, message } from "antd";
 import tr_TR from "antd/es/locale/tr_TR";
 import AxiosInstance from "../../../../api/http";
 import dayjs from "dayjs";
 import MainTabs from "./components/MainTabs/MainTabs";
 import Footer from "./components/Footer";
 import SecondTabs from "./components/SecondTabs/SecondTabs";
+import BoyutlandirilabilirDrawer from "../../../../utils/components/BoyutlandirilabilirDrawer";
 
 export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, onRefresh }) {
   const [open, setOpen] = useState(drawerVisible);
@@ -384,7 +385,8 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
   return (
     <FormProvider {...methods}>
       <ConfigProvider locale={tr_TR}>
-        <Drawer
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="personelGuncelle"
           width="1460px"
           title="Personel Tanımını Güncelle"
           placement="right"
@@ -406,7 +408,7 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
             <SecondTabs />
             <Footer />
           </form>
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
       </ConfigProvider>
     </FormProvider>
   );
