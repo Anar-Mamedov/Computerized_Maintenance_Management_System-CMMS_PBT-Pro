@@ -6,23 +6,22 @@ import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { sayi, tutar, yuzde } from "../formatlayicilar";
 import Panel from "./Panel";
 import { useDetay } from "./detay/DetayYoneticisi";
-import { baslik, seviye } from "./detay/detayOrtak";
 
 /** Ekipman grubu bazinda toplam gider ve toplam icindeki pay. */
 export default function GrupMaliyetleri({ veri }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
   const paraBirimi = useParaBirimi();
-  const { Satirlar, Toplam } = veri;
+  const { MaliyetGruplari, MaliyetToplamEkipman, MaliyetGenelToplam } = veri;
+  const toplamPay = MaliyetGenelToplam > 0 ? 100 : 0;
   const para = (deger) => tutar(deger, dil, paraBirimi);
   const { detayAc } = useDetay();
-  const hareketler = (satir) => detayAc(seviye("maliyetHareketleri", baslik("grupHareketleri", { grup: satir.GrupAdi }), { GrupID: satir.GrupID }));
 
   const aktarim = () => ({
     basliklar: [t("yonetimPaneli.grup.ekipmanGrubu"), t("yonetimPaneli.grup.ekipmanSayisi"), t("yonetimPaneli.grup.toplamGider"), t("yonetimPaneli.grup.pay")],
     satirlar: [
-      ...Satirlar.map((satir) => [satir.GrupAdi, sayi(satir.EkipmanSayisi, dil), para(satir.ToplamGider), yuzde(satir.Pay, dil)]),
-      [t("yonetimPaneli.toplam"), sayi(Toplam.EkipmanSayisi, dil), para(Toplam.ToplamGider), yuzde(Toplam.Pay, dil)],
+      ...MaliyetGruplari.map((satir) => [satir.GrupAdi, sayi(satir.EkipmanSayisi, dil), para(satir.ToplamGider), yuzde(satir.PayYuzde, dil)]),
+      [t("yonetimPaneli.toplam"), sayi(MaliyetToplamEkipman, dil), para(MaliyetGenelToplam), yuzde(toplamPay, dil)],
     ],
   });
 
@@ -41,21 +40,12 @@ export default function GrupMaliyetleri({ veri }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-(--yp-cizgi)/70">
-            {Satirlar.map((satir) => (
-              <tr key={satir.GrupID} className="hover:bg-(--yp-yuzey)">
+            {MaliyetGruplari.map((satir, sira) => (
+              <tr key={`grup-${sira}`} className="hover:bg-(--yp-yuzey)">
                 <td className="py-2.5 pr-2">
                   <button
                     type="button"
-                    onClick={() =>
-                      detayAc(
-                        seviye(
-                          "maliyetKategorileri",
-                          baslik("grupMaliyetleri", { grup: satir.GrupAdi }),
-                          { GrupID: satir.GrupID },
-                          baslik("grupMaliyetleriAlt", { adet: sayi(satir.EkipmanSayisi, dil), tutar: para(satir.ToplamGider) })
-                        )
-                      )
-                    }
+                    onClick={() => detayAc(satir.GiderDrilldown)}
                     className="yp-hucre -ml-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 text-left font-semibold text-(--yp-on)"
                   >
                     <span>{satir.GrupAdi}</span>
@@ -65,7 +55,7 @@ export default function GrupMaliyetleri({ veri }) {
                 <td className="py-2.5 text-right tabular-nums">
                   <button
                     type="button"
-                    onClick={() => detayAc(seviye("ekipmanListesi", baslik("grupEkipmanlari", { grup: satir.GrupAdi }), { GrupID: satir.GrupID, SadeceAktif: true }))}
+                    onClick={() => detayAc(satir.EkipmanDrilldown)}
                     title={t("yonetimPaneli.grup.ipucu.ekipmanlar", { grup: satir.GrupAdi })}
                     className="yp-hucre px-1.5 py-0.5 font-medium text-(--yp-soluk)"
                   >
@@ -75,7 +65,7 @@ export default function GrupMaliyetleri({ veri }) {
                 <td className="py-2.5 text-right tabular-nums">
                   <button
                     type="button"
-                    onClick={() => hareketler(satir)}
+                    onClick={() => detayAc(satir.GiderDrilldown)}
                     title={t("yonetimPaneli.grup.ipucu.hareketler", { grup: satir.GrupAdi })}
                     className="yp-hucre px-1.5 py-0.5 font-semibold text-(--yp-on)"
                   >
@@ -85,13 +75,13 @@ export default function GrupMaliyetleri({ veri }) {
                 <td className="py-2.5 pl-3 text-right">
                   <button
                     type="button"
-                    onClick={() => hareketler(satir)}
+                    onClick={() => detayAc(satir.GiderDrilldown)}
                     title={t("yonetimPaneli.grup.ipucu.pay", { grup: satir.GrupAdi })}
                     className="yp-hucre ml-auto inline-flex flex-col items-end gap-1 p-0 text-xs"
                   >
-                    <span className="font-medium text-(--yp-on) tabular-nums">{yuzde(satir.Pay, dil)}</span>
+                    <span className="font-medium text-(--yp-on) tabular-nums">{yuzde(satir.PayYuzde, dil)}</span>
                     <span className="block h-1.5 w-20 overflow-hidden rounded-full bg-(--yp-muted)">
-                      <span className="block h-full rounded-full bg-(--yp-marka)" style={{ width: `${Math.min(100, satir.Pay)}%` }} />
+                      <span className="block h-full rounded-full bg-(--yp-marka)" style={{ width: `${Math.min(100, satir.PayYuzde)}%` }} />
                     </span>
                   </button>
                 </td>
@@ -101,9 +91,9 @@ export default function GrupMaliyetleri({ veri }) {
           <tfoot>
             <tr className="border-t-2 border-(--yp-cizgi) bg-(--yp-yuzey)/60 font-bold text-(--yp-on)">
               <td className="py-2.5 pl-1">{t("yonetimPaneli.toplam")}</td>
-              <td className="py-2.5 text-right tabular-nums">{sayi(Toplam.EkipmanSayisi, dil)}</td>
-              <td className="py-2.5 text-right tabular-nums">{para(Toplam.ToplamGider)}</td>
-              <td className="py-2.5 text-right tabular-nums">{yuzde(Toplam.Pay, dil)}</td>
+              <td className="py-2.5 text-right tabular-nums">{sayi(MaliyetToplamEkipman, dil)}</td>
+              <td className="py-2.5 text-right tabular-nums">{para(MaliyetGenelToplam)}</td>
+              <td className="py-2.5 text-right tabular-nums">{yuzde(toplamPay, dil)}</td>
             </tr>
           </tfoot>
         </table>
@@ -114,7 +104,8 @@ export default function GrupMaliyetleri({ veri }) {
 
 GrupMaliyetleri.propTypes = {
   veri: PropTypes.shape({
-    Satirlar: PropTypes.arrayOf(PropTypes.object).isRequired,
-    Toplam: PropTypes.object.isRequired,
+    MaliyetGruplari: PropTypes.arrayOf(PropTypes.object).isRequired,
+    MaliyetToplamEkipman: PropTypes.number,
+    MaliyetGenelToplam: PropTypes.number,
   }).isRequired,
 };

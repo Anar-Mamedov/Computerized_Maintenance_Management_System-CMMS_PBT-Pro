@@ -27,13 +27,16 @@ export const csvIndir = (dosyaAdi, basliklar, satirlar, ustBilgiler = []) => {
   URL.revokeObjectURL(baglanti.href);
 };
 
+/** Bos yazdirma penceresi acar; tarayici engellerse null doner. */
+export const yazdirmaPenceresiAc = () => window.open("", "_blank", "width=1200,height=900");
+
 /**
  * Panel verisini baslik bilgileriyle birlikte yeni pencerede tablo olarak acip yazdirir.
  * `bilgiler` baslik altindaki satirlardir (lokasyon, donem, rapor tarihi); `altNot` tablonun altina yazilir.
- * Acilir pencere engelliyse false doner.
+ * Acilir pencere engelliyse false doner. Veri istekle gelecekse pencere, tarayici engellemesin diye tiklama aninda
+ * `yazdirmaPenceresiAc` ile acilip `pencere` olarak verilir.
  */
-export const yazdir = (baslik, bilgiler, basliklar, satirlar, altNot = "") => {
-  const pencere = window.open("", "_blank", "width=1200,height=900");
+export const yazdir = (baslik, bilgiler, basliklar, satirlar, altNot = "", pencere = yazdirmaPenceresiAc()) => {
   if (!pencere) return false;
 
   const thead = basliklar.map((item) => `<th>${htmlKacis(item)}</th>`).join("");

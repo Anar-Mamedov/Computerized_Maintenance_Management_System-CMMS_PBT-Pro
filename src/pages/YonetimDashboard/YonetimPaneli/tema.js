@@ -14,21 +14,24 @@ export const RENKLER = {
   petrol: "#298b95",
 };
 
-/** Donemsel maliyet grafigindeki gider kategorileri; `alan` API yanitindaki aylik alan adidir. */
+/** antd bilesenleri (onay kutusu, tarih secici, yukleniyor) tasarimin marka rengini kullanir. */
+export const ANTD_TEMASI = { token: { colorPrimary: "#f2671a" } };
+
+/** Donemsel maliyet grafigindeki gider kategorileri; `alan` API yanitindaki aylik alan, `seri` SeriDrilldowns anahtaridir. */
 export const MALIYET_KATEGORILERI = [
-  { alan: "Yakit", etiket: "yonetimPaneli.kategori.yakit", renk: "#659ee8" },
-  { alan: "BakimOnarim", etiket: "yonetimPaneli.kategori.bakimOnarim", renk: "#ffa16c" },
-  { alan: "Malzeme", etiket: "yonetimPaneli.kategori.malzeme", renk: "#42c4bc" },
-  { alan: "Lastik", etiket: "yonetimPaneli.kategori.lastik", renk: "#81c784" },
-  { alan: "Diger", etiket: "yonetimPaneli.kategori.diger", renk: "#b69ae8" },
+  { alan: "Yakit", seri: "YAKIT", etiket: "yonetimPaneli.kategori.yakit", renk: "#659ee8" },
+  { alan: "BakimOnarim", seri: "BAKIM", etiket: "yonetimPaneli.kategori.bakimOnarim", renk: "#ffa16c" },
+  { alan: "Malzeme", seri: "MALZEME", etiket: "yonetimPaneli.kategori.malzeme", renk: "#42c4bc" },
+  { alan: "Lastik", seri: "LASTIK", etiket: "yonetimPaneli.kategori.lastik", renk: "#81c784" },
+  { alan: "DigerGiderler", seri: "DIGER", etiket: "yonetimPaneli.kategori.diger", renk: "#b69ae8" },
 ];
 
-/** Filo durum dagilimi renkleri (API Kod'una gore). */
+/** Filo durum dagilimi renkleri (API Key'ine gore). */
 export const FILO_DURUM_RENKLERI = {
-  calisan: RENKLER.basari,
-  bosta: RENKLER.uyari,
-  bakimda: RENKLER.kritik,
-  pasif: "rgba(103, 117, 132, 0.45)",
+  CALISAN: RENKLER.basari,
+  BOSTA: RENKLER.uyari,
+  BAKIMDA: RENKLER.kritik,
+  PASIF: "rgba(103, 117, 132, 0.45)",
 };
 
 /** Envanter ozetinde tip sirasina gore renkler; "Diger" satiri her zaman notr gridir. */

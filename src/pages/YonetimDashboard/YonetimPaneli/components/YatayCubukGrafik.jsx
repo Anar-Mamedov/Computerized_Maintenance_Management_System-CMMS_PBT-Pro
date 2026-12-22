@@ -27,7 +27,15 @@ Ipucu.propTypes = {
 
 /** Ariza ve durus analizlerindeki yatay cubuk grafik. `veri` elemanlari { etiket, deger, ... } bicimindedir; cubuga tiklaninca `onCubukTikla(satir)`. */
 export default function YatayCubukGrafik({ veri, renk, ipucuSatirlari, onCubukTikla }) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  if (!veri.length) {
+    return (
+      <div className="flex w-full items-center justify-center text-xs text-(--yp-soluk)" style={{ height: 160 }}>
+        {t("yonetimPaneli.filtredeKayitYok")}
+      </div>
+    );
+  }
 
   return (
     <div className="w-full" style={{ height: 160 }}>

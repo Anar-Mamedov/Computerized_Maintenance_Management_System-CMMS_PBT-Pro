@@ -1,9 +1,8 @@
 import React, { useMemo, useState } from "react";
 import PropTypes from "prop-types";
-import { Spin } from "antd";
 import { useTranslation } from "react-i18next";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { LuCalendarRange, LuCheck, LuFocus } from "react-icons/lu";
+import { LuCalendarRange, LuCheck, LuFocus, LuList } from "react-icons/lu";
 import dayjs from "dayjs";
 import "dayjs/locale/tr";
 import "dayjs/locale/en";
@@ -14,9 +13,16 @@ import { isaretliYuzde, kisaTutar, tutar } from "../formatlayicilar";
 import { MALIYET_KATEGORILERI, RENKLER } from "../tema";
 import Panel from "./Panel";
 import { useDetay } from "./detay/DetayYoneticisi";
-import { baslik, kategoriAdi, seviye } from "./detay/detayOrtak";
 
 const TUM_ALANLAR = MALIYET_KATEGORILERI.map((kategori) => kategori.alan);
+const YIL_SAYISI = 5;
+
+/** Yil menusu: bu yildan geriye son yillar; secili yil bu araligin disindaysa o da eklenir. */
+const yilSecenekleri = (seciliYil) => {
+  const buYil = dayjs().year();
+  const yillar = Array.from({ length: YIL_SAYISI }, (_, sira) => buYil - sira);
+  return yillar.includes(seciliYil) ? yillar : [...yillar, seciliYil].sort((a, b) => b - a);
+};
 
 /** Kategori gorunurlugunu degistirir; son gorunen kategori gizlenemez. `yalniz` true ise yalnizca o kategori kalir. */
 const gorunurlukDegistir = (gorunurler, alan, yalniz) => {
@@ -80,7 +86,7 @@ GrafikIpucu.propTypes = {
 };
 
 /** Secili yilin aylik gider kirilimi (yigilmis cubuk grafik); kategoriler lejanttan gizlenip tek basina gosterilebilir. */
-export default function DonemselMaliyetAnalizi({ veri, yilYukleniyor, onYilDegisti }) {
+export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
   const paraBirimi = useParaBirimi();
@@ -88,36 +94,22 @@ export default function DonemselMaliyetAnalizi({ veri, yilYukleniyor, onYilDegis
   const filtreli = gorunurler.length < TUM_ALANLAR.length;
   const { detayAc } = useDetay();
 
-  /** Cubuk dilimine tiklaninca o ayin o kategorideki maliyet hareketleri acilir. */
-  const ayDetayi = (ay, alan) => {
-    if (!ay?.VeriVar) return;
-    const ilkGun = dayjs(`${veri.Yil}-${String(ay.Ay).padStart(2, "0")}-01`);
-    const kategori = alan.charAt(0).toLowerCase() + alan.slice(1);
-    detayAc(
-      seviye(
-        "maliyetHareketleri",
-        baslik("donemKategori", { ay: ay.etiket, yil: veri.Yil, kategori: kategoriAdi(kategori) }),
-        {
-          Kategori: kategori,
-          DonemOverride: { Baslangic: ilkGun.format("YYYY-MM-DD"), Bitis: ilkGun.endOf("month").format("YYYY-MM-DD"), Etiket: `${ay.etiket} ${veri.Yil}` },
-        },
-        baslik("donemAralik", { baslangic: ilkGun.format("L"), bitis: ilkGun.endOf("month").format("L") })
-      )
-    );
-  };
-
   const grafikVerisi = useMemo(
     () =>
-      veri.Aylar.map((ay) => {
+      veri.Aylar.map((ay, sira) => {
+        const onceki = veri.Aylar[sira - 1];
         const satir = {
           ...ay,
+          VeriVar: ay.Toplam !== 0,
+          DegisimYuzde: onceki?.Toplam ? ((ay.Toplam - onceki.Toplam) / onceki.Toplam) * 100 : null,
           etiket: dayjs()
             .locale(dil)
-            .month(ay.Ay - 1)
+            .date(1)
+            .month(ay.AyNo - 1)
             .format("MMMM"),
         };
         // Verisi olmayan aylarda cubuk cizilmez.
-        if (!ay.VeriVar) TUM_ALANLAR.forEach((alan) => (satir[alan] = null));
+        if (!satir.VeriVar) TUM_ALANLAR.forEach((alan) => (satir[alan] = null));
         return satir;
       }),
     [veri.Aylar, dil]
@@ -132,12 +124,18 @@ export default function DonemselMaliyetAnalizi({ veri, yilYukleniyor, onYilDegis
     key: "yil",
     icon: <LuCalendarRange size={14} className="text-(--yp-soluk)" />,
     label: t("yonetimPaneli.menu.yilDegistir"),
-    children: veri.Yillar.map((yil) => ({
+    children: yilSecenekleri(veri.Yil).map((yil) => ({
       key: `yil-${yil}`,
       label: String(yil),
       icon: yil === veri.Yil ? <LuCheck size={12} /> : <span className="inline-block w-3" />,
       onClick: () => onYilDegisti(yil),
     })),
+  };
+  const tumVerilerMenusu = {
+    key: "tumVeriler",
+    icon: <LuList size={14} className="text-(--yp-soluk)" />,
+    label: t("yonetimPaneli.menu.tumVerileriGor"),
+    onClick: () => detayAc(veri.TumVerilerDrilldown),
   };
 
   return (
@@ -146,89 +144,88 @@ export default function DonemselMaliyetAnalizi({ veri, yilYukleniyor, onYilDegis
       altBaslik={t("yonetimPaneli.maliyet.altBaslik")}
       bilgiKodu="donemselMaliyet"
       aktarim={aktarim}
-      ekMenu={[yilMenusu]}
+      ekMenu={[tumVerilerMenusu, yilMenusu]}
       sinif="h-full"
       govdeSinifi="flex-1 px-5 py-4"
     >
-      <Spin spinning={Boolean(yilYukleniyor)}>
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label={t("yonetimPaneli.maliyet.kategoriler")}>
-              {MALIYET_KATEGORILERI.map((kategori) => {
-                const gorunur = gorunurler.includes(kategori.alan);
-                const etiket = t(kategori.etiket);
-                return (
-                  <div key={kategori.alan} className="inline-flex items-center gap-1">
-                    <button
-                      type="button"
-                      className={`inline-flex h-4 cursor-pointer items-center gap-1.5 rounded-xs p-0 text-xs font-normal text-(--yp-soluk) hover:bg-(--yp-vurgu) ${gorunur ? "" : "opacity-40"}`}
-                      aria-pressed={gorunur}
-                      onClick={(event) => setGorunurler((onceki) => gorunurlukDegistir(onceki, kategori.alan, event.shiftKey))}
-                    >
-                      <span className="h-2.5 w-2.5 rounded-xs" style={{ background: kategori.renk }} />
-                      <span className={gorunur ? "" : "line-through"}>{etiket}</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-xs text-(--yp-soluk) hover:bg-(--yp-vurgu)"
-                      title={t("yonetimPaneli.maliyet.yalnizGoster", { kategori: etiket })}
-                      aria-label={t("yonetimPaneli.maliyet.yalnizGoster", { kategori: etiket })}
-                      onClick={() => setGorunurler((onceki) => gorunurlukDegistir(onceki, kategori.alan, true))}
-                    >
-                      <LuFocus size={12} />
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="flex items-center gap-3 text-(--yp-soluk) tabular-nums">
-              <button
-                type="button"
-                className={`h-4 cursor-pointer p-0 text-xs font-medium text-(--yp-marka) underline-offset-4 hover:underline ${filtreli ? "" : "invisible"}`}
-                tabIndex={filtreli ? 0 : -1}
-                aria-hidden={!filtreli}
-                onClick={() => setGorunurler(TUM_ALANLAR)}
-              >
-                {t("yonetimPaneli.maliyet.tumunuGoster")}
-              </button>
-              <span title={t("yonetimPaneli.maliyet.tumKategoriler")}>
-                {t("yonetimPaneli.maliyet.yilToplami")}: <strong className="text-(--yp-on)">{tutar(veri.YilToplami, dil, paraBirimi)}</strong>
-              </span>
-            </div>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label={t("yonetimPaneli.maliyet.kategoriler")}>
+            {MALIYET_KATEGORILERI.map((kategori) => {
+              const gorunur = gorunurler.includes(kategori.alan);
+              const etiket = t(kategori.etiket);
+              return (
+                <div key={kategori.alan} className="inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    className={`inline-flex h-4 cursor-pointer items-center gap-1.5 rounded-xs p-0 text-xs font-normal text-(--yp-soluk) hover:bg-(--yp-vurgu) ${gorunur ? "" : "opacity-40"}`}
+                    aria-pressed={gorunur}
+                    onClick={(event) => setGorunurler((onceki) => gorunurlukDegistir(onceki, kategori.alan, event.shiftKey))}
+                  >
+                    <span className="h-2.5 w-2.5 rounded-xs" style={{ background: kategori.renk }} />
+                    <span className={gorunur ? "" : "line-through"}>{etiket}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-xs text-(--yp-soluk) hover:bg-(--yp-vurgu)"
+                    title={t("yonetimPaneli.maliyet.yalnizGoster", { kategori: etiket })}
+                    aria-label={t("yonetimPaneli.maliyet.yalnizGoster", { kategori: etiket })}
+                    onClick={() => setGorunurler((onceki) => gorunurlukDegistir(onceki, kategori.alan, true))}
+                  >
+                    <LuFocus size={12} />
+                  </button>
+                </div>
+              );
+            })}
           </div>
-          <div className="h-[280px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={grafikVerisi} margin={{ top: 12, right: 8, left: 0, bottom: 4 }} barCategoryGap="12%">
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={RENKLER.cizgi} />
-                <XAxis
-                  dataKey="etiket"
-                  interval={0}
-                  angle={-50}
-                  textAnchor="end"
-                  height={55}
-                  tick={{ fontSize: 11, fill: RENKLER.soluk }}
-                  axisLine={{ stroke: RENKLER.cizgi }}
-                  tickLine={false}
-                />
-                <YAxis tickFormatter={(deger) => kisaTutar(deger, dil, paraBirimi, t)} tick={{ fontSize: 11, fill: RENKLER.soluk }} axisLine={false} tickLine={false} width={74} />
-                <Tooltip content={<GrafikIpucu gorunurler={gorunurler} />} cursor={{ fill: RENKLER.zemin, opacity: 0.55 }} />
-                {MALIYET_KATEGORILERI.filter((kategori) => gorunurler.includes(kategori.alan)).map((kategori) => (
-                  <Bar
-                    key={kategori.alan}
-                    dataKey={kategori.alan}
-                    stackId="maliyet"
-                    fill={kategori.renk}
-                    name={t(kategori.etiket)}
-                    isAnimationActive={false}
-                    cursor="pointer"
-                    onClick={(cubuk) => ayDetayi(cubuk?.payload, kategori.alan)}
-                  />
-                ))}
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="flex items-center gap-3 text-(--yp-soluk) tabular-nums">
+            <button
+              type="button"
+              className={`h-4 cursor-pointer p-0 text-xs font-medium text-(--yp-marka) underline-offset-4 hover:underline ${filtreli ? "" : "invisible"}`}
+              tabIndex={filtreli ? 0 : -1}
+              aria-hidden={!filtreli}
+              onClick={() => setGorunurler(TUM_ALANLAR)}
+            >
+              {t("yonetimPaneli.maliyet.tumunuGoster")}
+            </button>
+            <span title={t("yonetimPaneli.maliyet.tumKategoriler")}>
+              {t("yonetimPaneli.maliyet.yilToplami")}: <strong className="text-(--yp-on)">{tutar(veri.YilToplami, dil, paraBirimi)}</strong>
+            </span>
           </div>
         </div>
-      </Spin>
+        <div className="h-[280px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={grafikVerisi} margin={{ top: 12, right: 8, left: 0, bottom: 4 }} barCategoryGap="12%">
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={RENKLER.cizgi} />
+              <XAxis
+                dataKey="etiket"
+                interval={0}
+                angle={-50}
+                textAnchor="end"
+                height={55}
+                tick={{ fontSize: 11, fill: RENKLER.soluk, cursor: "pointer" }}
+                axisLine={{ stroke: RENKLER.cizgi }}
+                tickLine={false}
+                onClick={(eksen) => detayAc(grafikVerisi.find((ay) => ay.etiket === eksen?.value)?.NextDrilldown)}
+              />
+              <YAxis tickFormatter={(deger) => kisaTutar(deger, dil, paraBirimi, t)} tick={{ fontSize: 11, fill: RENKLER.soluk }} axisLine={false} tickLine={false} width={74} />
+              <Tooltip content={<GrafikIpucu gorunurler={gorunurler} />} cursor={{ fill: RENKLER.zemin, opacity: 0.55 }} />
+              {MALIYET_KATEGORILERI.filter((kategori) => gorunurler.includes(kategori.alan)).map((kategori) => (
+                <Bar
+                  key={kategori.alan}
+                  dataKey={kategori.alan}
+                  stackId="maliyet"
+                  fill={kategori.renk}
+                  name={t(kategori.etiket)}
+                  isAnimationActive={false}
+                  cursor="pointer"
+                  onClick={(cubuk) => detayAc(cubuk?.payload?.SeriDrilldowns?.[kategori.seri])}
+                />
+              ))}
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
     </Panel>
   );
 }
@@ -236,10 +233,9 @@ export default function DonemselMaliyetAnalizi({ veri, yilYukleniyor, onYilDegis
 DonemselMaliyetAnalizi.propTypes = {
   veri: PropTypes.shape({
     Yil: PropTypes.number.isRequired,
-    Yillar: PropTypes.arrayOf(PropTypes.number).isRequired,
     YilToplami: PropTypes.number.isRequired,
+    TumVerilerDrilldown: PropTypes.object,
     Aylar: PropTypes.arrayOf(PropTypes.object).isRequired,
   }).isRequired,
-  yilYukleniyor: PropTypes.bool,
   onYilDegisti: PropTypes.func.isRequired,
 };

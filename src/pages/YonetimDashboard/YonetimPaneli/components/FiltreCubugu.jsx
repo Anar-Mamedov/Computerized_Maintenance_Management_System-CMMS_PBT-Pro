@@ -1,17 +1,21 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
+import dayjs from "dayjs";
 import { LuArrowLeftRight } from "react-icons/lu";
 import DonemSecici from "./DonemSecici";
 import LokasyonSecici from "./LokasyonSecici";
 
-/** Lokasyon ve donem filtreleri; sagda secili doneme gore karsilastirma donemi. */
-export default function FiltreCubugu({ lokasyonlar, seciliLokasyonlar, onLokasyonlarDegisti, donem, onDonemDegisti }) {
+/**
+ * Lokasyon ve donem filtreleri; sagda karsilastirma donemi. Karsilastirmayi backend yaptigi icin onun kullandigi tarihler
+ * (`karsilastirmaDonemi`, KPI yanitindaki Donem) gosterilir; yanit gelene kadar secili doneme gore hesaplanan aralik yazilir.
+ */
+export default function FiltreCubugu({ lokasyonlar, seciliLokasyonlar, onLokasyonlarDegisti, donem, karsilastirmaDonemi, onDonemDegisti }) {
   const { t } = useTranslation();
   const karsilastirma = t(`yonetimPaneli.karsilastirmaMetni.${donem.donem}`, {
-    baslangic: donem.oncekiBaslangic.format("L"),
-    bitis: donem.oncekiBitis.format("L"),
-    gun: donem.gunSayisi,
+    baslangic: dayjs(karsilastirmaDonemi?.OncekiBaslangicTarihi ?? donem.oncekiBaslangic).format("L"),
+    bitis: dayjs(karsilastirmaDonemi?.OncekiBitisTarihi ?? donem.oncekiBitis).format("L"),
+    gun: karsilastirmaDonemi?.OncekiGunSayisi ?? donem.gunSayisi,
   });
 
   return (
@@ -39,5 +43,10 @@ FiltreCubugu.propTypes = {
     oncekiBitis: PropTypes.object.isRequired,
     gunSayisi: PropTypes.number.isRequired,
   }).isRequired,
+  karsilastirmaDonemi: PropTypes.shape({
+    OncekiBaslangicTarihi: PropTypes.string,
+    OncekiBitisTarihi: PropTypes.string,
+    OncekiGunSayisi: PropTypes.number,
+  }),
   onDonemDegisti: PropTypes.func.isRequired,
 };

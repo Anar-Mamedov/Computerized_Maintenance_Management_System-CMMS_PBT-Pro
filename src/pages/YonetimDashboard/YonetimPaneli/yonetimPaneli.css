@@ -94,6 +94,12 @@
   outline-offset: 1px;
 }
 
+/* Yan yana panellerin esit yuksekligi yukleniyor sarmalayicisindan etkilenmesin. */
+.yp-panel-spin,
+.yp-panel-spin > .ant-spin-container {
+  height: 100%;
+}
+
 /* Detay penceresinde yukleniyor sarmalayicisi icerigin yuksekligini tabloya kadar tasir. */
 .yp-detay-spin > .ant-spin-container {
   display: flex;

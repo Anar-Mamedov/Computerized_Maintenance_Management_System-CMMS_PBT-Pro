@@ -44,7 +44,6 @@ export default function LokasyonSecici({ lokasyonlar, seciliIds, onDegisti }) {
           <label key={lokasyon.LokasyonID} className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-(--yp-muted)">
             <Checkbox checked={seciliIds.includes(lokasyon.LokasyonID)} onChange={() => degistir(lokasyon.LokasyonID)} />
             <span className="flex-1 truncate text-(--yp-on)">{lokasyon.LokasyonAdi}</span>
-            <span className="text-[10px] text-(--yp-soluk)">{lokasyon.LokasyonKodu}</span>
           </label>
         ))}
       </div>
@@ -66,7 +65,6 @@ LokasyonSecici.propTypes = {
   lokasyonlar: PropTypes.arrayOf(
     PropTypes.shape({
       LokasyonID: PropTypes.number.isRequired,
-      LokasyonKodu: PropTypes.string,
       LokasyonAdi: PropTypes.string.isRequired,
     })
   ).isRequired,

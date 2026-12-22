@@ -1,78 +1,48 @@
-import dayjs from "dayjs";
-import {
-  ARIZA_ANALIZI,
-  AYLIK_MALIYETLER,
-  DURUS_ANALIZI,
-  EN_MALIYETLI_EKIPMANLAR,
-  ENVANTER_OZETI,
-  FILO_VERIMLILIGI,
-  GRUP_KULLANIM_PERFORMANSI,
-  GRUP_MALIYETLERI,
-  KONTROL_OZETI,
-  KPI,
-  LOKASYON_PERFORMANSI,
-  LOKASYONLAR,
-  MALIYET_YILLARI,
-  ROLLER,
-  SON_GUNCELLEME,
-} from "./yonetimPaneliMock";
-import { detayYanitiUret } from "./yonetimPaneliDetayMock";
+import AxiosInstance from "../../../api/http";
 
 /*
- * Yonetim paneli veri servisi. Backend API'si henuz hazir degil; fonksiyonlar simdilik yonetimPaneliMock.js'deki
- * dummy veriyi API yaniti gibi dondurur ve filtreleri dikkate almaz. API hazir olunca yalnizca bu dosyadaki
- * govdeler AxiosInstance cagrisina cevrilir (istek alanlari asagida), ekran bilesenleri degismez.
+ * O-MEGA Dashboard 2.0 uclari (api/OmegaDashboard/*). Hepsi POST'tur ve { status_code, has_error, status, data } doner;
+ * is hatasinda da HTTP kodu 200 oldugu icin zarf burada denetlenir ve hata olarak firlatilir. Yanit alanlari PascalCase,
+ * dinamik detay satirlarinin anahtarlari camelCase'tir. Tutarlar saf sayidir; para birimi ekranda eklenir.
+ *
+ * Panel istegi: { baslangicTarihi, bitisTarihi, lokasyonIds } (tarihler "YYYY-MM-DD", bos lokasyonIds = tum lokasyonlar).
  */
-
-/** Gercek istek gecikmesini taklit eder; yukleniyor durumunun gorunmesi icin. */
-const gecikmeyleDon = (veri) => new Promise((resolve) => setTimeout(() => resolve(veri), 300));
-
-/** Filtre secenekleri: kullanicinin rolleri ve lokasyonlar. */
-export const filtreSecenekleriGetir = () => gecikmeyleDon({ Roller: ROLLER, Lokasyonlar: LOKASYONLAR });
-
-/**
- * Panelin tum bolumlerini getirir. Karsilastirma donemi ekranda secilen doneme gore belirlenip istekle gonderilir.
- * Istek: { RolKodu, LokasyonIds: number[], BaslangicTarihi, BitisTarihi, KarsilastirmaBaslangic, KarsilastirmaBitis } (tarihler "YYYY-MM-DD")
- */
-export const yonetimPaneliGetir = ({ BitisTarihi }) => {
-  const yil = dayjs(BitisTarihi).year();
-  const maliyetYili = AYLIK_MALIYETLER[yil] ? yil : MALIYET_YILLARI[0];
-
-  return gecikmeyleDon({
-    SonGuncelleme: SON_GUNCELLEME,
-    Kpi: KPI,
-    AylikMaliyetler: { Yil: maliyetYili, Yillar: MALIYET_YILLARI, ...AYLIK_MALIYETLER[maliyetYili] },
-    KontrolOzeti: KONTROL_OZETI,
-    LokasyonPerformansi: LOKASYON_PERFORMANSI,
-    FiloVerimliligi: FILO_VERIMLILIGI,
-    EnvanterOzeti: ENVANTER_OZETI,
-    ArizaAnalizi: ARIZA_ANALIZI,
-    DurusAnalizi: DURUS_ANALIZI,
-    EnMaliyetliEkipmanlar: EN_MALIYETLI_EKIPMANLAR,
-    GrupMaliyetleri: GRUP_MALIYETLERI,
-    GrupKullanimPerformansi: GRUP_KULLANIM_PERFORMANSI,
-  });
+const yanitiDenetle = (yanit) => {
+  if (yanit?.status_code === 200 && !yanit.has_error) return yanit.data;
+  throw new Error(yanit?.status || "OmegaDashboard yaniti alinamadi");
 };
 
-/**
- * Donemsel Maliyet Analizi'nde yil degistirilince yalnizca o yilin aylik kirilimini getirir.
- * Istek: { LokasyonIds: number[], Yil: number }
- */
-export const aylikMaliyetleriGetir = ({ Yil }) => gecikmeyleDon({ Yil, Yillar: MALIYET_YILLARI, ...(AYLIK_MALIYETLER[Yil] || { YilToplami: 0, Aylar: [] }) });
+const uc = (ad) => (istek) => AxiosInstance.post(`OmegaDashboard/${ad}`, istek).then(yanitiDenetle);
+
+export const kpiKartlariGetir = uc("GetKpiCards");
+/** Istek: { yil, lokasyonIds } */
+export const aylikMaliyetleriGetir = uc("GetMonthlyCostAnalysis");
+export const kontrolOzetiGetir = uc("GetOperationalControlSummary");
+/** Panel istegine ek: { sortField, sortDir: "ASC" | "DESC" } */
+export const lokasyonPerformansiGetir = uc("GetLocationPerformance");
+export const lokasyonPerformansiExcelGetir = uc("GetLocationPerformanceExcel");
+export const filoVerimliligiGetir = uc("GetFleetEfficiency");
+export const envanterOzetiGetir = uc("GetInventorySummary");
+/** Panel istegine ek: { mod: "TIP" | "NEDEN" } */
+export const arizaAnaliziGetir = uc("GetFailureAnalysis");
+/** Panel istegine ek: { mod: "SURE" | "ADET" } */
+export const durusAnaliziGetir = uc("GetDowntimeAnalysis");
+/** Panel istegine ek: { topN, sortField, sortDir } */
+export const enMaliyetliEkipmanlarGetir = uc("GetTopCostEquipments");
+export const enMaliyetliEkipmanlarExcelGetir = uc("GetTopCostEquipmentsExcel");
+export const grupAnaliziGetir = uc("GetEquipmentGroupAnalysis");
 
 /**
- * Detay (drilldown) penceresinin bir seviyesini getirir. Her detay turu satirlarini ve toplamlarini hazir doner.
- * Istek: { Tur, LokasyonIds, BaslangicTarihi, BitisTarihi, KarsilastirmaBaslangic, KarsilastirmaBitis, ...seviye kapsami }
- * Seviye kapsami ture gore: LokasyonID, EkipmanID, GrupID, Kategori, GiderTuruID, DonemOverride { Baslangic, Bitis },
- * Kapsam (ariza/durus), Filtreler (kullanim analizi), KaynakTuru + KaynakID (kayit karti) vb.
- * Mock simdilik ust filtreyi (lokasyon/donem) dikkate almaz; panel verisiyle ayni demo donemini kullanir.
+ * Detay penceresinin bir seviyesi. Istek, tiklanan ogenin NextDrilldown nesnesi + { search, sortField, sortDir, page, pageSize }.
+ * Yanit ViewType'a gore dinamik tablo ("table") ya da kayit kartidir ("detail_card").
  */
-export const detayGetir = (istek) =>
-  new Promise((resolve, reject) => {
-    try {
-      const yanit = detayYanitiUret(istek);
-      setTimeout(() => resolve(yanit), 250);
-    } catch (hata) {
-      reject(hata);
-    }
+export const detayGetir = uc("GetDrilldown");
+/** Ayni istek; sayfalama uygulanmadan butun satirlar doner (CSV ve yazdirma icin). */
+export const detayExcelGetir = uc("GetDrilldownExcel");
+
+/** Lokasyon filtresinin secenekleri. */
+export const lokasyonlariGetir = () =>
+  AxiosInstance.get("GetLokasyonList").then((yanit) => {
+    const liste = Array.isArray(yanit?.data) ? yanit.data : yanit;
+    return (Array.isArray(liste) ? liste : []).map((item) => ({ LokasyonID: item.TB_LOKASYON_ID, LokasyonAdi: item.LOK_TANIM ?? "" }));
   });
