@@ -12,6 +12,9 @@ import { useDetay } from "./detay/DetayYoneticisi";
 /** Yanit alani (PascalCase) -> sortField (camelCase). */
 const siralamaAlani = (alan) => alan.charAt(0).toLowerCase() + alan.slice(1);
 
+/** Toplam giderin onceki doneme gore degisimi; onceki donemde veri yoksa null ("—" yazilir). */
+const donemDegisimi = (satir) => (satir.KarsilastirmaYapilabilir ? satir.DonemDegisimYuzde : null);
+
 const DEGISIM_TONLARI = {
   artis: "bg-(--yp-uyari-soft) text-(--yp-uyari-on)",
   azalis: "bg-(--yp-basari-soft) text-(--yp-basari)",
@@ -20,7 +23,7 @@ const DEGISIM_TONLARI = {
 
 /**
  * Lokasyon bazinda finansal gider ve operasyonel kullanim tablosu. Siralama istekle sunucuda yapilir; CSV ayni istekle Excel
- * ucundan alinir. "Donem Degisimi" kolonu icin API henuz alan donmuyor (DegisimYuzde gelirse gosterilir).
+ * ucundan alinir.
  */
 export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaSifirla }) {
   const { t, i18n } = useTranslation();
@@ -64,7 +67,7 @@ export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaS
       satir.LokasyonAdi,
       ...kolonlar.map((kolon) => kolon.bicim(satir[kolon.alan])),
       yuzde(satir.KullanimOrani, dil),
-      degisimYonu(satir.DegisimYuzde) ? isaretliYuzde(satir.DegisimYuzde, dil) : "—",
+      degisimYonu(donemDegisimi(satir)) ? isaretliYuzde(donemDegisimi(satir), dil) : "—",
     ]),
   });
   const aktarim = () => tabloyaCevir(veri.Rows);
@@ -106,7 +109,8 @@ export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaS
           </thead>
           <tbody className="divide-y divide-(--yp-cizgi)/70">
             {veri.Rows.map((satir, sira) => {
-              const yon = degisimYonu(satir.DegisimYuzde);
+              const degisim = donemDegisimi(satir);
+              const yon = degisimYonu(degisim);
               return (
                 <tr key={`lokasyon-${sira}`} className="hover:bg-(--yp-yuzey)">
                   <td className="sticky left-0 z-10 bg-white py-2.5 pr-3">
@@ -136,9 +140,7 @@ export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaS
                   </td>
                   <td className="py-2.5 pl-2 text-right tabular-nums">
                     {yon ? (
-                      <span className={`inline-flex items-center rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${DEGISIM_TONLARI[yon]}`}>
-                        {isaretliYuzde(satir.DegisimYuzde, dil)}
-                      </span>
+                      <span className={`inline-flex items-center rounded-sm px-1.5 py-0.5 text-[11px] font-medium ${DEGISIM_TONLARI[yon]}`}>{isaretliYuzde(degisim, dil)}</span>
                     ) : (
                       "—"
                     )}
