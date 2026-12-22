@@ -5,14 +5,18 @@ import dayjs from "dayjs";
 import { Button, Result, Spin } from "antd";
 import { useTranslation } from "react-i18next";
 import { usePanelBaglami } from "../../panelBaglami";
+import PanelBilgisi from "../PanelBilgisi";
 import DetayBasligi from "./DetayBasligi";
 import DetayTablosu from "./DetayTablosu";
 import KayitKarti from "./KayitKarti";
 import KayitModali, { kayitAcilabilirMi } from "./KayitModali";
+import KullanimFiltreleri from "./KullanimFiltreleri";
 import { OzetKartlari } from "./detayOrtak";
 import useDetayAktarimi from "./useDetayAktarimi";
 import useDetayBicim from "./useDetayBicim";
 import useDetayVerisi from "./useDetayVerisi";
+
+const KULLANIM_ANALIZI = "EKIPMAN_KULLANIM_ANALIZI";
 
 const gunu = (tarih) => String(tarih ?? "").slice(0, 10);
 
@@ -36,6 +40,7 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
   const { t, i18n } = useTranslation();
   const { ozetMetni } = useDetayBicim();
   const [genis, setGenis] = useState(false);
+  const [bilgi, setBilgi] = useState(null);
   const [acikKayit, setAcikKayit] = useState(null);
   const ust = yigin[yigin.length - 1];
   const { eylem } = ust;
@@ -45,8 +50,8 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
   const altBaslik = eylem.Subtitle || veri?.Subtitle || "";
   const aktarim = useDetayAktarimi({ seviye: ust, veri, baslik, altBaslik, lokasyonMetni, donemMetni });
 
-  // Uzerinde kayit ekrani acikken Esc onu kapatir, detay penceresini kapatmaz.
-  const ustteAcik = Boolean(acikKayit);
+  // Uzerinde bilgi penceresi ya da kayit ekrani acikken Esc onlari kapatir, detay penceresini kapatmaz.
+  const ustteAcik = Boolean(bilgi || acikKayit);
   useEffect(() => {
     const tusaBasildi = (olay) => olay.key === "Escape" && !ustteAcik && onKapat();
     window.addEventListener("keydown", tusaBasildi);
@@ -54,18 +59,28 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
   }, [onKapat, ustteAcik]);
 
   const arayuzDegisti = (arayuz) => onSeviyeyiGuncelle(ust.id, { arayuz });
+  const filtreDegisti = (filtreler) => onSeviyeyiGuncelle(ust.id, { filtreler, arayuz: { sayfa: 1 } });
   const kaydiKapat = useCallback(() => setAcikKayit(null), []);
   const kayitAc = (kayit) => kayitAcilabilirMi(kayit.tur) && setAcikKayit(kayit);
 
-  const tablo = () => (
-    <div className="flex h-full min-h-0 flex-col gap-3">
-      {veri.InfoBanner && <p className="text-xs text-(--yp-soluk)">{veri.InfoBanner}</p>}
-      {veri.SummaryCards?.length > 0 && <OzetKartlari kartlar={veri.SummaryCards.map((kart) => [kart.Label, ozetMetni(kart)])} />}
-      <div className="min-h-0 flex-1">
-        <DetayTablosu veri={veri} arayuz={ust.arayuz} onArayuzDegisti={arayuzDegisti} onIlerle={onIlerle} onKayitAc={kayitAc} aktarim={aktarim} />
+  const tablo = () => {
+    const icerik = <DetayTablosu veri={veri} arayuz={ust.arayuz} onArayuzDegisti={arayuzDegisti} onIlerle={onIlerle} onKayitAc={kayitAc} aktarim={aktarim} />;
+    if (eylem.DrilldownType === KULLANIM_ANALIZI) {
+      return (
+        <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto sm:overflow-hidden">
+          <KullanimFiltreleri veri={veri} seviye={ust} lokasyonlar={lokasyonlar} onFiltreDegisti={filtreDegisti} onArayuzDegisti={arayuzDegisti} onBilgiAc={setBilgi} />
+          <div className="min-h-96 shrink-0 sm:min-h-0 sm:flex-1">{icerik}</div>
+        </div>
+      );
+    }
+    return (
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        {veri.InfoBanner && <p className="text-xs text-(--yp-soluk)">{veri.InfoBanner}</p>}
+        {veri.SummaryCards?.length > 0 && <OzetKartlari kartlar={veri.SummaryCards.map((kart) => [kart.Label, ozetMetni(kart)])} />}
+        <div className="min-h-0 flex-1">{icerik}</div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const govde = () => {
     if (hata) {
@@ -110,6 +125,7 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
             />
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-5">{govde()}</div>
           </div>
+          {bilgi && <PanelBilgisi acik baslik={bilgi.baslik} bilgiKodu={bilgi.kod} onKapat={() => setBilgi(null)} />}
         </div>,
         document.body
       )}
