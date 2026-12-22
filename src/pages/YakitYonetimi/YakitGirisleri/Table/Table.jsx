@@ -16,6 +16,7 @@ import EditDrawer1 from "../../../YardimMasasi/IsTalepleri/Update/EditDrawer";
 import Filters from "./filter/Filters";
 import YakitIslemleri from "./YakitIslemleri/YakitIslemleri";
 import YakitIslemleriExcelButonu from "./YakitIslemleriExcelButonu";
+import LokasyonHucresi from "./LokasyonHucresi";
 import useDebounce from "../../../../hooks/useDebounce";
 import { useFormContext } from "react-hook-form";
 import { useLocation } from "react-router-dom";
@@ -314,18 +315,7 @@ const MainTable = () => {
       key: "Lokasyon",
       width: 200,
       visible: true,
-      render: (value) => (
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontWeight: "500" }}>
-            {value?.Adi || "-"}
-          </span>
-          {value?.Yol && (
-            <span style={{ fontSize: "12px", color: "#8c8c8c" }}>
-              {value.Yol}
-            </span>
-          )}
-        </div>
-      ),
+      render: (value) => <LokasyonHucresi lokasyon={value} />,
       sorter: (a, b) => {
         const adiA = a.Lokasyon?.Adi || "";
         const adiB = b.Lokasyon?.Adi || "";
