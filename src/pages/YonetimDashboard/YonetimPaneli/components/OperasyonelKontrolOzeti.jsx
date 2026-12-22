@@ -43,7 +43,6 @@ export default function OperasyonelKontrolOzeti({ kontroller }) {
       altBaslik={t("yonetimPaneli.kontrol.altBaslik", { adet: kontroller.length })}
       bilgiKodu="kontrolOzeti"
       aktarim={aktarim}
-      sinif="h-full"
       govdeSinifi="flex-1 px-5 py-4"
     >
       <ul className="m-0 list-none divide-y divide-(--yp-cizgi)/70 p-0">

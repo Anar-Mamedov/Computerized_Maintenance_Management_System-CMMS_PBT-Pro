@@ -21,7 +21,7 @@ export default function PanelIskeleti({ durum, baslik, altBaslik, children }) {
   }
 
   return (
-    <section className="yp-kart flex h-full flex-col">
+    <section className="yp-kart flex h-full flex-col overflow-y-auto">
       {baslik && <PanelBasligi baslik={baslik} altBaslik={altBaslik} />}
       <div className="flex min-h-32 flex-1 flex-col items-center justify-center gap-3 p-5 text-xs text-(--yp-soluk)">
         {hata ? (

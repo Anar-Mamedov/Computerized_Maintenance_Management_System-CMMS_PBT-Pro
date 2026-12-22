@@ -43,7 +43,6 @@ export default function FiloVerimliligi({ veri }) {
       altBaslik={t("yonetimPaneli.filo.altBaslik")}
       bilgiKodu="filoVerimliligi"
       aktarim={aktarim}
-      sinif="h-full"
       govdeSinifi="flex flex-1 flex-col p-5"
     >
       <div className="flex flex-1 flex-col">

@@ -11,6 +11,7 @@ import "dayjs/locale/az";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import { isaretliYuzde, kisaTutar, tutar } from "../formatlayicilar";
 import { MALIYET_KATEGORILERI, RENKLER } from "../tema";
+import GrafikAlani from "./GrafikAlani";
 import Panel from "./Panel";
 import { useDetay } from "./detay/DetayYoneticisi";
 
@@ -145,10 +146,9 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
       bilgiKodu="donemselMaliyet"
       aktarim={aktarim}
       ekMenu={[tumVerilerMenusu, yilMenusu]}
-      sinif="h-full"
-      govdeSinifi="flex-1 px-5 py-4"
+      govdeSinifi="flex flex-1 flex-col px-5 py-4"
     >
-      <div className="space-y-3">
+      <div className="flex shrink-0 grow flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2" role="group" aria-label={t("yonetimPaneli.maliyet.kategoriler")}>
             {MALIYET_KATEGORILERI.map((kategori) => {
@@ -193,7 +193,7 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
             </span>
           </div>
         </div>
-        <div className="h-[280px] w-full">
+        <GrafikAlani yukseklik={280}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={grafikVerisi} margin={{ top: 12, right: 8, left: 0, bottom: 4 }} barCategoryGap="12%">
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={RENKLER.cizgi} />
@@ -224,7 +224,7 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
               ))}
             </BarChart>
           </ResponsiveContainer>
-        </div>
+        </GrafikAlani>
       </div>
     </Panel>
   );

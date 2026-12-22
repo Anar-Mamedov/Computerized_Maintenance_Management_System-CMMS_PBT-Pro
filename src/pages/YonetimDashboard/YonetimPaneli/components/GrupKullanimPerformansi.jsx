@@ -66,7 +66,7 @@ export default function GrupKullanimPerformansi({ veri }) {
     ].join("\n");
 
   return (
-    <Panel baslik={t("yonetimPaneli.grup.kullanimBaslik")} altBaslik={t("yonetimPaneli.grup.kullanimAltBaslik")} bilgiKodu="grupKullanim" aktarim={aktarim} sinif="h-full">
+    <Panel baslik={t("yonetimPaneli.grup.kullanimBaslik")} altBaslik={t("yonetimPaneli.grup.kullanimAltBaslik")} bilgiKodu="grupKullanim" aktarim={aktarim}>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[400px] text-xs">
           <thead>

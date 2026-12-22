@@ -58,10 +58,9 @@ export default function ArizaAnalizi({ veri, mod, onModDegisti }) {
       altBaslik={t("yonetimPaneli.ariza.altBaslik")}
       bilgiKodu="arizaAnalizi"
       aktarim={aktarim}
-      sinif="h-full min-w-0"
-      govdeSinifi="flex-1 px-4 py-3"
+      govdeSinifi="flex flex-1 flex-col px-4 py-3"
     >
-      <div className="space-y-2">
+      <div className="flex shrink-0 grow flex-col gap-2">
         <AnalizOzeti
           degerler={[
             { etiket: t("yonetimPaneli.ariza.toplamArizaSayisi"), deger: sayi(veri.ToplamArizaSayisi, dil), tikla: toplamDetayi },

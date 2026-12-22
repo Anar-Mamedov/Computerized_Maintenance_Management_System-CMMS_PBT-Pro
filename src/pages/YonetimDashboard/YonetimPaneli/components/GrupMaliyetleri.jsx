@@ -26,7 +26,7 @@ export default function GrupMaliyetleri({ veri }) {
   });
 
   return (
-    <Panel baslik={t("yonetimPaneli.grup.maliyetBaslik")} altBaslik={t("yonetimPaneli.grup.maliyetAltBaslik")} bilgiKodu="grupMaliyetleri" aktarim={aktarim} sinif="h-full">
+    <Panel baslik={t("yonetimPaneli.grup.maliyetBaslik")} altBaslik={t("yonetimPaneli.grup.maliyetAltBaslik")} bilgiKodu="grupMaliyetleri" aktarim={aktarim}>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[440px] text-xs">
           <thead>

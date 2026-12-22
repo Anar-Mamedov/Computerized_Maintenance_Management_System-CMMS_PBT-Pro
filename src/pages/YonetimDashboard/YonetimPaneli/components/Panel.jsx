@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { LuDownload, LuInfo, LuMaximize2, LuMoreVertical, LuPrinter } from "react-icons/lu";
 import dayjs from "dayjs";
 import { csvIndir, yazdir } from "../disaAktarim";
+import { ICERIK_BOYUTU, KartBoyutuBaglami, useKartBoyutu } from "../kartBoyutuBaglami";
 import { usePanelBaglami } from "../panelBaglami";
 import PanelBasligi from "./PanelBasligi";
 import PanelBilgisi from "./PanelBilgisi";
@@ -17,9 +18,10 @@ const MENU_IKONU = { size: 14, className: "text-(--yp-soluk)" };
  * `aktarim` CSV / yazdirma icin { basliklar, satirlar } donduren fonksiyondur. `csvAktarimi` verilirse CSV verisi ondan (Excel
  * ucundan, Promise ile) alinir.
  */
-export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, csvAktarimi, ekMenu = [], sinif = "", govdeSinifi = "p-5 flex-1", children }) {
+export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, csvAktarimi, ekMenu = [], govdeSinifi = "p-5 flex-1", children }) {
   const { t } = useTranslation();
   const { lokasyonEtiketi, donemEtiketi } = usePanelBaglami();
+  const { yukseklikVar } = useKartBoyutu();
   const [tamEkran, setTamEkran] = useState(false);
   const [bilgiAcik, setBilgiAcik] = useState(false);
   const raporBilgileri = [
@@ -64,7 +66,7 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, c
 
   return (
     <>
-      <section className={`yp-kart flex flex-col ${sinif}`}>
+      <section className="yp-kart flex h-full min-w-0 flex-col">
         <PanelBasligi baslik={baslik} altBaslik={altBaslik}>
           {ekAlan}
           <Dropdown menu={{ items: menuOgeleri }} trigger={["click"]} placement="bottomRight" rootClassName="yp-acilir yp-tokenlar">
@@ -77,7 +79,7 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, c
             </button>
           </Dropdown>
         </PanelBasligi>
-        <div className={govdeSinifi}>{children}</div>
+        <div className={`${govdeSinifi} ${yukseklikVar ? "min-h-0 overflow-y-auto" : ""}`}>{children}</div>
       </section>
 
       <Modal open={tamEkran} onCancel={() => setTamEkran(false)} footer={null} width="min(1400px, 95vw)" centered title={baslik} destroyOnClose>
@@ -89,7 +91,7 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, c
               </p>
             ))}
           </div>
-          {children}
+          <KartBoyutuBaglami.Provider value={ICERIK_BOYUTU}>{children}</KartBoyutuBaglami.Provider>
         </div>
       </Modal>
 
@@ -106,7 +108,6 @@ Panel.propTypes = {
   aktarim: PropTypes.func,
   csvAktarimi: PropTypes.func,
   ekMenu: PropTypes.array,
-  sinif: PropTypes.string,
   govdeSinifi: PropTypes.string,
   children: PropTypes.node,
 };

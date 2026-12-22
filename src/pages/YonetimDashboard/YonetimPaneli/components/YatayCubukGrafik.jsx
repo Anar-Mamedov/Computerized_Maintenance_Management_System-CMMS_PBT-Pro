@@ -4,6 +4,9 @@ import { useTranslation } from "react-i18next";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { sayi } from "../formatlayicilar";
 import { RENKLER } from "../tema";
+import GrafikAlani from "./GrafikAlani";
+
+const YUKSEKLIK = 160;
 
 function Ipucu({ active, payload, ipucuSatirlari }) {
   const satir = payload?.[0]?.payload;
@@ -31,14 +34,14 @@ export default function YatayCubukGrafik({ veri, renk, ipucuSatirlari, onCubukTi
 
   if (!veri.length) {
     return (
-      <div className="flex w-full items-center justify-center text-xs text-(--yp-soluk)" style={{ height: 160 }}>
-        {t("yonetimPaneli.filtredeKayitYok")}
-      </div>
+      <GrafikAlani yukseklik={YUKSEKLIK}>
+        <div className="flex h-full items-center justify-center text-xs text-(--yp-soluk)">{t("yonetimPaneli.filtredeKayitYok")}</div>
+      </GrafikAlani>
     );
   }
 
   return (
-    <div className="w-full" style={{ height: 160 }}>
+    <GrafikAlani yukseklik={YUKSEKLIK}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart layout="vertical" data={veri} margin={{ top: 4, right: 22, left: 0, bottom: 0 }}>
           <CartesianGrid stroke={RENKLER.cizgi} horizontal={false} />
@@ -55,7 +58,7 @@ export default function YatayCubukGrafik({ veri, renk, ipucuSatirlari, onCubukTi
           />
         </BarChart>
       </ResponsiveContainer>
-    </div>
+    </GrafikAlani>
   );
 }
 

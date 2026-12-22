@@ -38,14 +38,13 @@ export default function EnvanterOzeti({ veri }) {
       altBaslik={t("yonetimPaneli.envanter.altBaslik")}
       bilgiKodu="envanterOzeti"
       aktarim={aktarim}
-      sinif="h-full"
       govdeSinifi="flex flex-1 flex-col p-5"
     >
       <div className="mb-2 flex min-h-4 items-center justify-between gap-2 text-xs">
         <span className="font-semibold text-(--yp-on)">{t("yonetimPaneli.envanter.toplamEkipman")}</span>
         <span className="text-[11px] text-(--yp-soluk) tabular-nums">{t("yonetimPaneli.ekipmanDegeri", { deger: sayi(veri.ToplamEkipman, dil) })}</span>
       </div>
-      <div className="mb-3 flex h-3 w-full gap-0.5 overflow-hidden rounded-full bg-(--yp-muted)">
+      <div className="mb-3 flex h-3 w-full shrink-0 gap-0.5 overflow-hidden rounded-full bg-(--yp-muted)">
         {tipler.map((tip) => (
           <button
             key={tip.TipId}
