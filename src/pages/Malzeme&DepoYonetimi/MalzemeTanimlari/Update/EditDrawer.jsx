@@ -3,7 +3,7 @@ import enUS from "antd/es/locale/en_US";
 import ruRU from "antd/es/locale/ru_RU";
 import azAZ from "antd/es/locale/az_AZ";
 import { PlusOutlined, QrcodeOutlined } from "@ant-design/icons";
-import { Button, Drawer, Space, ConfigProvider, Modal, message, Spin } from "antd";
+import { Button, Space, ConfigProvider, Modal, message, Spin } from "antd";
 import React, { useEffect, useState, useTransition } from "react";
 import MainTabs from "./components/MainTabs/MainTabs";
 import { useForm, Controller, useFormContext, FormProvider } from "react-hook-form";
@@ -12,6 +12,7 @@ import AxiosInstance from "../../../../api/http.jsx";
 import Tablar from "./components/Tablar.jsx";
 import { t } from "i18next";
 import QRCodeGenerator from "../../../../utils/components/QRCodeGenerator";
+import BoyutlandirilabilirDrawer from "../../../../utils/components/BoyutlandirilabilirDrawer";
 
 // Add locale mapping
 const localeMap = {
@@ -391,7 +392,15 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
   return (
     <FormProvider {...methods}>
       <ConfigProvider locale={currentLocale}>
-        <Drawer title={t("malzemeGuncelleme")} placement="right" width="1330px" onClose={onClose} open={drawerVisible} extra={extraButton}>
+        <BoyutlandirilabilirDrawer
+          genislikAnahtari="malzemeGuncelle"
+          title={t("malzemeGuncelleme")}
+          placement="right"
+          width="1330px"
+          onClose={onClose}
+          open={drawerVisible}
+          extra={extraButton}
+        >
           {loading ? (
             <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }}>
               <Spin size="large" />
@@ -404,7 +413,7 @@ export default function EditDrawer({ selectedRow, onDrawerClose, drawerVisible, 
               </div>
             </form>
           )}
-        </Drawer>
+        </BoyutlandirilabilirDrawer>
 
         <QRCodeGenerator
           visible={qrModalOpen}
