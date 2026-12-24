@@ -37,7 +37,7 @@ export const grupAnaliziGetir = uc("GetEquipmentGroupAnalysis");
  * Yanit ViewType'a gore dinamik tablo ("table") ya da kayit kartidir ("detail_card").
  */
 export const detayGetir = uc("GetDrilldown");
-/** Ayni istek; sayfalama uygulanmadan butun satirlar doner (CSV ve yazdirma icin). */
+/** Ayni istek; sayfalama uygulanmadan butun satirlar doner (Excel ve yazdirma icin). */
 export const detayExcelGetir = uc("GetDrilldownExcel");
 
 /** Lokasyon filtresinin secenekleri. */

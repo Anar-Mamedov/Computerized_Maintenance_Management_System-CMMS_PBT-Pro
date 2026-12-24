@@ -2105,7 +2105,7 @@
   "yonetimPaneli.detay.geri": "Назад",
   "yonetimPaneli.detay.tablodaAra": "Поиск в таблице...",
   "yonetimPaneli.detay.listedeAra": "Поиск в списке",
-  "yonetimPaneli.detay.csvIndir": "Скачать CSV",
+  "yonetimPaneli.detay.excelIndir": "Скачать Excel",
   "yonetimPaneli.detay.toplamKayitOn": "Всего ",
   "yonetimPaneli.detay.toplamKayitSon": " записей",
   "yonetimPaneli.detay.kayitYok": "Записи, соответствующие критериям поиска или фильтра, не найдены.",

@@ -8,7 +8,7 @@ import useDetayBicim from "./useDetayBicim";
 const MARKA_IKON = "bg-(--yp-marka-soft) text-(--yp-marka)";
 const KRITIK_IKON = "bg-(--yp-kritik-soft) text-(--yp-kritik)";
 
-/** Kart turu -> ikon ve ust etiket (`yonetimPaneli.detay.kart.<etiket>`); `aktarim` varsa CSV / Yazdir dugmeleri gosterilir. */
+/** Kart turu -> ikon ve ust etiket (`yonetimPaneli.detay.kart.<etiket>`); `aktarim` varsa Excel / Yazdir dugmeleri gosterilir. */
 const KART_TURLERI = {
   EKIPMAN_KARTI: { ikon: LuTruck, ikonSinifi: "bg-(--yp-lacivert) text-(--yp-lacivert-on)", etiket: "ekipmanKarti" },
   YAKIT_FISI_KARTI: { ikon: LuFuel, ikonSinifi: MARKA_IKON, etiket: "yakitFisi" },

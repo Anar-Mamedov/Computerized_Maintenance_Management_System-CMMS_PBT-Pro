@@ -2191,7 +2191,7 @@
   "yonetimPaneli.detay.geri": "Back",
   "yonetimPaneli.detay.tablodaAra": "Search in table...",
   "yonetimPaneli.detay.listedeAra": "Search detail list",
-  "yonetimPaneli.detay.csvIndir": "Download CSV",
+  "yonetimPaneli.detay.excelIndir": "Download Excel",
   "yonetimPaneli.detay.toplamKayitOn": "Total ",
   "yonetimPaneli.detay.toplamKayitSon": " records",
   "yonetimPaneli.detay.kayitYok": "No records match the search or filter criteria.",

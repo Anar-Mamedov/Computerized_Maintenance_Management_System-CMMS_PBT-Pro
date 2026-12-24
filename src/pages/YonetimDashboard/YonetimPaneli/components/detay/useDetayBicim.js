@@ -3,6 +3,7 @@ import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import useParaBirimi from "../../../../../hooks/useParaBirimi";
 import { paraBirimiEkle } from "../../../../../utils/paraBirimi";
+import { sayiHucresi, tarihHucresi, yuzdeHucresi } from "../../excelHucreleri";
 import { sabitOndalik, sayi, tutar, yuzde } from "../../formatlayicilar";
 
 const BOS = "—";
@@ -34,6 +35,19 @@ export default function useDetayBicim() {
       return bicimler[tip] && Number.isFinite(Number(deger)) ? bicimler[tip](deger) : String(deger);
     };
 
+    const excelBicimleri = {
+      number: (deger) => sayiHucresi(deger, 2),
+      percent: yuzdeHucresi,
+      currency: (deger) => sayiHucresi(deger, 2, paraBirimi),
+    };
+
+    /** Ayni degerin Excel karsiligi: sayi ve tarihler Excel hucresi, digerleri metin; bos degerde hucre bos kalir (null). */
+    const excelHucresi = (deger, tip) => {
+      if (deger === null || deger === undefined || deger === "") return null;
+      if (ISO_TARIH.test(deger)) return tarihHucresi(deger);
+      return excelBicimleri[tip] && Number.isFinite(Number(deger)) ? excelBicimleri[tip](deger) : String(deger);
+    };
+
     /** Ozet karti: { Label, Value, Unit, IsCurrency }. */
     const ozetMetni = ({ Value, Unit, IsCurrency }) => {
       if (IsCurrency) return degerMetni(Value, "currency");
@@ -42,6 +56,6 @@ export default function useDetayBicim() {
       return Unit && metin !== BOS ? `${metin} ${Unit}` : metin;
     };
 
-    return { degerMetni, ozetMetni };
+    return { degerMetni, excelHucresi, ozetMetni };
   }, [dil, paraBirimi]);
 }

@@ -25,16 +25,16 @@ CerceveliDugme.propTypes = {
   disabled: PropTypes.bool,
 };
 
-export const aktarimSekli = PropTypes.shape({ csv: PropTypes.func.isRequired, yazdir: PropTypes.func.isRequired, aktariliyor: PropTypes.bool.isRequired });
+export const aktarimSekli = PropTypes.shape({ excel: PropTypes.func.isRequired, yazdir: PropTypes.func.isRequired, aktariliyor: PropTypes.bool.isRequired });
 
-/** CSV Indir ve Yazdir dugmeleri. */
+/** Excel Indir ve Yazdir dugmeleri. */
 export function AktarimDugmeleri({ aktarim }) {
   const { t } = useTranslation();
   return (
     <div className="flex items-center gap-1.5">
-      <CerceveliDugme onClick={aktarim.csv} disabled={aktarim.aktariliyor}>
+      <CerceveliDugme onClick={aktarim.excel} disabled={aktarim.aktariliyor}>
         <LuDownload size={14} />
-        <span>{t("yonetimPaneli.detay.csvIndir")}</span>
+        <span>{t("yonetimPaneli.detay.excelIndir")}</span>
       </CerceveliDugme>
       <CerceveliDugme onClick={aktarim.yazdir} disabled={aktarim.aktariliyor}>
         <LuPrinter size={14} />

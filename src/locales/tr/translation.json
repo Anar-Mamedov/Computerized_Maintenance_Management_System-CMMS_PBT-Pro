@@ -2791,7 +2791,7 @@
   "yonetimPaneli.detay.geri": "Geri",
   "yonetimPaneli.detay.tablodaAra": "Tabloda ara...",
   "yonetimPaneli.detay.listedeAra": "Detay listesinde ara",
-  "yonetimPaneli.detay.csvIndir": "CSV İndir",
+  "yonetimPaneli.detay.excelIndir": "Excel İndir",
   "yonetimPaneli.detay.toplamKayitOn": "Toplam ",
   "yonetimPaneli.detay.toplamKayitSon": " kayıt",
   "yonetimPaneli.detay.kayitYok": "Arama veya filtre kriterlerine uygun kayıt bulunamadı.",
