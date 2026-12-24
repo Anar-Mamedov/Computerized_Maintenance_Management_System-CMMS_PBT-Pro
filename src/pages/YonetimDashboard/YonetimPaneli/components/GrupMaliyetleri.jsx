@@ -17,11 +17,11 @@ export default function GrupMaliyetleri({ veri }) {
   const para = (deger) => tutar(deger, dil, paraBirimi);
   const { detayAc } = useDetay();
 
-  const aktarim = () => ({
+  const aktarim = (bicim) => ({
     basliklar: [t("yonetimPaneli.grup.ekipmanGrubu"), t("yonetimPaneli.grup.ekipmanSayisi"), t("yonetimPaneli.grup.toplamGider"), t("yonetimPaneli.grup.pay")],
     satirlar: [
-      ...MaliyetGruplari.map((satir) => [satir.GrupAdi, sayi(satir.EkipmanSayisi, dil), para(satir.ToplamGider), yuzde(satir.PayYuzde, dil)]),
-      [t("yonetimPaneli.toplam"), sayi(MaliyetToplamEkipman, dil), para(MaliyetGenelToplam), yuzde(toplamPay, dil)],
+      ...MaliyetGruplari.map((satir) => [satir.GrupAdi, bicim.sayi(satir.EkipmanSayisi), bicim.tutar(satir.ToplamGider), bicim.yuzde(satir.PayYuzde)]),
+      [t("yonetimPaneli.toplam"), bicim.sayi(MaliyetToplamEkipman), bicim.tutar(MaliyetGenelToplam), bicim.yuzde(toplamPay)],
     ],
   });
 

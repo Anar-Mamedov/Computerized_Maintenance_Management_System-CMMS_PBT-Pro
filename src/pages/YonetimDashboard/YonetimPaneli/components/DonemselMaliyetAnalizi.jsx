@@ -116,9 +116,9 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
     [veri.Aylar, dil]
   );
 
-  const aktarim = () => ({
+  const aktarim = (bicim) => ({
     basliklar: [t("yonetimPaneli.maliyet.ay"), ...MALIYET_KATEGORILERI.map((kategori) => t(kategori.etiket)), t("yonetimPaneli.toplam")],
-    satirlar: grafikVerisi.map((ay) => [ay.etiket, ...TUM_ALANLAR.map((alan) => tutar(ay[alan] || 0, dil, paraBirimi)), tutar(ay.Toplam, dil, paraBirimi)]),
+    satirlar: grafikVerisi.map((ay) => [ay.etiket, ...TUM_ALANLAR.map((alan) => bicim.tutar(ay[alan])), bicim.tutar(ay.Toplam)]),
   });
 
   const yilMenusu = {

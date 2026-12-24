@@ -36,8 +36,8 @@ export default function GrupKullanimPerformansi({ veri }) {
   const saat = (deger) => t("yonetimPaneli.saatDegeri", { deger: sayi(deger, dil) });
   const { detayAc } = useDetay();
   const topla = (alan) => KullanimGruplari.reduce((toplam, satir) => toplam + (satir[alan] ?? 0), 0);
-  const toplamEkipman = sayi(topla("EkipmanSayisi"), dil);
-  const toplamSaat = saat(topla("ToplamCalismaSaat"));
+  const toplamEkipman = topla("EkipmanSayisi");
+  const toplamSaat = topla("ToplamCalismaSaat");
   const basliklar = [
     t("yonetimPaneli.grup.ekipmanGrubu"),
     t("yonetimPaneli.grup.ekipmanSayisi"),
@@ -45,16 +45,16 @@ export default function GrupKullanimPerformansi({ veri }) {
     t("yonetimPaneli.grup.kullanimOrani"),
   ];
 
-  const aktarim = () => ({
+  const aktarim = (bicim) => ({
     basliklar,
     satirlar: [
       ...KullanimGruplari.map((satir) => [
         satir.GrupAdi,
-        sayi(satir.EkipmanSayisi, dil),
-        saat(satir.ToplamCalismaSaat),
-        satir.KullanimOraniYuzde === null ? "—" : yuzde(satir.KullanimOraniYuzde, dil),
+        bicim.sayi(satir.EkipmanSayisi),
+        bicim.saat(satir.ToplamCalismaSaat),
+        satir.KullanimOraniYuzde === null ? bicim.bos : bicim.yuzde(satir.KullanimOraniYuzde),
       ]),
-      [t("yonetimPaneli.genelToplam"), toplamEkipman, toplamSaat, "—"],
+      [t("yonetimPaneli.genelToplam"), bicim.sayi(toplamEkipman), bicim.saat(toplamSaat), bicim.bos],
     ],
   });
 
@@ -127,8 +127,8 @@ export default function GrupKullanimPerformansi({ veri }) {
           <tfoot>
             <tr className="border-t-2 border-(--yp-cizgi) bg-(--yp-yuzey)/60 text-xs font-bold text-(--yp-on)">
               <td className="py-2.5 pr-2">{t("yonetimPaneli.genelToplam")}</td>
-              <td className="py-2.5 pl-2 text-right tabular-nums">{toplamEkipman}</td>
-              <td className="py-2.5 pl-2 text-right tabular-nums">{toplamSaat}</td>
+              <td className="py-2.5 pl-2 text-right tabular-nums">{sayi(toplamEkipman, dil)}</td>
+              <td className="py-2.5 pl-2 text-right tabular-nums">{saat(toplamSaat)}</td>
               <td className="py-2.5 pl-2 text-right tabular-nums">—</td>
             </tr>
           </tfoot>

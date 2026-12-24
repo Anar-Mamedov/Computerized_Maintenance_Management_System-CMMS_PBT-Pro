@@ -2,8 +2,8 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { LuChevronRight, LuRotateCcw } from "react-icons/lu";
-import useParaBirimi from "../../../../hooks/useParaBirimi";
-import { degisimYonu, isaretliYuzde, sayi, tutar, yuzde } from "../formatlayicilar";
+import { degisimYonu, isaretliYuzde, sayi, yuzde } from "../formatlayicilar";
+import useHucreBicimleri from "../useHucreBicimleri";
 import { lokasyonPerformansiExcelGetir } from "../yonetimPaneliServisi";
 import Panel from "./Panel";
 import SiraliBaslik from "./SiraliBaslik";
@@ -22,41 +22,40 @@ const DEGISIM_TONLARI = {
 };
 
 /**
- * Lokasyon bazinda finansal gider ve operasyonel kullanim tablosu. Siralama istekle sunucuda yapilir; CSV ayni istekle Excel
+ * Lokasyon bazinda finansal gider ve operasyonel kullanim tablosu. Siralama istekle sunucuda yapilir; indirilen dosya ayni istekle Excel
  * ucundan alinir.
  */
 export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaSifirla }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
-  const paraBirimi = useParaBirimi();
-  const para = (deger) => tutar(deger, dil, paraBirimi);
-  const saat = (deger) => t("yonetimPaneli.saatDegeri", { deger: sayi(deger, dil) });
+  const { metin } = useHucreBicimleri();
   const { detayAc } = useDetay();
 
+  // `tur`: degerin useHucreBicimleri'ndeki bicimi.
   const kolonlar = [
-    { alan: "EkipmanSayisi", toplam: "ToplamEkipman", detay: "EkipmanDrilldown", etiket: t("yonetimPaneli.lokasyon.ekipman"), bicim: (d) => sayi(d, dil), sinif: "font-medium" },
-    { alan: "CalismaSuresi", toplam: "ToplamCalismaSuresi", detay: "CalismaDrilldown", etiket: t("yonetimPaneli.lokasyon.calismaSuresi"), bicim: saat, sinif: "whitespace-nowrap" },
-    { alan: "YakitGideri", toplam: "ToplamYakitGideri", detay: "YakitDrilldown", etiket: t("yonetimPaneli.lokasyon.yakitGideri"), bicim: para, sinif: "whitespace-nowrap" },
+    { alan: "EkipmanSayisi", toplam: "ToplamEkipman", detay: "EkipmanDrilldown", etiket: t("yonetimPaneli.lokasyon.ekipman"), tur: "sayi", sinif: "font-medium" },
+    { alan: "CalismaSuresi", toplam: "ToplamCalismaSuresi", detay: "CalismaDrilldown", etiket: t("yonetimPaneli.lokasyon.calismaSuresi"), tur: "saat", sinif: "whitespace-nowrap" },
+    { alan: "YakitGideri", toplam: "ToplamYakitGideri", detay: "YakitDrilldown", etiket: t("yonetimPaneli.lokasyon.yakitGideri"), tur: "tutar", sinif: "whitespace-nowrap" },
     {
       alan: "BakimOnarimGideri",
       toplam: "ToplamBakimOnarimGideri",
       detay: "BakimDrilldown",
       etiket: t("yonetimPaneli.kategori.bakimOnarim"),
-      bicim: para,
+      tur: "tutar",
       sinif: "whitespace-nowrap",
     },
-    { alan: "MalzemeGideri", toplam: "ToplamMalzemeGideri", detay: "MalzemeDrilldown", etiket: t("yonetimPaneli.kategori.malzeme"), bicim: para, sinif: "whitespace-nowrap" },
+    { alan: "MalzemeGideri", toplam: "ToplamMalzemeGideri", detay: "MalzemeDrilldown", etiket: t("yonetimPaneli.kategori.malzeme"), tur: "tutar", sinif: "whitespace-nowrap" },
     {
       alan: "ToplamGider",
       toplam: "ToplamGider",
       detay: "ToplamGiderDrilldown",
       etiket: t("yonetimPaneli.lokasyon.toplamGider"),
-      bicim: para,
+      tur: "tutar",
       sinif: "font-bold whitespace-nowrap",
     },
   ];
 
-  const tabloyaCevir = (satirlar) => ({
+  const tabloyaCevir = (satirlar, bicim) => ({
     basliklar: [
       t("yonetimPaneli.lokasyon.lokasyon"),
       ...kolonlar.map((kolon) => kolon.etiket),
@@ -65,13 +64,13 @@ export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaS
     ],
     satirlar: satirlar.map((satir) => [
       satir.LokasyonAdi,
-      ...kolonlar.map((kolon) => kolon.bicim(satir[kolon.alan])),
-      yuzde(satir.KullanimOrani, dil),
-      degisimYonu(donemDegisimi(satir)) ? isaretliYuzde(donemDegisimi(satir), dil) : "—",
+      ...kolonlar.map((kolon) => bicim[kolon.tur](satir[kolon.alan])),
+      bicim.yuzde(satir.KullanimOrani),
+      degisimYonu(donemDegisimi(satir)) ? bicim.isaretliYuzde(donemDegisimi(satir)) : bicim.bos,
     ]),
   });
-  const aktarim = () => tabloyaCevir(veri.Rows);
-  const csvAktarimi = () => lokasyonPerformansiExcelGetir(istek).then((yanit) => tabloyaCevir(yanit.Rows));
+  const aktarim = (bicim) => tabloyaCevir(veri.Rows, bicim);
+  const excelAktarimi = (bicim) => lokasyonPerformansiExcelGetir(istek).then((yanit) => tabloyaCevir(yanit.Rows, bicim));
 
   const sifirlaMenusu = {
     key: "sifirla",
@@ -86,7 +85,7 @@ export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaS
       altBaslik={t("yonetimPaneli.lokasyon.altBaslik")}
       bilgiKodu="lokasyonPerformansi"
       aktarim={aktarim}
-      csvAktarimi={csvAktarimi}
+      excelAktarimi={excelAktarimi}
       ekMenu={[sifirlaMenusu]}
     >
       <div className="-mx-5 overflow-x-auto px-5">
@@ -126,7 +125,7 @@ export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaS
                   {kolonlar.map((kolon) => (
                     <td key={kolon.alan} className="px-2 py-2.5 text-right tabular-nums">
                       <button type="button" onClick={() => detayAc(satir[kolon.detay])} className={`yp-hucre px-1.5 py-0.5 text-(--yp-on) ${kolon.sinif}`}>
-                        {kolon.bicim(satir[kolon.alan])}
+                        {metin[kolon.tur](satir[kolon.alan])}
                       </button>
                     </td>
                   ))}
@@ -154,7 +153,7 @@ export default function LokasyonPerformansi({ veri, istek, onSirala, onSiralamaS
               <td className="sticky left-0 z-10 bg-(--yp-yuzey) py-2.5 pr-3">{t("yonetimPaneli.lokasyon.toplamSatiri", { adet: sayi(veri.ToplamLokasyon, dil) })}</td>
               {kolonlar.map((kolon) => (
                 <td key={kolon.alan} className="px-2 py-2.5 text-right whitespace-nowrap tabular-nums">
-                  {kolon.bicim(veri[kolon.toplam])}
+                  {metin[kolon.tur](veri[kolon.toplam])}
                 </td>
               ))}
               <td className="px-2 py-2.5 text-right font-normal text-(--yp-soluk)">—</td>

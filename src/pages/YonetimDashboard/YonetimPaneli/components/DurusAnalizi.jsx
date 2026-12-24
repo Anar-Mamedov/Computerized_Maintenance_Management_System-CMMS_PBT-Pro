@@ -31,13 +31,13 @@ export default function DurusAnalizi({ veri, mod, onModDegisti }) {
 
   const kolonlar = [
     { baslik: t("yonetimPaneli.durus.durusNedeni"), deger: (satir) => satir.etiket, tikla: satirDetayi },
-    { baslik: t("yonetimPaneli.adet"), deger: (satir) => sayi(satir.Adet, dil), tikla: satirDetayi },
-    { baslik: t("yonetimPaneli.durus.donemIciSure"), deger: (satir) => saat(satir.DonemIciSaat), tikla: satirDetayi },
-    { baslik: t("yonetimPaneli.kayitliMaliyet"), deger: (satir) => para(satir.KayitliMaliyet), tikla: satirDetayi },
-    { baslik: t("yonetimPaneli.durus.surePayi"), deger: (satir) => yuzde(satir.SurePayiYuzde, dil), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.adet"), deger: (satir, bicim) => bicim.sayi(satir.Adet), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.durus.donemIciSure"), deger: (satir, bicim) => bicim.saat(satir.DonemIciSaat, 2), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.kayitliMaliyet"), deger: (satir, bicim) => bicim.tutar(satir.KayitliMaliyet), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.durus.surePayi"), deger: (satir, bicim) => bicim.yuzde(satir.SurePayiYuzde), tikla: satirDetayi },
   ];
 
-  const aktarim = () => ({ basliklar: kolonlar.map((kolon) => kolon.baslik), satirlar: satirlar.map((satir) => kolonlar.map((kolon) => kolon.deger(satir))) });
+  const aktarim = (bicim) => ({ basliklar: kolonlar.map((kolon) => kolon.baslik), satirlar: satirlar.map((satir) => kolonlar.map((kolon) => kolon.deger(satir, bicim))) });
   const ipucuSatirlari = (satir) => [
     t("yonetimPaneli.analiz.kayitVeSure", { adet: sayi(satir.Adet, dil), sure: saat(satir.DonemIciSaat) }),
     `${para(satir.KayitliMaliyet)} · ${yuzde(satir.SurePayiYuzde, dil)}`,

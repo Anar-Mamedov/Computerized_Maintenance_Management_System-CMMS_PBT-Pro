@@ -32,9 +32,9 @@ export default function OperasyonelKontrolOzeti({ kontroller }) {
   const etiket = (kontrol) => (CEVIRI_ADLARI[kontrol.Key] ? t(`yonetimPaneli.kontrol.${CEVIRI_ADLARI[kontrol.Key]}`) : kontrol.Title);
   const esik = (kontrol) => (CEVIRI_ADLARI[kontrol.Key] ? t(`yonetimPaneli.kontrol.${CEVIRI_ADLARI[kontrol.Key]}Esik`, { esik: esikDegeri(kontrol) }) : kontrol.ThresholdText);
 
-  const aktarim = () => ({
+  const aktarim = (bicim) => ({
     basliklar: [t("yonetimPaneli.kontrol.kontrolBasligi"), t("yonetimPaneli.kontrol.esik"), t("yonetimPaneli.adet")],
-    satirlar: kontroller.map((kontrol) => [etiket(kontrol), esik(kontrol), sayi(kontrol.Count, i18n.language)]),
+    satirlar: kontroller.map((kontrol) => [etiket(kontrol), esik(kontrol), bicim.sayi(kontrol.Count)]),
   });
 
   return (

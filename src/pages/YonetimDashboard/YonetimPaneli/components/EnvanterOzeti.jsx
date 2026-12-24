@@ -27,9 +27,9 @@ export default function EnvanterOzeti({ veri }) {
   const { detayAc } = useDetay();
   const tipler = tipleriGrupla(veri.Tipler, t("yonetimPaneli.envanter.diger"));
 
-  const aktarim = () => ({
+  const aktarim = (bicim) => ({
     basliklar: [t("yonetimPaneli.envanter.ekipmanTipi"), t("yonetimPaneli.adet"), t("yonetimPaneli.pay")],
-    satirlar: tipler.map((tip) => [tip.baslik, sayi(tip.Adet, dil), yuzde(tip.PayYuzde, dil)]),
+    satirlar: tipler.map((tip) => [tip.baslik, bicim.sayi(tip.Adet), bicim.yuzde(tip.PayYuzde)]),
   });
 
   return (

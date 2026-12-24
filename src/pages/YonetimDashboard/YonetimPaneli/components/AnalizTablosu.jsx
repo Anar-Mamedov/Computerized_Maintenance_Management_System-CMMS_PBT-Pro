@@ -1,9 +1,12 @@
 import React from "react";
 import PropTypes from "prop-types";
+import useHucreBicimleri from "../useHucreBicimleri";
 import { ANALIZ_DUGMESI } from "./AnalizOzeti";
 
-/** Ariza ve durus analizlerinin alt tablosu; `kolonlar` { baslik, deger(satir), tikla(satir) } listesidir. */
+/** Ariza ve durus analizlerinin alt tablosu; `kolonlar` { baslik, deger(satir, bicim), tikla(satir) } listesidir. */
 export default function AnalizTablosu({ kolonlar, satirlar }) {
+  const { metin } = useHucreBicimleri();
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
@@ -23,10 +26,10 @@ export default function AnalizTablosu({ kolonlar, satirlar }) {
                 <td key={kolon.baslik} className="py-1 pr-3">
                   {kolon.tikla ? (
                     <button type="button" aria-label={`${kolon.baslik} — ${satir.etiket}`} onClick={() => kolon.tikla(satir)} className={ANALIZ_DUGMESI}>
-                      {kolon.deger(satir)}
+                      {kolon.deger(satir, metin)}
                     </button>
                   ) : (
-                    <span className="inline-flex min-h-7 items-center text-xs font-semibold text-(--yp-on)">{kolon.deger(satir)}</span>
+                    <span className="inline-flex min-h-7 items-center text-xs font-semibold text-(--yp-on)">{kolon.deger(satir, metin)}</span>
                   )}
                 </td>
               ))}

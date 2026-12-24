@@ -1935,7 +1935,7 @@
   "yonetimPaneli.karsilastirmaMetni.ozel": "Əvvəlki {{gun}} gün ({{baslangic}} - {{bitis}})",
   "yonetimPaneli.menu.panelMenusu": "{{panel}} panel menyusu",
   "yonetimPaneli.menu.tamEkran": "Tam ekranda göstər",
-  "yonetimPaneli.menu.csv": "CSV kimi yüklə",
+  "yonetimPaneli.menu.excel": "Excel kimi yüklə",
   "yonetimPaneli.menu.yazdir": "Çap et",
   "yonetimPaneli.menu.tumVerileriGor": "Bütün məlumatlara bax",
   "yonetimPaneli.menu.bilgi": "Məlumat",

@@ -27,13 +27,13 @@ export default function FiloVerimliligi({ veri }) {
   const saat = t("yonetimPaneli.saatDegeri", { deger: sayi(veri.ToplamCalismaSuresi, dil) });
   const atil = t("yonetimPaneli.ekipmanDegeri", { deger: sayi(veri.BostaAtilSayisi, dil) });
 
-  const aktarim = () => ({
+  const aktarim = (bicim) => ({
     basliklar: [t("yonetimPaneli.filo.durum"), t("yonetimPaneli.adet"), t("yonetimPaneli.pay")],
     satirlar: [
-      ...durumlar.map((durum) => [durum.baslik, sayi(durum.Adet, dil), yuzde(durum.PayYuzde, dil)]),
-      [t("yonetimPaneli.filo.kullanimOrani"), yuzde(veri.KullanimOrani, dil), ""],
-      [t("yonetimPaneli.filo.calismaSuresi"), saat, ""],
-      [t("yonetimPaneli.bostaAtil"), atil, ""],
+      ...durumlar.map((durum) => [durum.baslik, bicim.sayi(durum.Adet), bicim.yuzde(durum.PayYuzde)]),
+      [t("yonetimPaneli.filo.kullanimOrani"), bicim.yuzde(veri.KullanimOrani), ""],
+      [t("yonetimPaneli.filo.calismaSuresi"), bicim.saat(veri.ToplamCalismaSuresi), ""],
+      [t("yonetimPaneli.bostaAtil"), bicim.ekipman(veri.BostaAtilSayisi), ""],
     ],
   });
 

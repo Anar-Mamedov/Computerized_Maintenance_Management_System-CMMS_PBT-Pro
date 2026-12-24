@@ -1931,7 +1931,7 @@
   "yonetimPaneli.karsilastirmaMetni.ozel": "Предыдущие {{gun}} дн. ({{baslangic}} - {{bitis}})",
   "yonetimPaneli.menu.panelMenusu": "Меню панели «{{panel}}»",
   "yonetimPaneli.menu.tamEkran": "Во весь экран",
-  "yonetimPaneli.menu.csv": "Скачать CSV",
+  "yonetimPaneli.menu.excel": "Скачать Excel",
   "yonetimPaneli.menu.yazdir": "Печать",
   "yonetimPaneli.menu.tumVerileriGor": "Показать все данные",
   "yonetimPaneli.menu.bilgi": "Информация",

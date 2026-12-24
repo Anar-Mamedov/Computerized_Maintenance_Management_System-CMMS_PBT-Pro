@@ -2617,7 +2617,7 @@
   "yonetimPaneli.karsilastirmaMetni.ozel": "Önceki {{gun}} gün ({{baslangic}} - {{bitis}})",
   "yonetimPaneli.menu.panelMenusu": "{{panel}} panel menüsü",
   "yonetimPaneli.menu.tamEkran": "Tam Ekran Görüntüle",
-  "yonetimPaneli.menu.csv": "CSV Olarak İndir",
+  "yonetimPaneli.menu.excel": "Excel Olarak İndir",
   "yonetimPaneli.menu.yazdir": "Yazdır",
   "yonetimPaneli.menu.tumVerileriGor": "Tüm Verileri Gör",
   "yonetimPaneli.menu.bilgi": "Bilgi",

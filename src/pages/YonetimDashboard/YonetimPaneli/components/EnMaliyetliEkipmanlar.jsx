@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { LuChevronRight, LuColumns, LuListFilter, LuRotateCcw } from "react-icons/lu";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import useKolonAyarlari from "../../../../utils/components/KolonAyarlari/useKolonAyarlari";
-import { sabitOndalik, sayi, tutar } from "../formatlayicilar";
+import { sabitOndalik, sayi } from "../formatlayicilar";
+import useHucreBicimleri from "../useHucreBicimleri";
 import { enMaliyetliEkipmanlarExcelGetir } from "../yonetimPaneliServisi";
 import Panel from "./Panel";
 import SiraliBaslik from "./SiraliBaslik";
@@ -21,15 +22,15 @@ const ekipmanBilgisi = (satir) => [satir.MarkaModel, satir.GrupAdi].filter(Boole
 
 /**
  * En yuksek toplam maliyetli ekipmanlar; kod, ekipman ve toplam maliyet disindaki kolonlar gizlenebilir. Siralama istekle
- * sunucuda yapilir; CSV ayni istekle Excel ucundan alinir.
+ * sunucuda yapilir; indirilen dosya ayni istekle Excel ucundan alinir.
  */
 export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralamaSifirla }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
   const paraBirimi = useParaBirimi();
   const [kolonSeciciAcik, setKolonSeciciAcik] = useState(false);
-  const para = (deger) => tutar(deger, dil, paraBirimi);
   const birim = t("yonetimPaneli.ekipman.birimSaat", { paraBirimi });
+  const { metin } = useHucreBicimleri();
   const { detayAc } = useDetay();
 
   // Gizlenebilen kolonlar; gorunurluk tercihi global kolon ayarlari hook'uyla tarayicida saklanir.
@@ -48,34 +49,38 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
   const kolonAyarlari = useKolonAyarlari(kolonTanimlari, KOLON_AYARLARI_ANAHTARI);
   const gorunur = (key) => kolonAyarlari.kolonlar.find((kolon) => kolon.key === key)?.gorunur !== false;
 
+  // `tur`: degerin useHucreBicimleri'ndeki bicimi.
   const sayiKolonlari = [
     {
       key: "calisma",
       sortField: "calismaSaat",
       etiket: t("yonetimPaneli.ekipman.calisma"),
-      bicim: (satir) => t("yonetimPaneli.saatDegeri", { deger: sayi(satir.CalismaSaat, dil) }),
+      alan: "CalismaSaat",
+      tur: "saat",
       detay: "CalismaDrilldown",
     },
-    { key: "yakit", sortField: "yakitMaliyeti", etiket: t("yonetimPaneli.ekipman.yakitMaliyeti"), bicim: (satir) => para(satir.YakitMaliyeti), detay: "YakitDrilldown" },
+    { key: "yakit", sortField: "yakitMaliyeti", etiket: t("yonetimPaneli.ekipman.yakitMaliyeti"), alan: "YakitMaliyeti", tur: "tutar", detay: "YakitDrilldown" },
     {
       key: "bakimOnarim",
       sortField: "bakimOnarimMaliyeti",
       etiket: t("yonetimPaneli.kategori.bakimOnarim"),
-      bicim: (satir) => para(satir.BakimOnarimMaliyeti),
+      alan: "BakimOnarimMaliyeti",
+      tur: "tutar",
       detay: "BakimDrilldown",
     },
-    { key: "malzeme", sortField: "malzemeMaliyeti", etiket: t("yonetimPaneli.ekipman.malzemeMaliyeti"), bicim: (satir) => para(satir.MalzemeMaliyeti), detay: "MalzemeDrilldown" },
+    { key: "malzeme", sortField: "malzemeMaliyeti", etiket: t("yonetimPaneli.ekipman.malzemeMaliyeti"), alan: "MalzemeMaliyeti", tur: "tutar", detay: "MalzemeDrilldown" },
     {
       key: "lastik",
       sortField: "lastikMaliyeti",
       etiket: t("yonetimPaneli.ekipman.lastik"),
-      bicim: (satir) => para(satir.LastikMaliyeti),
+      alan: "LastikMaliyeti",
+      tur: "tutar",
       detay: "LastikDrilldown",
       altiCizili: true,
     },
   ].filter((kolon) => gorunur(kolon.key));
 
-  const tabloyaCevir = (kayitlar) => {
+  const tabloyaCevir = (kayitlar, bicim) => {
     const basliklar = [t("yonetimPaneli.ekipman.kod"), t("yonetimPaneli.ekipman.ekipmanAdi")];
     if (gorunur("lokasyon")) basliklar.push(t("yonetimPaneli.lokasyon.lokasyon"));
     basliklar.push(...sayiKolonlari.map((kolon) => kolon.etiket), t("yonetimPaneli.ekipman.toplamMaliyet"));
@@ -84,14 +89,14 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
       const bilgi = ekipmanBilgisi(satir);
       const hucreler = [satir.Kod, bilgi ? `${ekipmanAdi(satir)} (${bilgi})` : ekipmanAdi(satir)];
       if (gorunur("lokasyon")) hucreler.push(satir.LokasyonAdi);
-      hucreler.push(...sayiKolonlari.map((kolon) => kolon.bicim(satir)), para(satir.ToplamMaliyet));
-      if (gorunur("birimMaliyet")) hucreler.push(birimMaliyetVar(satir) ? `${sabitOndalik(satir.BirimMaliyetSaat, dil, 2)} ${birim}` : "—");
+      hucreler.push(...sayiKolonlari.map((kolon) => bicim[kolon.tur](satir[kolon.alan])), bicim.tutar(satir.ToplamMaliyet));
+      if (gorunur("birimMaliyet")) hucreler.push(birimMaliyetVar(satir) ? bicim.saatlikMaliyet(satir.BirimMaliyetSaat) : bicim.bos);
       return hucreler;
     });
     return { basliklar, satirlar };
   };
-  const aktarim = () => tabloyaCevir(veri.Rows);
-  const csvAktarimi = () => enMaliyetliEkipmanlarExcelGetir(istek).then((yanit) => tabloyaCevir(yanit.Rows));
+  const aktarim = (bicim) => tabloyaCevir(veri.Rows, bicim);
+  const excelAktarimi = (bicim) => enMaliyetliEkipmanlarExcelGetir(istek).then((yanit) => tabloyaCevir(yanit.Rows, bicim));
 
   const kolonSecici = (
     <div className="yp-tokenlar w-56 p-2">
@@ -138,7 +143,7 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
       altBaslik={t("yonetimPaneli.ekipman.altBaslik", { adet: veri.GosterilenSayi })}
       bilgiKodu="enMaliyetliEkipmanlar"
       aktarim={aktarim}
-      csvAktarimi={csvAktarimi}
+      excelAktarimi={excelAktarimi}
       ekMenu={ekMenu}
       ekAlan={sutunlarDugmesi}
     >
@@ -197,7 +202,7 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
                         title={t(`yonetimPaneli.ekipman.ipucu.${kolon.key}`, { kod: satir.Kod })}
                         className={`yp-hucre px-1.5 py-0.5 text-(--yp-on) ${kolon.altiCizili ? "underline-offset-4 hover:underline" : ""}`}
                       >
-                        {kolon.bicim(satir)}
+                        {metin[kolon.tur](satir[kolon.alan])}
                       </button>
                     </td>
                   ))}
@@ -208,7 +213,7 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
                       title={t("yonetimPaneli.ekipman.ipucu.toplam", { kod: satir.Kod })}
                       className="yp-hucre px-1.5 py-0.5 font-bold whitespace-nowrap text-(--yp-on)"
                     >
-                      {para(satir.ToplamMaliyet)}
+                      {metin.tutar(satir.ToplamMaliyet)}
                     </button>
                   </td>
                   {gorunur("birimMaliyet") && (

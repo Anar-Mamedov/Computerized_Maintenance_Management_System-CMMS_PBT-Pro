@@ -4,9 +4,10 @@ import { Dropdown, Modal, message } from "antd";
 import { useTranslation } from "react-i18next";
 import { LuDownload, LuInfo, LuMaximize2, LuMoreVertical, LuPrinter } from "react-icons/lu";
 import dayjs from "dayjs";
-import { csvIndir, yazdir } from "../disaAktarim";
+import { excelIndir, yazdir } from "../disaAktarim";
 import { ICERIK_BOYUTU, KartBoyutuBaglami, useKartBoyutu } from "../kartBoyutuBaglami";
 import { usePanelBaglami } from "../panelBaglami";
+import useHucreBicimleri from "../useHucreBicimleri";
 import PanelBasligi from "./PanelBasligi";
 import PanelBilgisi from "./PanelBilgisi";
 
@@ -14,14 +15,15 @@ const MENU_IKONU = { size: 14, className: "text-(--yp-soluk)" };
 
 /**
  * Paneldeki bolumlerin ortak karti: baslik, alt baslik, sagda istege bagli ek alan ve panel menusu.
- * Menu: Tam Ekran Goruntule, panele ozel islemler (`ekMenu`), `aktarim` verilirse CSV ve Yazdir, en altta Bilgi.
- * `aktarim` CSV / yazdirma icin { basliklar, satirlar } donduren fonksiyondur. `csvAktarimi` verilirse CSV verisi ondan (Excel
- * ucundan, Promise ile) alinir.
+ * Menu: Tam Ekran Goruntule, panele ozel islemler (`ekMenu`), `aktarim` verilirse Excel ve Yazdir, en altta Bilgi.
+ * `aktarim(bicim)` { basliklar, satirlar } dondurur; degerler `useHucreBicimleri`'nin verilen bicimiyle (Excel ya da metin) yazilir.
+ * `excelAktarimi` verilirse Excel verisi ondan (Excel ucundan, Promise ile) alinir.
  */
-export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, csvAktarimi, ekMenu = [], govdeSinifi = "p-5 flex-1", children }) {
+export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, excelAktarimi, ekMenu = [], govdeSinifi = "p-5 flex-1", children }) {
   const { t } = useTranslation();
   const { lokasyonEtiketi, donemEtiketi } = usePanelBaglami();
   const { yukseklikVar } = useKartBoyutu();
+  const { metin, excel } = useHucreBicimleri();
   const [tamEkran, setTamEkran] = useState(false);
   const [bilgiAcik, setBilgiAcik] = useState(false);
   const raporBilgileri = [
@@ -30,10 +32,10 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, c
     t("yonetimPaneli.rapor.raporTarihi", { deger: dayjs().format("L LT") }),
   ];
 
-  const csvOlarakIndir = async () => {
+  const excelOlarakIndir = async () => {
     try {
-      const { basliklar, satirlar } = await (csvAktarimi ?? aktarim)();
-      csvIndir(baslik, basliklar, satirlar);
+      const { basliklar, satirlar } = await (excelAktarimi ?? aktarim)(excel);
+      excelIndir(baslik, basliklar, satirlar);
     } catch (hata) {
       console.error("Rapor verisi alınamadı:", hata);
       message.error(t("yonetimPaneli.rapor.indirilemedi"));
@@ -41,7 +43,7 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, c
   };
 
   const yazdirAc = () => {
-    const { basliklar, satirlar } = aktarim();
+    const { basliklar, satirlar } = aktarim(metin);
     if (!yazdir(baslik, raporBilgileri, basliklar, satirlar)) message.error(t("yonetimPaneli.rapor.acilirPencereEngelli"));
   };
 
@@ -50,7 +52,7 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, c
     ...ekMenu,
     ...(aktarim
       ? [
-          { key: "csv", icon: <LuDownload {...MENU_IKONU} />, label: t("yonetimPaneli.menu.csv"), onClick: csvOlarakIndir },
+          { key: "excel", icon: <LuDownload {...MENU_IKONU} />, label: t("yonetimPaneli.menu.excel"), onClick: excelOlarakIndir },
           { key: "yazdir", icon: <LuPrinter {...MENU_IKONU} />, label: t("yonetimPaneli.menu.yazdir"), onClick: yazdirAc },
         ]
       : []),
@@ -106,7 +108,7 @@ Panel.propTypes = {
   ekAlan: PropTypes.node,
   bilgiKodu: PropTypes.string,
   aktarim: PropTypes.func,
-  csvAktarimi: PropTypes.func,
+  excelAktarimi: PropTypes.func,
   ekMenu: PropTypes.array,
   govdeSinifi: PropTypes.string,
   children: PropTypes.node,

@@ -2017,7 +2017,7 @@
   "yonetimPaneli.karsilastirmaMetni.ozel": "Previous {{gun}} days ({{baslangic}} - {{bitis}})",
   "yonetimPaneli.menu.panelMenusu": "{{panel}} panel menu",
   "yonetimPaneli.menu.tamEkran": "View Full Screen",
-  "yonetimPaneli.menu.csv": "Download as CSV",
+  "yonetimPaneli.menu.excel": "Download as Excel",
   "yonetimPaneli.menu.yazdir": "Print",
   "yonetimPaneli.menu.tumVerileriGor": "View All Data",
   "yonetimPaneli.menu.bilgi": "Info",

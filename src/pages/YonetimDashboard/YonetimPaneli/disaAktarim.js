@@ -1,11 +1,6 @@
-// Panel verisinin CSV, detay penceresinin Excel olarak indirilmesi ve ikisinin yazdirilmasi.
+// Panel ve detay penceresi verisinin Excel olarak indirilmesi ve yazdirilmasi.
 
 import * as XLSX from "xlsx";
-
-const csvHucresi = (deger) => {
-  const metin = deger === null || deger === undefined ? "" : String(deger);
-  return /[";\n]/.test(metin) ? `"${metin.replace(/"/g, '""')}"` : metin;
-};
 
 const htmlKacis = (deger) =>
   String(deger ?? "")
@@ -13,21 +8,6 @@ const htmlKacis = (deger) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-
-/**
- * Basliklar ve satirlar (bicimlendirilmis metinler) noktali virgulle ayrilmis, Excel'in Turkce karakterleri tanidigi CSV olarak indirilir.
- * `ustBilgiler` verilirse (rapor adi, lokasyon, donem) tablonun ustune birer satir olarak yazilir.
- */
-export const csvIndir = (dosyaAdi, basliklar, satirlar, ustBilgiler = []) => {
-  const ust = ustBilgiler.length ? [...ustBilgiler.map((bilgi) => [bilgi]), []] : [];
-  const icerik = [...ust, basliklar, ...satirlar].map((satir) => satir.map(csvHucresi).join(";")).join("\r\n");
-  const blob = new Blob([`\ufeff${icerik}`], { type: "text/csv;charset=utf-8" });
-  const baglanti = document.createElement("a");
-  baglanti.href = URL.createObjectURL(blob);
-  baglanti.download = `${dosyaAdi}.csv`;
-  baglanti.click();
-  URL.revokeObjectURL(baglanti.href);
-};
 
 const EN_DAR_SUTUN = 12;
 const EN_GENIS_SUTUN = 60;

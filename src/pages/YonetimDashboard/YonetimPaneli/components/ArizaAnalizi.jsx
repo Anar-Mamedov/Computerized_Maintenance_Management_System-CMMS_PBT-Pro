@@ -35,18 +35,18 @@ export default function ArizaAnalizi({ veri, mod, onModDegisti }) {
       deger: (satir) => satir.etiket,
       tikla: satirDetayi,
     },
-    { baslik: t("yonetimPaneli.adet"), deger: (satir) => sayi(satir.Adet, dil), tikla: satirDetayi },
-    { baslik: t("yonetimPaneli.ariza.fiiliOnarim"), deger: (satir) => saat(satir.FiiliOnarimSaat), tikla: satirDetayi },
-    { baslik: t("yonetimPaneli.kayitliMaliyet"), deger: (satir) => para(satir.KayitliMaliyet), tikla: satirDetayi },
-    { baslik: t("yonetimPaneli.ariza.arizaPayi"), deger: (satir) => yuzde(satir.ArizaPayiYuzde, dil), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.adet"), deger: (satir, bicim) => bicim.sayi(satir.Adet), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.ariza.fiiliOnarim"), deger: (satir, bicim) => bicim.saat(satir.FiiliOnarimSaat, 2), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.kayitliMaliyet"), deger: (satir, bicim) => bicim.tutar(satir.KayitliMaliyet), tikla: satirDetayi },
+    { baslik: t("yonetimPaneli.ariza.arizaPayi"), deger: (satir, bicim) => bicim.yuzde(satir.ArizaPayiYuzde), tikla: satirDetayi },
     {
       baslik: t("yonetimPaneli.ariza.arizaSikligi"),
-      deger: (satir) => (satir.ArizaSikligiGun === null ? "—" : t("yonetimPaneli.gunDegeri", { deger: sayi(satir.ArizaSikligiGun, dil, 1) })),
+      deger: (satir, bicim) => (satir.ArizaSikligiGun === null ? bicim.bos : bicim.gun(satir.ArizaSikligiGun, 1)),
       tikla: satirDetayi,
     },
   ];
 
-  const aktarim = () => ({ basliklar: kolonlar.map((kolon) => kolon.baslik), satirlar: satirlar.map((satir) => kolonlar.map((kolon) => kolon.deger(satir))) });
+  const aktarim = (bicim) => ({ basliklar: kolonlar.map((kolon) => kolon.baslik), satirlar: satirlar.map((satir) => kolonlar.map((kolon) => kolon.deger(satir, bicim))) });
   const ipucuSatirlari = (satir) => [
     t("yonetimPaneli.analiz.kayitVeSure", { adet: sayi(satir.Adet, dil), sure: saat(satir.FiiliOnarimSaat) }),
     `${para(satir.KayitliMaliyet)} · ${yuzde(satir.ArizaPayiYuzde, dil)}`,
