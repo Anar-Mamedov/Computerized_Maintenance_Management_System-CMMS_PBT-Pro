@@ -1,4 +1,6 @@
-// Panel verisinin CSV olarak indirilmesi ve yazdirilmasi.
+// Panel verisinin CSV, detay penceresinin Excel olarak indirilmesi ve ikisinin yazdirilmasi.
+
+import * as XLSX from "xlsx";
 
 const csvHucresi = (deger) => {
   const metin = deger === null || deger === undefined ? "" : String(deger);
@@ -25,6 +27,34 @@ export const csvIndir = (dosyaAdi, basliklar, satirlar, ustBilgiler = []) => {
   baglanti.download = `${dosyaAdi}.csv`;
   baglanti.click();
   URL.revokeObjectURL(baglanti.href);
+};
+
+const EN_DAR_SUTUN = 12;
+const EN_GENIS_SUTUN = 60;
+
+/** Sutun genisligi (karakter): basligin ve bicimlenmis hucrelerin en uzunu, okunur sinirlar icinde. */
+const sutunGenisligi = (baslik, hucreler) => {
+  const metin = (hucre) => (typeof hucre === "string" ? hucre : XLSX.utils.format_cell(hucre));
+  const enUzun = hucreler.reduce((uzunluk, hucre) => Math.max(uzunluk, metin(hucre).length), String(baslik).length);
+  return { wch: Math.min(Math.max(enUzun + 2, EN_DAR_SUTUN), EN_GENIS_SUTUN) };
+};
+
+/**
+ * Tabloyu "Sheet1" sayfasina yazip .xlsx olarak indirir. `satirlar` metin, `excelHucreleri.js` hucresi ya da (bos hucre icin)
+ * null tasir. `ustBilgiler` (rapor adi, lokasyon, donem) tablonun ustune birer satir olarak yazilir.
+ */
+export const excelIndir = (dosyaAdi, basliklar, satirlar, ustBilgiler = []) => {
+  const ust = ustBilgiler.length ? [...ustBilgiler.map((bilgi) => [bilgi]), []] : [];
+  const sayfa = XLSX.utils.aoa_to_sheet([...ust, basliklar, ...satirlar]);
+  sayfa["!cols"] = basliklar.map((baslik, sira) =>
+    sutunGenisligi(
+      baslik,
+      satirlar.map((satir) => satir[sira])
+    )
+  );
+  const kitap = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(kitap, sayfa, "Sheet1");
+  XLSX.writeFile(kitap, `${dosyaAdi}.xlsx`);
 };
 
 /** Bos yazdirma penceresi acar; tarayici engellerse null doner. */
