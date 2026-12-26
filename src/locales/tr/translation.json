@@ -2639,6 +2639,283 @@
   "yonetimPaneli.bilgi.kpiKullanim": "Aktif dönem ve lokasyon kapsamında saat bazlı fiili çalışma süresinin kullanılabilir kapasiteye oranını gösterir.",
   "yonetimPaneli.bilgi.donemselMaliyet": "Seçili yılın Ocak–Aralık arasındaki 12 ayını sabit eksende gösterir. Yakıt, bakım/onarım, malzeme, lastik ve diğer giderler lokasyon filtresine göre hesaplanır; dönem filtresi bu panelin yılını değiştirmez.",
   "yonetimPaneli.bilgi.kontrolOzeti": "Yönetimin hızlı müdahale gerektiren yedi temel operasyonel risk ve aksiyon başlığını tek bakışta izlemesini sağlar.",
+  "yonetimPaneli.bilgi.kontrolOzeti.calismayanEkipman": [
+    {
+      "baslik": "Neyi gösterir?",
+      "metin": [
+        "Son 7 gün içerisinde herhangi bir çalışma faaliyeti kaydedilmemiş ekipmanların toplam sayısını gösterir.",
+        "Bu gösterge, ekipman parkındaki atıl kapasitenin tespit edilmesine ve kullanılmayan ekipmanların operasyonel verimlilik açısından değerlendirilmesine yardımcı olur."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "liste": [
+        "Sistemde aktif olarak tanımlanmış ekipmanlar değerlendirilir.",
+        "Her ekipmanın son kayıtlı çalışma tarihi belirlenir.",
+        "Son çalışma tarihi üzerinden 7 tam gün geçmiş ekipmanlar sayılır.",
+        "Çalışma bilgisi öncelikle makine puantajı, çalışma saati veya kilometre kayıtlarından elde edilir.",
+        "Sistemde hiç çalışma kaydı bulunmayan ekipmanlar ayrıca değerlendirilmelidir."
+      ]
+    },
+    {
+      "baslik": "Neden önemlidir?",
+      "metin": [
+        "Çalışmayan ekipmanlar, operasyonel kapasitenin etkin kullanılmadığını gösterebilir. Özellikle kiralık ekipmanlarda, çalışma gerçekleşmediği halde kira maliyetleri devam edebilir.",
+        "Öz mal ekipmanlarda ise amortisman, sigorta ve diğer sabit maliyetler devam ederken üretkenlik sağlanamayabilir."
+      ]
+    },
+    {
+      "baslik": "Nasıl değerlendirilir?",
+      "metin": [
+        "Ekipmanların çalışmıyor olması tek başına olumsuz bir durum anlamına gelmez. Planlı bekleme, sezonluk faaliyetler, bakım veya proje duraklamaları gibi nedenler de dikkate alınmalıdır."
+      ]
+    },
+    {
+      "baslik": "Ne yapılmalı?",
+      "metin": [
+        "Çalışmayan ekipmanların son çalışma tarihleri, mevcut lokasyonları, mülkiyet durumları ve bekleme nedenleri incelenmelidir. Gerektiğinde ekipmanların farklı projelere aktarılması, kiralık ekipmanların iadesi veya operasyon planlarının güncellenmesi değerlendirilmelidir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.tekrarlayanAriza": [
+    {
+      "baslik": "Neyi gösterir?",
+      "metin": [
+        "Aynı ay içerisinde üçten fazla arıza kaydı oluşturulmuş ekipmanların sayısını gösterir.",
+        "Bu gösterge, sık arızalanan, güvenilirliği azalan veya kalıcı teknik müdahale gerektiren ekipmanların erken tespit edilmesini sağlar."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "liste": [
+        "İçinde bulunulan takvim ayındaki arıza kayıtları incelenir.",
+        "Her ekipman için açılan arıza kayıtları sayılır.",
+        "Arıza sayısı 3'ün üzerinde olan ekipmanlar listeye dahil edilir.",
+        "Aynı arızaya ait mükerrer kayıtlar ve iptal edilen işlemler hesaplamaya dahil edilmez.",
+        "Bir ekipman, kaç arızası olursa olsun toplam sayıda yalnızca bir kez yer alır."
+      ]
+    },
+    {
+      "baslik": "Neden önemlidir?",
+      "metin": [
+        "Tekrarlayan arızalar; bakım kalitesinin yetersizliği, yanlış kullanım, ekipman yaşlanması veya giderilemeyen teknik problemlerin göstergesi olabilir.",
+        "Bu durum bakım maliyetlerinin artmasına, plansız duruşlara ve proje iş programlarının aksamasına neden olabilir."
+      ]
+    },
+    {
+      "baslik": "Nasıl değerlendirilir?",
+      "metin": [
+        "Arızaların aynı sistemde veya aynı parçadan mı kaynaklandığı, yoksa birbirinden bağımsız mı gerçekleştiği incelenmelidir.",
+        "Özellikle aynı arızanın tekrar etmesi, yapılan bakım veya onarım işleminin kalıcı çözüm sağlamadığını gösterebilir."
+      ]
+    },
+    {
+      "baslik": "Ne yapılmalı?",
+      "metin": [
+        "İlgili ekipmanların arıza geçmişi, bakım işlemleri, değiştirilen parçaları, toplam bakım maliyetleri ve duruş süreleri analiz edilmelidir.",
+        "Gerekirse kök neden analizi yapılmalı; kapsamlı bakım, revizyon veya ekipman yenileme kararı değerlendirilmelidir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.bakimiGeciken": [
+    {
+      "baslik": "Neyi gösterir?",
+      "metin": [
+        "Planlanan periyodik bakım tarihi veya sayaç sınırı aşılmış olmasına rağmen ilgili bakımı tamamlanmamış ekipmanların sayısını gösterir.",
+        "Bu gösterge, bakım planlarına uyumun takip edilmesini ve bakım gecikmelerinden kaynaklanabilecek teknik risklerin önlenmesini amaçlar."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "liste": [
+        "Ekipmanlara tanımlanmış aktif periyodik bakım planları incelenir.",
+        "Tarihe bağlı bakımlarda planlanan bakım tarihi ile güncel tarih karşılaştırılır.",
+        "Çalışma saati veya kilometreye bağlı bakımlarda güncel sayaç değeri ile bakım eşiği karşılaştırılır.",
+        "Bakım sınırı aşılmış ve tamamlanmış bakım kaydı bulunmayan ekipmanlar sayılır.",
+        "Bir ekipmanın birden fazla gecikmiş bakımı olsa da ekipman toplamda bir kez sayılır."
+      ]
+    },
+    {
+      "baslik": "Neden önemlidir?",
+      "metin": [
+        "Periyodik bakım gecikmeleri, arıza ihtimalini artırabilir, ekipmanın ekonomik ömrünü kısaltabilir ve yüksek maliyetli onarımlara yol açabilir.",
+        "Özellikle yoğun çalışan iş makinelerinde kritik bakımların gecikmesi iş güvenliği ve operasyon sürekliliği açısından risk oluşturabilir."
+      ]
+    },
+    {
+      "baslik": "Nasıl değerlendirilir?",
+      "metin": [
+        "Her bakım gecikmesi aynı risk seviyesinde değildir. Gecikmenin süresi, aşılan çalışma saati veya kilometre miktarı ve bakımın kritikliği birlikte değerlendirilmelidir."
+      ]
+    },
+    {
+      "baslik": "Ne yapılmalı?",
+      "metin": [
+        "Gecikmiş bakımlar önceliklendirilerek iş emri oluşturulmalı veya mevcut iş emirleri kontrol edilmelidir.",
+        "Gerekli yedek parçalar, bakım personeli ve ekipmanın operasyon dışına alınabileceği uygun zaman planlanmalıdır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.yuksekYakitTuketimi": [
+    {
+      "baslik": "Neyi gösterir?",
+      "metin": [
+        "Yakıt tüketimi, kendisi için belirlenmiş normal tüketim sınırlarının üzerinde gerçekleşen ekipmanların sayısını gösterir.",
+        "Bu gösterge; aşırı yakıt tüketimi, operasyonel verimsizlik, teknik problemler ve olası kayıt hatalarının tespit edilmesine yardımcı olur."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "liste": [
+        "Seçilen dönemde ekipmanlara ait yakıt tüketim kayıtları incelenir.",
+        "Ekipmanın çalışma saati veya kilometre bilgisi ile tüketilen yakıt miktarı ilişkilendirilir.",
+        "Saatlik tüketim (litre/saat) veya kilometre bazlı tüketim (litre/100 km) hesaplanır.",
+        "Hesaplanan tüketim, ekipman için tanımlanmış minimum ve maksimum referans değerleriyle karşılaştırılır.",
+        "Maksimum tüketim sınırını aşan ekipmanlar sayılır."
+      ]
+    },
+    {
+      "baslik": "Neden önemlidir?",
+      "metin": [
+        "Normalin üzerindeki yakıt tüketimi, işletme maliyetlerini doğrudan artırır.",
+        "Aşırı tüketim; motor veya hidrolik sistem problemleri, yoğun rölanti kullanımı, uygunsuz çalışma koşulları, operatör davranışları veya hatalı yakıt kayıtları gibi nedenlerden kaynaklanabilir."
+      ]
+    },
+    {
+      "baslik": "Nasıl değerlendirilir?",
+      "metin": [
+        "Yakıt tüketimi değerlendirilirken ekipman tipi, çalışma koşulları, yük durumu ve operasyon yoğunluğu dikkate alınmalıdır.",
+        "Örneğin, ağır yük altında çalışan bir ekskavatörün tüketimi ile düşük yük altında çalışan aynı model ekipmanın tüketimi farklı olabilir."
+      ]
+    },
+    {
+      "baslik": "Ne yapılmalı?",
+      "metin": [
+        "Normal tüketim sınırını aşan ekipmanların yakıt hareketleri, çalışma süreleri, tüketim trendleri ve bakım geçmişleri incelenmelidir.",
+        "Gerekirse teknik kontrol yapılmalı, operatör kullanım alışkanlıkları değerlendirilmeli ve yakıt kayıtları doğrulanmalıdır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.kritikStok": [
+    {
+      "baslik": "Neyi gösterir?",
+      "metin": [
+        "Mevcut stok miktarı, tanımlanmış kritik stok seviyesine eşit veya bu seviyenin altında bulunan malzemelerin sayısını gösterir.",
+        "Bu gösterge, bakım ve operasyon faaliyetlerini aksatabilecek yedek parça ve malzeme eksikliklerinin önceden tespit edilmesini sağlar."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "liste": [
+        "Malzeme ve depo stok kayıtları incelenir.",
+        "Her malzemenin mevcut stok miktarı belirlenir.",
+        "Stok miktarı, malzeme için tanımlanmış kritik stok eşiğiyle karşılaştırılır.",
+        "Mevcut stok miktarı kritik eşikten küçük veya eşitse malzeme listeye dahil edilir.",
+        "Aynı malzemenin farklı depolardaki stokları, seçilen lokasyon veya depo kapsamına göre değerlendirilir."
+      ]
+    },
+    {
+      "baslik": "Neden önemlidir?",
+      "metin": [
+        "Kritik stok seviyesine ulaşan malzemeler, bakım faaliyetlerinin gecikmesine, ekipmanların gereksiz yere durmasına ve acil satınalma maliyetlerinin artmasına neden olabilir.",
+        "Özellikle sık kullanılan filtreler, yağlar, bakım sarf malzemeleri ve kritik yedek parçaların stokta bulunması operasyon sürekliliği açısından önemlidir."
+      ]
+    },
+    {
+      "baslik": "Nasıl değerlendirilir?",
+      "metin": [
+        "Kritik seviyedeki her malzeme aynı öncelikte değildir.",
+        "Malzemenin tüketim sıklığı, tedarik süresi, alternatifinin bulunup bulunmadığı ve hangi ekipmanlarda kullanıldığı dikkate alınmalıdır."
+      ]
+    },
+    {
+      "baslik": "Ne yapılmalı?",
+      "metin": [
+        "Kritik stok listesindeki malzemeler incelenerek satınalma veya depolar arası transfer ihtiyacı belirlenmelidir.",
+        "Açık satınalma talepleri ve beklenen malzeme girişleri kontrol edilerek gerekli tedarik planlaması yapılmalıdır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.sayaciGuncellenmeyen": [
+    {
+      "baslik": "Neyi gösterir?",
+      "metin": [
+        "Son 14 gün içerisinde çalışma saati veya kilometre sayacı güncellenmemiş ekipmanların sayısını gösterir.",
+        "Bu gösterge, ekipmanların çalışma verilerinin güncelliğini ve operasyonel kayıt disiplinini kontrol etmek amacıyla kullanılır."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "liste": [
+        "Sayaç takibi yapılan aktif ekipmanlar incelenir.",
+        "Her ekipmanın son geçerli sayaç kayıt tarihi belirlenir.",
+        "Son sayaç kaydı üzerinden 14 gün veya daha fazla süre geçmiş ekipmanlar sayılır.",
+        "Çalışma saati veya kilometre bilgisi, ekipmanın tanımlı sayaç tipine göre değerlendirilir.",
+        "Hiç sayaç kaydı bulunmayan ekipmanlar da veri eksikliği kapsamında değerlendirilir."
+      ]
+    },
+    {
+      "baslik": "Neden önemlidir?",
+      "metin": [
+        "Güncel sayaç verilerinin bulunmaması, periyodik bakım planlarının ve ekipman kullanım analizlerinin doğruluğunu etkileyebilir.",
+        "Özellikle çalışma saatine bağlı bakımlarda sayaç bilgisinin güncel olmaması, bakım zamanının yanlış hesaplanmasına veya bakımın gecikmesinin fark edilememesine neden olabilir."
+      ]
+    },
+    {
+      "baslik": "Nasıl değerlendirilir?",
+      "metin": [
+        "Sayacı güncellenmeyen ekipmanların gerçekten çalışıp çalışmadığı kontrol edilmelidir.",
+        "Çalışmaya devam ettiği halde sayaç kaydı yapılmayan ekipmanlar, operasyonel veri kalitesi açısından öncelikli değerlendirilmelidir."
+      ]
+    },
+    {
+      "baslik": "Ne yapılmalı?",
+      "metin": [
+        "İlgili ekipmanların son sayaç tarihleri, son çalışma kayıtları ve sorumlu personelleri incelenmelidir.",
+        "Eksik sayaç bilgileri güncellenmeli ve düzenli veri girişinin sağlanması için gerekli operasyonel düzenlemeler yapılmalıdır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.acikIsEmri": [
+    {
+      "baslik": "Neyi gösterir?",
+      "metin": [
+        "Oluşturulmasının üzerinden 30 günden fazla süre geçmiş ve henüz tamamlanmamış iş emirlerinin sayısını gösterir.",
+        "Bu gösterge, bakım ve operasyon süreçlerinde uzun süredir sonuçlandırılamayan işlerin takip edilmesini ve biriken iş yükünün kontrol altında tutulmasını sağlar."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "liste": [
+        "Sistemdeki iş emirleri incelenir.",
+        "Her iş emrinin oluşturulma tarihi ile güncel tarih karşılaştırılır.",
+        "Açık kalma süresi 30 günü aşan iş emirleri sayılır.",
+        "Tamamlanmış veya iptal edilmiş iş emirleri hesaplamaya dahil edilmez.",
+        "Beklemede, işlemde veya devam ediyor durumundaki iş emirleri açık kabul edilir."
+      ]
+    },
+    {
+      "baslik": "Neden önemlidir?",
+      "metin": [
+        "Uzun süre açık kalan iş emirleri; personel, malzeme, onay veya planlama eksikliklerine işaret edebilir.",
+        "Özellikle arıza ve bakım iş emirlerinin uzun süre tamamlanamaması, ekipmanların kullanım dışı kalmasına ve operasyonel maliyetlerin artmasına neden olabilir."
+      ]
+    },
+    {
+      "baslik": "Nasıl değerlendirilir?",
+      "metin": [
+        "İş emirlerinin açık kalma nedenleri ve önem dereceleri birlikte değerlendirilmelidir.",
+        "Planlı olarak ileri tarihe alınmış işler ile tamamlanması geciken kritik arıza işlemleri aynı öncelikte ele alınmamalıdır."
+      ]
+    },
+    {
+      "baslik": "Ne yapılmalı?",
+      "metin": [
+        "Uzun süredir açık iş emirlerinin sorumlu personelleri, mevcut durumları, bekleme nedenleri ve ihtiyaç duyulan malzemeleri incelenmelidir.",
+        "Tamamlanabilecek işlemler sonuçlandırılmalı; devam eden işler için güncel iş planı ve hedef tamamlanma tarihi belirlenmelidir."
+      ]
+    }
+  ],
   "yonetimPaneli.bilgi.lokasyonPerformansi": "Her lokasyonun (şantiye, maden, depo/park) finansal gider yapısını ve operasyonel kullanım verimliliğini tek tabloda yan yana değerlendirir.",
   "yonetimPaneli.bilgi.filoVerimliligi": "Kullanım oranını, çalışma süresini, Boşta / Atıl ekipman sayısını ve filonun birbirini dışlayan operasyonel durum dağılımını gösterir.",
   "yonetimPaneli.bilgi.envanterOzeti": "Lokasyon kapsamındaki toplam ekipman sayısını, ana ekipman tiplerini ve diğer tiplerin payını kompakt yatay dağılımla gösterir.",

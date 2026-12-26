@@ -2039,6 +2039,283 @@
   "yonetimPaneli.bilgi.kpiKullanim": "Shows the ratio of actual hour-based working time to available capacity within the active period and locations.",
   "yonetimPaneli.bilgi.donemselMaliyet": "Shows the 12 months from January to December of the selected year on a fixed axis. Fuel, maintenance/repair, material, tire and other expenses follow the location filter; the period filter does not change this panel's year.",
   "yonetimPaneli.bilgi.kontrolOzeti": "Lets management monitor at a glance the seven key operational risks and actions that require quick intervention.",
+  "yonetimPaneli.bilgi.kontrolOzeti.calismayanEkipman": [
+    {
+      "baslik": "What does it show?",
+      "metin": [
+        "Shows the total number of equipment with no working activity recorded in the last 7 days.",
+        "This indicator helps identify idle capacity in the equipment fleet and assess unused equipment in terms of operational efficiency."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "liste": [
+        "Equipment defined as active in the system is evaluated.",
+        "The last recorded working date of each equipment is determined.",
+        "Equipment for which 7 full days have passed since the last working date is counted.",
+        "Working information is taken primarily from machine timesheets, working hours or kilometre records.",
+        "Equipment with no working record in the system should be evaluated separately."
+      ]
+    },
+    {
+      "baslik": "Why is it important?",
+      "metin": [
+        "Equipment that is not working may indicate that operational capacity is not being used effectively. For rented equipment in particular, rental costs may continue even though no work is done.",
+        "For owned equipment, depreciation, insurance and other fixed costs may continue without any productivity."
+      ]
+    },
+    {
+      "baslik": "How should it be interpreted?",
+      "metin": [
+        "Equipment not working is not a negative situation on its own. Reasons such as planned waiting, seasonal activities, maintenance or project pauses should also be taken into account."
+      ]
+    },
+    {
+      "baslik": "What should be done?",
+      "metin": [
+        "The last working dates, current locations, ownership status and waiting reasons of the idle equipment should be reviewed. Where necessary, transferring equipment to other projects, returning rented equipment or updating operation plans should be considered."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.tekrarlayanAriza": [
+    {
+      "baslik": "What does it show?",
+      "metin": [
+        "Shows the number of equipment with more than three failure records created within the same month.",
+        "This indicator enables early detection of equipment that fails frequently, is losing reliability or requires a permanent technical intervention."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "liste": [
+        "Failure records in the current calendar month are examined.",
+        "The failure records opened for each equipment are counted.",
+        "Equipment with more than 3 failures is included in the list.",
+        "Duplicate records of the same failure and cancelled transactions are not included in the calculation.",
+        "An equipment is counted only once in the total, no matter how many failures it has."
+      ]
+    },
+    {
+      "baslik": "Why is it important?",
+      "metin": [
+        "Recurring failures may indicate insufficient maintenance quality, incorrect use, equipment ageing or unresolved technical problems.",
+        "This may increase maintenance costs and cause unplanned downtime and delays in project schedules."
+      ]
+    },
+    {
+      "baslik": "How should it be interpreted?",
+      "metin": [
+        "It should be examined whether the failures originate from the same system or the same part, or occur independently of each other.",
+        "In particular, the recurrence of the same failure may show that the maintenance or repair did not provide a permanent solution."
+      ]
+    },
+    {
+      "baslik": "What should be done?",
+      "metin": [
+        "The failure history, maintenance operations, replaced parts, total maintenance costs and downtime of the relevant equipment should be analysed.",
+        "If necessary, a root cause analysis should be carried out, and comprehensive maintenance, overhaul or equipment replacement should be considered."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.bakimiGeciken": [
+    {
+      "baslik": "What does it show?",
+      "metin": [
+        "Shows the number of equipment whose maintenance has not been completed although the planned periodic maintenance date or meter limit has been exceeded.",
+        "This indicator aims to monitor compliance with maintenance plans and prevent technical risks that may arise from maintenance delays."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "liste": [
+        "Active periodic maintenance plans defined for the equipment are examined.",
+        "For date-based maintenance, the planned maintenance date is compared with the current date.",
+        "For maintenance based on working hours or kilometres, the current meter value is compared with the maintenance threshold.",
+        "Equipment that has exceeded the maintenance limit and has no completed maintenance record is counted.",
+        "An equipment is counted once in the total even if it has more than one overdue maintenance."
+      ]
+    },
+    {
+      "baslik": "Why is it important?",
+      "metin": [
+        "Delays in periodic maintenance may increase the likelihood of failure, shorten the economic life of the equipment and lead to costly repairs.",
+        "Especially for heavily used construction machinery, delaying critical maintenance may pose a risk to occupational safety and operational continuity."
+      ]
+    },
+    {
+      "baslik": "How should it be interpreted?",
+      "metin": [
+        "Not every maintenance delay carries the same level of risk. The length of the delay, the working hours or kilometres exceeded and the criticality of the maintenance should be evaluated together."
+      ]
+    },
+    {
+      "baslik": "What should be done?",
+      "metin": [
+        "Overdue maintenance should be prioritised; work orders should be created or existing work orders should be checked.",
+        "The required spare parts, maintenance personnel and a suitable time for taking the equipment out of operation should be planned."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.yuksekYakitTuketimi": [
+    {
+      "baslik": "What does it show?",
+      "metin": [
+        "Shows the number of equipment whose fuel consumption exceeds the normal consumption limits defined for it.",
+        "This indicator helps detect excessive fuel consumption, operational inefficiency, technical problems and possible recording errors."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "liste": [
+        "The fuel consumption records of the equipment in the selected period are examined.",
+        "The working hours or kilometres of the equipment are matched with the amount of fuel consumed.",
+        "Hourly consumption (litres/hour) or distance-based consumption (litres/100 km) is calculated.",
+        "The calculated consumption is compared with the minimum and maximum reference values defined for the equipment.",
+        "Equipment exceeding the maximum consumption limit is counted."
+      ]
+    },
+    {
+      "baslik": "Why is it important?",
+      "metin": [
+        "Fuel consumption above normal directly increases operating costs.",
+        "Excessive consumption may result from engine or hydraulic system problems, heavy idling, unsuitable working conditions, operator behaviour or incorrect fuel records."
+      ]
+    },
+    {
+      "baslik": "How should it be interpreted?",
+      "metin": [
+        "When evaluating fuel consumption, the equipment type, working conditions, load and intensity of the operation should be taken into account.",
+        "For example, the consumption of an excavator working under heavy load may differ from that of the same model working under light load."
+      ]
+    },
+    {
+      "baslik": "What should be done?",
+      "metin": [
+        "The fuel transactions, working times, consumption trends and maintenance history of equipment exceeding the normal consumption limit should be reviewed.",
+        "If necessary, a technical check should be carried out, operator habits should be evaluated and fuel records should be verified."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.kritikStok": [
+    {
+      "baslik": "What does it show?",
+      "metin": [
+        "Shows the number of materials whose current stock quantity is equal to or below the defined critical stock level.",
+        "This indicator makes it possible to detect in advance shortages of spare parts and materials that could disrupt maintenance and operations."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "liste": [
+        "Material and warehouse stock records are examined.",
+        "The current stock quantity of each material is determined.",
+        "The stock quantity is compared with the critical stock threshold defined for the material.",
+        "If the current stock quantity is less than or equal to the critical threshold, the material is included in the list.",
+        "Stocks of the same material in different warehouses are evaluated according to the selected location or warehouse scope."
+      ]
+    },
+    {
+      "baslik": "Why is it important?",
+      "metin": [
+        "Materials that reach the critical stock level may cause maintenance delays, unnecessary equipment downtime and higher urgent purchasing costs.",
+        "Keeping frequently used filters, oils, maintenance consumables and critical spare parts in stock is especially important for operational continuity."
+      ]
+    },
+    {
+      "baslik": "How should it be interpreted?",
+      "metin": [
+        "Not every material at the critical level has the same priority.",
+        "The consumption frequency of the material, its lead time, whether it has an alternative and which equipment it is used in should be taken into account."
+      ]
+    },
+    {
+      "baslik": "What should be done?",
+      "metin": [
+        "The materials in the critical stock list should be reviewed and the need for purchasing or transfer between warehouses should be determined.",
+        "Open purchase requests and expected material receipts should be checked and the necessary supply planning should be made."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.sayaciGuncellenmeyen": [
+    {
+      "baslik": "What does it show?",
+      "metin": [
+        "Shows the number of equipment whose working hour or kilometre meter has not been updated in the last 14 days.",
+        "This indicator is used to check how up to date the working data of the equipment is and to monitor operational record discipline."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "liste": [
+        "Active equipment with meter tracking is examined.",
+        "The date of the last valid meter record of each equipment is determined.",
+        "Equipment for which 14 days or more have passed since the last meter record is counted.",
+        "Working hour or kilometre information is evaluated according to the meter type defined for the equipment.",
+        "Equipment with no meter record at all is also evaluated as missing data."
+      ]
+    },
+    {
+      "baslik": "Why is it important?",
+      "metin": [
+        "The lack of up-to-date meter data may affect the accuracy of periodic maintenance plans and equipment utilization analyses.",
+        "Especially for maintenance based on working hours, outdated meter information may cause the maintenance time to be calculated incorrectly or a delay to go unnoticed."
+      ]
+    },
+    {
+      "baslik": "How should it be interpreted?",
+      "metin": [
+        "It should be checked whether equipment with outdated meters is actually working.",
+        "Equipment that continues to work without meter records should be given priority in terms of operational data quality."
+      ]
+    },
+    {
+      "baslik": "What should be done?",
+      "metin": [
+        "The last meter dates, last working records and responsible personnel of the relevant equipment should be reviewed.",
+        "Missing meter information should be updated and the necessary operational arrangements should be made to ensure regular data entry."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.acikIsEmri": [
+    {
+      "baslik": "What does it show?",
+      "metin": [
+        "Shows the number of work orders that were created more than 30 days ago and have not yet been completed.",
+        "This indicator makes it possible to track work that has remained unresolved for a long time in maintenance and operation processes and to keep the accumulated workload under control."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "liste": [
+        "Work orders in the system are examined.",
+        "The creation date of each work order is compared with the current date.",
+        "Work orders that have been open for more than 30 days are counted.",
+        "Completed or cancelled work orders are not included in the calculation.",
+        "Work orders with the status waiting, in process or ongoing are considered open."
+      ]
+    },
+    {
+      "baslik": "Why is it important?",
+      "metin": [
+        "Work orders that remain open for a long time may point to a lack of personnel, materials, approval or planning.",
+        "In particular, failure and maintenance work orders that cannot be completed for a long time may keep equipment out of use and increase operational costs."
+      ]
+    },
+    {
+      "baslik": "How should it be interpreted?",
+      "metin": [
+        "The reasons why work orders remain open and their importance should be evaluated together.",
+        "Work deliberately scheduled for a later date and delayed critical failure work should not be treated with the same priority."
+      ]
+    },
+    {
+      "baslik": "What should be done?",
+      "metin": [
+        "The responsible personnel, current status, waiting reasons and required materials of long-open work orders should be reviewed.",
+        "Work that can be completed should be finalised; for ongoing work, an up-to-date work plan and a target completion date should be set."
+      ]
+    }
+  ],
   "yonetimPaneli.bilgi.lokasyonPerformansi": "Compares each location's (site, mine, depot/yard) cost structure and operational utilization side by side in a single table.",
   "yonetimPaneli.bilgi.filoVerimliligi": "Shows the utilization rate, working hours, the number of idle equipment and the fleet's mutually exclusive operational status distribution.",
   "yonetimPaneli.bilgi.envanterOzeti": "Shows the total equipment count, the main equipment types and the share of other types in the selected locations as a compact horizontal distribution.",

@@ -1957,6 +1957,281 @@
   "yonetimPaneli.bilgi.kpiKullanim": "Aktiv dövr və lokasiyalar çərçivəsində saat əsaslı faktiki iş müddətinin mövcud tutuma nisbətini göstərir.",
   "yonetimPaneli.bilgi.donemselMaliyet": "Seçilmiş ilin yanvar–dekabr aylarını sabit oxda göstərir. Yanacaq, baxım/təmir, material, şin və digər xərclər lokasiya filtrinə görə hesablanır; dövr filtri bu panelin ilini dəyişmir.",
   "yonetimPaneli.bilgi.kontrolOzeti": "Rəhbərliyə sürətli müdaxilə tələb edən yeddi əsas əməliyyat riski və fəaliyyət başlığını bir baxışda izləməyə imkan verir.",
+  "yonetimPaneli.bilgi.kontrolOzeti.calismayanEkipman": [
+    {
+      "baslik": "Nəyi göstərir?",
+      "metin": [
+        "Son 7 gün ərzində heç bir iş fəaliyyəti qeydə alınmamış avadanlıqların ümumi sayını göstərir.",
+        "Bu göstərici avadanlıq parkındakı boş qalan gücün müəyyən edilməsinə və istifadə olunmayan avadanlıqların əməliyyat səmərəliliyi baxımından qiymətləndirilməsinə kömək edir."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "liste": [
+        "Sistemdə aktiv kimi təyin edilmiş avadanlıqlar qiymətləndirilir.",
+        "Hər avadanlığın son qeydə alınmış iş tarixi müəyyən edilir.",
+        "Son iş tarixindən 7 tam gün keçmiş avadanlıqlar sayılır.",
+        "İş məlumatı ilk növbədə maşın tabelindən, iş saatı və ya kilometr qeydlərindən götürülür.",
+        "Sistemdə heç bir iş qeydi olmayan avadanlıqlar ayrıca qiymətləndirilməlidir."
+      ]
+    },
+    {
+      "baslik": "Nə üçün vacibdir?",
+      "metin": [
+        "İşləməyən avadanlıqlar əməliyyat gücündən səmərəli istifadə edilmədiyini göstərə bilər. Xüsusilə icarəyə götürülmüş avadanlıqlarda iş olmadığı halda icarə xərcləri davam edə bilər.",
+        "Öz mülkiyyətində olan avadanlıqlarda isə amortizasiya, sığorta və digər sabit xərclər davam etdiyi halda məhsuldarlıq təmin olunmaya bilər."
+      ]
+    },
+    {
+      "baslik": "Necə qiymətləndirilir?",
+      "metin": [
+        "Avadanlıqların işləməməsi təkbaşına mənfi hal demək deyil. Planlı gözləmə, mövsümi fəaliyyətlər, baxım və ya layihə fasilələri kimi səbəblər də nəzərə alınmalıdır."
+      ]
+    },
+    {
+      "baslik": "Nə edilməlidir?",
+      "metin": [
+        "İşləməyən avadanlıqların son iş tarixləri, hazırkı lokasiyaları, mülkiyyət vəziyyətləri və gözləmə səbəbləri araşdırılmalıdır. Lazım gəldikdə avadanlıqların başqa layihələrə ötürülməsi, icarə avadanlıqlarının qaytarılması və ya əməliyyat planlarının yenilənməsi nəzərdən keçirilməlidir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.tekrarlayanAriza": [
+    {
+      "baslik": "Nəyi göstərir?",
+      "metin": [
+        "Eyni ay ərzində üçdən çox nasazlıq qeydi yaradılmış avadanlıqların sayını göstərir.",
+        "Bu göstərici tez-tez nasaz olan, etibarlılığı azalan və ya qalıcı texniki müdaxilə tələb edən avadanlıqların erkən müəyyən edilməsini təmin edir."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "liste": [
+        "Cari təqvim ayındakı nasazlıq qeydləri araşdırılır.",
+        "Hər avadanlıq üçün açılmış nasazlıq qeydləri sayılır.",
+        "Nasazlıq sayı 3-dən çox olan avadanlıqlar siyahıya daxil edilir.",
+        "Eyni nasazlığa aid təkrar qeydlər və ləğv edilmiş əməliyyatlar hesablamaya daxil edilmir.",
+        "Avadanlıq neçə nasazlığı olmasından asılı olmayaraq ümumi sayda yalnız bir dəfə yer alır."
+      ]
+    },
+    {
+      "baslik": "Nə üçün vacibdir?",
+      "metin": [
+        "Təkrarlanan nasazlıqlar baxım keyfiyyətinin yetərsizliyinin, yanlış istifadənin, avadanlığın köhnəlməsinin və ya aradan qaldırıla bilməyən texniki problemlərin göstəricisi ola bilər.",
+        "Bu hal baxım xərclərinin artmasına, plansız dayanmalara və layihə iş qrafiklərinin pozulmasına səbəb ola bilər."
+      ]
+    },
+    {
+      "baslik": "Necə qiymətləndirilir?",
+      "metin": [
+        "Nasazlıqların eyni sistemdən və ya eyni hissədən qaynaqlandığı, yoxsa bir-birindən asılı olmadan baş verdiyi araşdırılmalıdır.",
+        "Xüsusilə eyni nasazlığın təkrarlanması görülən baxım və ya təmir işinin qalıcı həll təmin etmədiyini göstərə bilər."
+      ]
+    },
+    {
+      "baslik": "Nə edilməlidir?",
+      "metin": [
+        "Müvafiq avadanlıqların nasazlıq tarixçəsi, baxım işləri, dəyişdirilən hissələri, ümumi baxım xərcləri və dayanma müddətləri təhlil edilməlidir.",
+        "Lazım gəldikdə kök səbəb təhlili aparılmalı, əsaslı baxım, reviziya və ya avadanlığın yenilənməsi qərarı nəzərdən keçirilməlidir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.bakimiGeciken": [
+    {
+      "baslik": "Nəyi göstərir?",
+      "metin": [
+        "Planlaşdırılmış dövri baxım tarixi və ya sayğac həddi keçilməsinə baxmayaraq müvafiq baxımı tamamlanmamış avadanlıqların sayını göstərir.",
+        "Bu göstərici baxım planlarına riayətin izlənməsini və baxım gecikmələrindən yarana biləcək texniki risklərin qarşısının alınmasını məqsəd qoyur."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "liste": [
+        "Avadanlıqlara təyin edilmiş aktiv dövri baxım planları araşdırılır.",
+        "Tarixə bağlı baxımlarda planlaşdırılmış baxım tarixi cari tarixlə müqayisə edilir.",
+        "İş saatına və ya kilometrə bağlı baxımlarda cari sayğac dəyəri baxım həddi ilə müqayisə edilir.",
+        "Baxım həddi keçilmiş və tamamlanmış baxım qeydi olmayan avadanlıqlar sayılır.",
+        "Avadanlığın birdən çox gecikmiş baxımı olsa da, ümumi sayda bir dəfə sayılır."
+      ]
+    },
+    {
+      "baslik": "Nə üçün vacibdir?",
+      "metin": [
+        "Dövri baxım gecikmələri nasazlıq ehtimalını artıra, avadanlığın iqtisadi ömrünü qısalda və yüksək xərcli təmirlərə yol aça bilər.",
+        "Xüsusilə intensiv işləyən iş maşınlarında kritik baxımların gecikməsi əməyin təhlükəsizliyi və əməliyyatın davamlılığı baxımından risk yarada bilər."
+      ]
+    },
+    {
+      "baslik": "Necə qiymətləndirilir?",
+      "metin": ["Hər baxım gecikməsi eyni risk səviyyəsində deyil. Gecikmə müddəti, aşılan iş saatı və ya kilometr miqdarı və baxımın kritikliyi birlikdə qiymətləndirilməlidir."]
+    },
+    {
+      "baslik": "Nə edilməlidir?",
+      "metin": [
+        "Gecikmiş baxımlara prioritet verilərək iş sifarişi yaradılmalı və ya mövcud iş sifarişləri yoxlanılmalıdır.",
+        "Lazımi ehtiyat hissələri, baxım heyəti və avadanlığın əməliyyatdan çıxarıla biləcəyi uyğun vaxt planlaşdırılmalıdır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.yuksekYakitTuketimi": [
+    {
+      "baslik": "Nəyi göstərir?",
+      "metin": [
+        "Yanacaq sərfiyyatı özü üçün müəyyən edilmiş normal sərfiyyat hədlərindən yüksək olan avadanlıqların sayını göstərir.",
+        "Bu göstərici həddindən artıq yanacaq sərfiyyatının, əməliyyat səmərəsizliyinin, texniki problemlərin və mümkün qeyd səhvlərinin müəyyən edilməsinə kömək edir."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "liste": [
+        "Seçilmiş dövrdə avadanlıqlara aid yanacaq sərfiyyatı qeydləri araşdırılır.",
+        "Avadanlığın iş saatı və ya kilometr məlumatı sərf edilən yanacaq miqdarı ilə əlaqələndirilir.",
+        "Saatlıq sərfiyyat (litr/saat) və ya kilometrə əsaslanan sərfiyyat (litr/100 km) hesablanır.",
+        "Hesablanmış sərfiyyat avadanlıq üçün təyin edilmiş minimum və maksimum istinad dəyərləri ilə müqayisə edilir.",
+        "Maksimum sərfiyyat həddini aşan avadanlıqlar sayılır."
+      ]
+    },
+    {
+      "baslik": "Nə üçün vacibdir?",
+      "metin": [
+        "Normadan artıq yanacaq sərfiyyatı istismar xərclərini birbaşa artırır.",
+        "Həddindən artıq sərfiyyat mühərrik və ya hidravlik sistem problemləri, intensiv boş işləmə, uyğun olmayan iş şəraiti, operator davranışları və ya səhv yanacaq qeydləri kimi səbəblərdən yarana bilər."
+      ]
+    },
+    {
+      "baslik": "Necə qiymətləndirilir?",
+      "metin": [
+        "Yanacaq sərfiyyatı qiymətləndirilərkən avadanlığın tipi, iş şəraiti, yük vəziyyəti və əməliyyatın intensivliyi nəzərə alınmalıdır.",
+        "Məsələn, ağır yük altında işləyən ekskavatorun sərfiyyatı ilə az yük altında işləyən eyni model avadanlığın sərfiyyatı fərqli ola bilər."
+      ]
+    },
+    {
+      "baslik": "Nə edilməlidir?",
+      "metin": [
+        "Normal sərfiyyat həddini aşan avadanlıqların yanacaq hərəkətləri, iş müddətləri, sərfiyyat meyilləri və baxım tarixçələri araşdırılmalıdır.",
+        "Lazım gəldikdə texniki yoxlama aparılmalı, operatorun istifadə vərdişləri qiymətləndirilməli və yanacaq qeydləri təsdiqlənməlidir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.kritikStok": [
+    {
+      "baslik": "Nəyi göstərir?",
+      "metin": [
+        "Mövcud ehtiyat miqdarı təyin edilmiş kritik ehtiyat səviyyəsinə bərabər və ya ondan aşağı olan materialların sayını göstərir.",
+        "Bu göstərici baxım və əməliyyat fəaliyyətlərini poza biləcək ehtiyat hissəsi və material çatışmazlıqlarının əvvəlcədən müəyyən edilməsini təmin edir."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "liste": [
+        "Material və anbar ehtiyatı qeydləri araşdırılır.",
+        "Hər materialın mövcud ehtiyat miqdarı müəyyən edilir.",
+        "Ehtiyat miqdarı material üçün təyin edilmiş kritik ehtiyat həddi ilə müqayisə edilir.",
+        "Mövcud ehtiyat miqdarı kritik həddən az və ya ona bərabərdirsə, material siyahıya daxil edilir.",
+        "Eyni materialın müxtəlif anbarlardakı ehtiyatları seçilmiş lokasiya və ya anbar əhatəsinə görə qiymətləndirilir."
+      ]
+    },
+    {
+      "baslik": "Nə üçün vacibdir?",
+      "metin": [
+        "Kritik ehtiyat səviyyəsinə çatan materiallar baxım işlərinin gecikməsinə, avadanlıqların lazımsız dayanmasına və təcili satınalma xərclərinin artmasına səbəb ola bilər.",
+        "Xüsusilə tez-tez istifadə olunan filtrlərin, yağların, baxım sərfiyyat materiallarının və kritik ehtiyat hissələrinin anbarda olması əməliyyatın davamlılığı baxımından vacibdir."
+      ]
+    },
+    {
+      "baslik": "Necə qiymətləndirilir?",
+      "metin": [
+        "Kritik səviyyədəki hər material eyni prioritetdə deyil.",
+        "Materialın sərfiyyat tezliyi, təchizat müddəti, alternativinin olub-olmaması və hansı avadanlıqlarda istifadə edildiyi nəzərə alınmalıdır."
+      ]
+    },
+    {
+      "baslik": "Nə edilməlidir?",
+      "metin": [
+        "Kritik ehtiyat siyahısındakı materiallar araşdırılaraq satınalma və ya anbarlararası transfer ehtiyacı müəyyən edilməlidir.",
+        "Açıq satınalma tələbləri və gözlənilən material girişləri yoxlanılaraq lazımi təchizat planlaşdırması aparılmalıdır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.sayaciGuncellenmeyen": [
+    {
+      "baslik": "Nəyi göstərir?",
+      "metin": [
+        "Son 14 gün ərzində iş saatı və ya kilometr sayğacı yenilənməmiş avadanlıqların sayını göstərir.",
+        "Bu göstərici avadanlıqların iş məlumatlarının aktuallığını və əməliyyat qeydiyyatı intizamını yoxlamaq məqsədilə istifadə olunur."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "liste": [
+        "Sayğac izləməsi aparılan aktiv avadanlıqlar araşdırılır.",
+        "Hər avadanlığın son etibarlı sayğac qeydinin tarixi müəyyən edilir.",
+        "Son sayğac qeydindən 14 gün və ya daha çox vaxt keçmiş avadanlıqlar sayılır.",
+        "İş saatı və ya kilometr məlumatı avadanlığın təyin edilmiş sayğac tipinə görə qiymətləndirilir.",
+        "Heç bir sayğac qeydi olmayan avadanlıqlar da məlumat çatışmazlığı çərçivəsində qiymətləndirilir."
+      ]
+    },
+    {
+      "baslik": "Nə üçün vacibdir?",
+      "metin": [
+        "Aktual sayğac məlumatlarının olmaması dövri baxım planlarının və avadanlıq istifadə təhlillərinin dəqiqliyinə təsir edə bilər.",
+        "Xüsusilə iş saatına bağlı baxımlarda sayğac məlumatının aktual olmaması baxım vaxtının səhv hesablanmasına və ya baxımın gecikməsinin fərqinə varılmamasına səbəb ola bilər."
+      ]
+    },
+    {
+      "baslik": "Necə qiymətləndirilir?",
+      "metin": [
+        "Sayğacı yenilənməyən avadanlıqların həqiqətən işləyib-işləmədiyi yoxlanılmalıdır.",
+        "İşləməyə davam etdiyi halda sayğac qeydi aparılmayan avadanlıqlar əməliyyat məlumatlarının keyfiyyəti baxımından prioritet qiymətləndirilməlidir."
+      ]
+    },
+    {
+      "baslik": "Nə edilməlidir?",
+      "metin": [
+        "Müvafiq avadanlıqların son sayğac tarixləri, son iş qeydləri və məsul şəxsləri araşdırılmalıdır.",
+        "Çatışmayan sayğac məlumatları yenilənməli və müntəzəm məlumat girişinin təmin edilməsi üçün lazımi əməliyyat tənzimləmələri aparılmalıdır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.kontrolOzeti.acikIsEmri": [
+    {
+      "baslik": "Nəyi göstərir?",
+      "metin": [
+        "Yaradılmasından 30 gündən çox vaxt keçmiş və hələ tamamlanmamış iş sifarişlərinin sayını göstərir.",
+        "Bu göstərici baxım və əməliyyat proseslərində uzun müddət nəticələndirilə bilməyən işlərin izlənməsini və yığılan iş yükünün nəzarətdə saxlanmasını təmin edir."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "liste": [
+        "Sistemdəki iş sifarişləri araşdırılır.",
+        "Hər iş sifarişinin yaradılma tarixi cari tarixlə müqayisə edilir.",
+        "Açıq qalma müddəti 30 günü aşan iş sifarişləri sayılır.",
+        "Tamamlanmış və ya ləğv edilmiş iş sifarişləri hesablamaya daxil edilmir.",
+        "Gözləmədə, icrada və ya davam edir vəziyyətindəki iş sifarişləri açıq sayılır."
+      ]
+    },
+    {
+      "baslik": "Nə üçün vacibdir?",
+      "metin": [
+        "Uzun müddət açıq qalan iş sifarişləri heyət, material, təsdiq və ya planlaşdırma çatışmazlıqlarına işarə edə bilər.",
+        "Xüsusilə nasazlıq və baxım iş sifarişlərinin uzun müddət tamamlana bilməməsi avadanlıqların istifadədən kənar qalmasına və əməliyyat xərclərinin artmasına səbəb ola bilər."
+      ]
+    },
+    {
+      "baslik": "Necə qiymətləndirilir?",
+      "metin": [
+        "İş sifarişlərinin açıq qalma səbəbləri və əhəmiyyət dərəcələri birlikdə qiymətləndirilməlidir.",
+        "Planlı şəkildə irəli tarixə keçirilmiş işlər ilə tamamlanması gecikən kritik nasazlıq işləri eyni prioritetlə ələ alınmamalıdır."
+      ]
+    },
+    {
+      "baslik": "Nə edilməlidir?",
+      "metin": [
+        "Uzun müddətdir açıq olan iş sifarişlərinin məsul şəxsləri, hazırkı vəziyyətləri, gözləmə səbəbləri və ehtiyac duyulan materialları araşdırılmalıdır.",
+        "Tamamlana bilən işlər nəticələndirilməli, davam edən işlər üçün aktual iş planı və hədəf tamamlanma tarixi müəyyən edilməlidir."
+      ]
+    }
+  ],
   "yonetimPaneli.bilgi.lokasyonPerformansi": "Hər lokasiyanın (tikinti sahəsi, mədən, anbar/park) maliyyə xərc strukturunu və əməliyyat istifadə səmərəliliyini bir cədvəldə yan-yana qiymətləndirir.",
   "yonetimPaneli.bilgi.filoVerimliligi": "İstifadə dərəcəsini, iş müddətini, boş avadanlıq sayını və parkın bir-birini istisna edən əməliyyat vəziyyəti bölgüsünü göstərir.",
   "yonetimPaneli.bilgi.envanterOzeti": "Lokasiyalardakı ümumi avadanlıq sayını, əsas avadanlıq növlərini və digər növlərin payını yığcam üfüqi bölgü ilə göstərir.",
