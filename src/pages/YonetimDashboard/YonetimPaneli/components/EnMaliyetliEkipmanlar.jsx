@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { LuChevronRight, LuColumns, LuRotateCcw } from "react-icons/lu";
-import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { useProgramParaBirimi } from "../../../../hooks/useParaBirimi";
 import useKolonAyarlari from "../../../../utils/components/KolonAyarlari/useKolonAyarlari";
 import { sabitOndalik, sayi } from "../formatlayicilar";
 import useHucreBicimleri from "../useHucreBicimleri";
@@ -27,7 +27,7 @@ const ekipmanBilgisi = (satir) => [satir.MarkaModel, satir.GrupAdi].filter(Boole
 export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralamaSifirla }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
   const [kolonSeciciAcik, setKolonSeciciAcik] = useState(false);
   const birim = t("yonetimPaneli.ekipman.birimSaat", { paraBirimi });
   const { metin } = useHucreBicimleri();

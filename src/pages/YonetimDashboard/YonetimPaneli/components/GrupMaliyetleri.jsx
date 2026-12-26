@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { LuChevronRight } from "react-icons/lu";
-import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { useProgramParaBirimi } from "../../../../hooks/useParaBirimi";
 import { sayi, tutar, yuzde } from "../formatlayicilar";
 import { buyuktenKucuge, gosterilecekSatirlar } from "../panelSatirlari";
 import Panel from "./Panel";
@@ -12,7 +12,7 @@ import { useDetay } from "./detay/DetayYoneticisi";
 export default function GrupMaliyetleri({ veri }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
   const { MaliyetToplamEkipman, MaliyetGenelToplam } = veri;
   const gruplar = buyuktenKucuge(veri.MaliyetGruplari, "ToplamGider");
   const toplamPay = MaliyetGenelToplam > 0 ? 100 : 0;

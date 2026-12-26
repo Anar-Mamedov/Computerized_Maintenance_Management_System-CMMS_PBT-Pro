@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { LuChevronRight, LuClock, LuFuel, LuGauge, LuTruck, LuUsers, LuWallet } from "react-icons/lu";
-import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { useProgramParaBirimi } from "../../../../hooks/useParaBirimi";
 import { isaretliSayi, sayi, tutar, yuzde } from "../formatlayicilar";
 import DegisimRozeti from "./DegisimRozeti";
 import KpiKarti, { AktifKutu, DegerDugmesi } from "./KpiKarti";
@@ -17,7 +17,7 @@ const degisim = (veri) => (veri.KarsilastirmaYapilabilir ? veri.DegisimYuzde : n
 
 function OperasyonelGider({ baslik, veri }) {
   const { t, i18n } = useTranslation();
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
   const { detayAc } = useDetay();
 
   return (

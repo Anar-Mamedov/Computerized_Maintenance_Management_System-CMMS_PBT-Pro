@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
-import useParaBirimi from "../../../../../hooks/useParaBirimi";
+import { useProgramParaBirimi } from "../../../../../hooks/useParaBirimi";
 import { paraBirimiEkle } from "../../../../../utils/paraBirimi";
 import { sayiHucresi, tarihHucresi, yuzdeHucresi } from "../../excelHucreleri";
 import { sabitOndalik, sayi, tutar, yuzde } from "../../formatlayicilar";
@@ -19,7 +19,7 @@ export const sagaYasliMi = (tip) => SAGA_YASLI_TIPLER.includes(tip);
 export default function useDetayBicim() {
   const { i18n } = useTranslation();
   const dil = i18n.language;
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
 
   return useMemo(() => {
     const bicimler = {

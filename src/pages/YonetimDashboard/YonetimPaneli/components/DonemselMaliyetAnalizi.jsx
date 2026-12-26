@@ -8,7 +8,7 @@ import "dayjs/locale/tr";
 import "dayjs/locale/en";
 import "dayjs/locale/ru";
 import "dayjs/locale/az";
-import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { useProgramParaBirimi } from "../../../../hooks/useParaBirimi";
 import { isaretliYuzde, kisaTutar, tutar } from "../formatlayicilar";
 import { MALIYET_KATEGORILERI, RENKLER } from "../tema";
 import GrafikAlani from "./GrafikAlani";
@@ -34,7 +34,7 @@ const gorunurlukDegistir = (gorunurler, alan, yalniz) => {
 
 function GrafikIpucu({ active, payload, gorunurler }) {
   const { t, i18n } = useTranslation();
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
   const ay = payload?.[0]?.payload;
   if (!active || !ay) return null;
 
@@ -90,7 +90,7 @@ GrafikIpucu.propTypes = {
 export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
   const [gorunurler, setGorunurler] = useState(TUM_ALANLAR);
   const filtreli = gorunurler.length < TUM_ALANLAR.length;
   const { detayAc } = useDetay();

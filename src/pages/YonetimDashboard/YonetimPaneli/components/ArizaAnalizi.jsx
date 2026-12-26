@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import useParaBirimi from "../../../../hooks/useParaBirimi";
+import { useProgramParaBirimi } from "../../../../hooks/useParaBirimi";
 import { sayi, tutar, yuzde } from "../formatlayicilar";
 import { RENKLER } from "../tema";
 import AnalizOzeti from "./AnalizOzeti";
@@ -15,7 +15,7 @@ import YatayCubukGrafik from "./YatayCubukGrafik";
 export default function ArizaAnalizi({ veri, mod, onModDegisti }) {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
   const { detayAc } = useDetay();
   const satirDetayi = (satir) => detayAc(satir.NextDrilldown);
   const toplamDetayi = () => detayAc(veri.ToplamDrilldown);

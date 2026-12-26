@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import useParaBirimi from "../../../hooks/useParaBirimi";
+import { useProgramParaBirimi } from "../../../hooks/useParaBirimi";
 import { isaretliYuzdeHucresi, sabitOndalikHucresi, sayiHucresi, yuzdeHucresi } from "./excelHucreleri";
 import { isaretliYuzde, sabitOndalik, sayi, tutar, yuzde } from "./formatlayicilar";
 
@@ -11,7 +11,7 @@ import { isaretliYuzde, sabitOndalik, sayi, tutar, yuzde } from "./formatlayicil
 export default function useHucreBicimleri() {
   const { t, i18n } = useTranslation();
   const dil = i18n.language;
-  const paraBirimi = useParaBirimi();
+  const paraBirimi = useProgramParaBirimi();
 
   return useMemo(() => {
     const birimSaat = t("yonetimPaneli.ekipman.birimSaat", { paraBirimi });
