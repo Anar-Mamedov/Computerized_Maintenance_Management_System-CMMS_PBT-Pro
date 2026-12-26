@@ -18,14 +18,17 @@ const MENU_IKONU = { size: 14, className: "text-(--yp-soluk)" };
  * Menu: Tam Ekran Goruntule, panele ozel islemler (`ekMenu`), `aktarim` verilirse Excel ve Yazdir, en altta Bilgi.
  * `aktarim(bicim)` { basliklar, satirlar } dondurur; degerler `useHucreBicimleri`'nin verilen bicimiyle (Excel ya da metin) yazilir.
  * `excelAktarimi` verilirse Excel verisi ondan (Excel ucundan, Promise ile) alinir.
+ * `tumunuIncele` verilirse icerigin altina bu metinle tam ekrani acan baglanti konur. Icerik tam ekranda farkliysa `children`
+ * fonksiyon verilir: children(tamEkranda).
  */
-export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, excelAktarimi, ekMenu = [], govdeSinifi = "p-5 flex-1", children }) {
+export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, excelAktarimi, ekMenu = [], tumunuIncele, govdeSinifi = "p-5 flex-1", children }) {
   const { t } = useTranslation();
   const { lokasyonEtiketi, donemEtiketi } = usePanelBaglami();
   const { yukseklikVar } = useKartBoyutu();
   const { metin, excel } = useHucreBicimleri();
   const [tamEkran, setTamEkran] = useState(false);
   const [bilgiAcik, setBilgiAcik] = useState(false);
+  const icerik = (tamEkranda) => (typeof children === "function" ? children(tamEkranda) : children);
   const raporBilgileri = [
     t("yonetimPaneli.rapor.lokasyon", { deger: lokasyonEtiketi }),
     t("yonetimPaneli.rapor.donem", { deger: donemEtiketi }),
@@ -81,7 +84,16 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, e
             </button>
           </Dropdown>
         </PanelBasligi>
-        <div className={`${govdeSinifi} ${yukseklikVar ? "min-h-0 overflow-y-auto" : ""}`}>{children}</div>
+        <div className={`${govdeSinifi} ${yukseklikVar ? "min-h-0 overflow-y-auto" : ""}`}>
+          {icerik(false)}
+          {tumunuIncele && (
+            <div className="mt-3 flex justify-end text-[11px]">
+              <button type="button" onClick={() => setTamEkran(true)} className="cursor-pointer font-semibold text-(--yp-marka) hover:underline">
+                {tumunuIncele}
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       <Modal open={tamEkran} onCancel={() => setTamEkran(false)} footer={null} width="min(1400px, 95vw)" centered title={baslik} destroyOnClose>
@@ -93,7 +105,7 @@ export default function Panel({ baslik, altBaslik, ekAlan, bilgiKodu, aktarim, e
               </p>
             ))}
           </div>
-          <KartBoyutuBaglami.Provider value={ICERIK_BOYUTU}>{children}</KartBoyutuBaglami.Provider>
+          <KartBoyutuBaglami.Provider value={ICERIK_BOYUTU}>{icerik(true)}</KartBoyutuBaglami.Provider>
         </div>
       </Modal>
 
@@ -110,6 +122,7 @@ Panel.propTypes = {
   aktarim: PropTypes.func,
   excelAktarimi: PropTypes.func,
   ekMenu: PropTypes.array,
+  tumunuIncele: PropTypes.string,
   govdeSinifi: PropTypes.string,
-  children: PropTypes.node,
+  children: PropTypes.oneOfType([PropTypes.node, PropTypes.func]),
 };
