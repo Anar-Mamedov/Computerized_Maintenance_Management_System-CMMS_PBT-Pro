@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import PropTypes from "prop-types";
 import dayjs from "dayjs";
@@ -57,6 +57,14 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
   const altBaslik = eylem.Subtitle || veri?.Subtitle || "";
   const aktarim = useDetayAktarimi({ seviye: ust, veri, baslik, altBaslik, lokasyonMetni, donemMetni });
 
+  // Tam ekran kartin uzerinde de acilabilir: odak pencereye alinir ki Esc alttaki karti degil bu pencereyi kapatsin; kapaninca geri verilir.
+  const pencere = useRef(null);
+  useEffect(() => {
+    const oncekiOdak = document.activeElement;
+    pencere.current?.focus();
+    return () => oncekiOdak?.focus({ preventScroll: true });
+  }, []);
+
   // Uzerinde bilgi penceresi ya da kayit ekrani acikken Esc onlari kapatir, detay penceresini kapatmaz.
   const ustteAcik = Boolean(bilgi || acikKayit);
   useEffect(() => {
@@ -113,7 +121,15 @@ export default function DetayPenceresi({ yigin, filtre, lokasyonlar, onIlerle, o
   return (
     <>
       {createPortal(
-        <div className="yp-tokenlar fixed inset-0 z-[999] flex justify-end" role="dialog" aria-modal="true" aria-label={baslik} lang={i18n.language}>
+        <div
+          ref={pencere}
+          tabIndex={-1}
+          className="yp-tokenlar fixed inset-0 z-[1000] flex justify-end outline-none"
+          role="dialog"
+          aria-modal="true"
+          aria-label={baslik}
+          lang={i18n.language}
+        >
           <button type="button" className="flex-1 cursor-default bg-(--yp-lacivert)/45 transition-opacity" onClick={onKapat} aria-label={t("yonetimPaneli.detay.paneliKapat")} />
           <div
             className="relative flex h-full max-w-full flex-col border-l border-(--yp-cizgi) bg-white shadow-2xl transition-[width] duration-200"
