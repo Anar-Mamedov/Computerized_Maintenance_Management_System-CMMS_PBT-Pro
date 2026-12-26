@@ -2831,6 +2831,7 @@
   "yonetimPaneli.grup.ipucu.ekipmanlar": "{{grup}} ekipman listesini aç",
   "yonetimPaneli.grup.ipucu.hareketler": "{{grup}} maliyet hareketlerini aç",
   "yonetimPaneli.grup.ipucu.pay": "{{grup}} gider payı detayları",
+  "yonetimPaneli.grup.tumunuIncele": "Tüm Ekipman Gruplarını İncele →",
   "malzemeTanimlari.sil.silindi": "{{count}} kayıt silindi.",
   "malzemeTanimlari.sil.silinemedi": "{{count}} kayıt silinemedi.",
   "malzemeTanimlari.sil.hata": "Silme işlemi sırasında bir sorun oluştu.",

@@ -2145,6 +2145,7 @@
   "yonetimPaneli.grup.ipucu.ekipmanlar": "Открыть список техники: {{grup}}",
   "yonetimPaneli.grup.ipucu.hareketler": "Открыть движения затрат: {{grup}}",
   "yonetimPaneli.grup.ipucu.pay": "Детали доли расходов: {{grup}}",
+  "yonetimPaneli.grup.tumunuIncele": "Все группы техники →",
   "malzemeTanimlari.sil.silindi": "Удалено записей: {{count}}.",
   "malzemeTanimlari.sil.silinemedi": "Не удалось удалить записей: {{count}}.",
   "malzemeTanimlari.sil.hata": "При удалении произошла ошибка.",
