@@ -94,13 +94,13 @@
   outline-offset: 1px;
 }
 
-/* Maliyet grafiginde uzerine gelinen cubuk parcasi kendi renginde parlar; `color` cubugun rengidir. */
+/* Maliyet grafiginde uzerine gelinen cubuk parcasinin rengi acilir. */
 .yp-maliyet-grafigi .recharts-bar-rectangle path {
-  transition: filter 0.15s;
+  transition: filter 0.12s;
 }
 
 .yp-maliyet-grafigi .recharts-bar-rectangle:hover path {
-  filter: brightness(1.12) saturate(1.25) drop-shadow(0 0 6px currentColor);
+  filter: brightness(1.12);
 }
 
 /* Yan yana panellerin esit yuksekligi yukleniyor sarmalayicisindan etkilenmesin. */

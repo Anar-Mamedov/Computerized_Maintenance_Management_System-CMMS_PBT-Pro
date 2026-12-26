@@ -32,7 +32,8 @@ const gorunurlukDegistir = (gorunurler, alan, yalniz) => {
   return TUM_ALANLAR.filter((item) => item === alan || gorunurler.includes(item));
 };
 
-function GrafikIpucu({ active, payload, gorunurler }) {
+/** Ayin gider kirilimi; uzerine gelinen parcanin kategorisi (`vurgulanan`) kalin yazilir. */
+function GrafikIpucu({ active, payload, gorunurler, vurgulanan }) {
   const { t, i18n } = useTranslation();
   const paraBirimi = useProgramParaBirimi();
   const ay = payload?.[0]?.payload;
@@ -55,8 +56,8 @@ function GrafikIpucu({ active, payload, gorunurler }) {
       </div>
       <div className="space-y-1">
         {kategoriler.map((kategori) => (
-          <div key={kategori.alan} className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-(--yp-soluk)">
+          <div key={kategori.alan} className={`flex items-center justify-between gap-4 ${kategori.alan === vurgulanan ? "font-semibold" : ""}`}>
+            <span className={`flex items-center gap-1.5 ${kategori.alan === vurgulanan ? "text-(--yp-on)" : "text-(--yp-soluk)"}`}>
               <span className="h-2 w-2 rounded-xs" style={{ background: kategori.renk }} />
               {t(kategori.etiket)}
             </span>
@@ -84,6 +85,7 @@ GrafikIpucu.propTypes = {
   active: PropTypes.bool,
   payload: PropTypes.array,
   gorunurler: PropTypes.arrayOf(PropTypes.string).isRequired,
+  vurgulanan: PropTypes.string,
 };
 
 /** Secili yilin aylik gider kirilimi (yigilmis cubuk grafik); kategoriler lejanttan gizlenip tek basina gosterilebilir. */
@@ -92,6 +94,7 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
   const dil = i18n.language;
   const paraBirimi = useProgramParaBirimi();
   const [gorunurler, setGorunurler] = useState(TUM_ALANLAR);
+  const [vurgulanan, setVurgulanan] = useState(null);
   const filtreli = gorunurler.length < TUM_ALANLAR.length;
   const { detayAc } = useDetay();
 
@@ -209,17 +212,18 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
                 onClick={(eksen) => detayAc(grafikVerisi.find((ay) => ay.etiket === eksen?.value)?.NextDrilldown)}
               />
               <YAxis tickFormatter={(deger) => kisaTutar(deger, dil, paraBirimi, t)} tick={{ fontSize: 11, fill: RENKLER.soluk }} axisLine={false} tickLine={false} width={74} />
-              <Tooltip content={<GrafikIpucu gorunurler={gorunurler} />} cursor={{ fill: RENKLER.zemin, opacity: 0.55 }} />
+              <Tooltip content={<GrafikIpucu gorunurler={gorunurler} vurgulanan={vurgulanan} />} cursor={{ fill: RENKLER.zemin, opacity: 0.55 }} />
               {MALIYET_KATEGORILERI.filter((kategori) => gorunurler.includes(kategori.alan)).map((kategori) => (
                 <Bar
                   key={kategori.alan}
                   dataKey={kategori.alan}
                   stackId="maliyet"
                   fill={kategori.renk}
-                  color={kategori.renk}
                   name={t(kategori.etiket)}
                   isAnimationActive={false}
                   cursor="pointer"
+                  onMouseEnter={() => setVurgulanan(kategori.alan)}
+                  onMouseLeave={() => setVurgulanan(null)}
                   onClick={(cubuk) => detayAc(cubuk?.payload?.SeriDrilldowns?.[kategori.seri])}
                 />
               ))}
