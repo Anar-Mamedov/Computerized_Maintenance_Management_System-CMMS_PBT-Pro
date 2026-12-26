@@ -195,7 +195,7 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
         </div>
         <GrafikAlani yukseklik={280}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={grafikVerisi} margin={{ top: 12, right: 8, left: 0, bottom: 4 }} barCategoryGap="12%">
+            <BarChart className="yp-maliyet-grafigi" data={grafikVerisi} margin={{ top: 12, right: 8, left: 0, bottom: 4 }} barCategoryGap="12%">
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={RENKLER.cizgi} />
               <XAxis
                 dataKey="etiket"
@@ -216,6 +216,7 @@ export default function DonemselMaliyetAnalizi({ veri, onYilDegisti }) {
                   dataKey={kategori.alan}
                   stackId="maliyet"
                   fill={kategori.renk}
+                  color={kategori.renk}
                   name={t(kategori.etiket)}
                   isAnimationActive={false}
                   cursor="pointer"
