@@ -2917,7 +2917,193 @@
     }
   ],
   "yonetimPaneli.bilgi.lokasyonPerformansi": "Her lokasyonun (şantiye, maden, depo/park) finansal gider yapısını ve operasyonel kullanım verimliliğini tek tabloda yan yana değerlendirir.",
-  "yonetimPaneli.bilgi.filoVerimliligi": "Kullanım oranını, çalışma süresini, Boşta / Atıl ekipman sayısını ve filonun birbirini dışlayan operasyonel durum dağılımını gösterir.",
+  "yonetimPaneli.bilgi.filoVerimliligi": "Filo Verimliliği, ekipman parkının operasyonel durumunu, kullanım düzeyini ve çalışma performansını tek bir noktadan izlemenizi sağlar. Ekipmanların ne kadarının aktif çalıştığını, ne kadarının kullanıma hazır beklediğini ve bakım veya duruş nedeniyle kullanılamadığını gösterir.",
+  "yonetimPaneli.bilgi.filoVerimliligi.calisan": [
+    { "metin": ["Sahada aktif görev yapan ve çalışma faaliyeti bulunan ekipmanlardır. Filonun fiilen üretime veya operasyona katkı sağlayan bölümünü gösterir."] },
+    { "baslik": "Nasıl hesaplanır?", "metin": ["Ekipmanların puantaj, çalışma saati veya kilometre kayıtları incelenerek fiili çalışma gerçekleştiren ekipmanlar belirlenir."] },
+    {
+      "baslik": "Son çalışma tarihine göre sınıflandırma",
+      "tablo": {
+        "basliklar": ["Son çalışma üzerinden geçen süre", "Sınıflandırma"],
+        "satirlar": [
+          ["Bugün", "Aktif Çalışan"],
+          ["1–3 gün", "Yakın Zamanda Çalışan"],
+          ["4–7 gün", "Son 7 Günde Çalışan"],
+          ["7 günden fazla", "Çalışmayan"]
+        ]
+      }
+    },
+    {
+      "baslik": "Değerlendirme kuralları",
+      "liste": [
+        "Yalnızca aktif ve operasyon kapsamında bulunan ekipmanlar değerlendirilir.",
+        "Fiili çalışma bilgisi puantaj, çalışma saati veya kilometre kayıtlarından elde edilir.",
+        "Bakım/onarımda veya pasif durumda bulunan ekipmanlar çalışan ekipman sayısına dahil edilmez.",
+        "Bir ekipman, birden fazla çalışma kaydı bulunsa da yalnızca bir kez sayılır.",
+        "Son çalışma tarihi bulunmayan ekipmanlar ayrıca değerlendirilir."
+      ]
+    },
+    {
+      "baslik": "Ne amaçla kullanılır?",
+      "metin": [
+        "Filonun aktif olarak kullanılan bölümünü belirlemeyi, ekipmanların operasyonlara katılımını izlemeyi ve çalışma yoğunluğunu değerlendirmeyi sağlar.",
+        "Çalışan ekipmanların proje ve lokasyonlara göre dağılımı incelenerek kaynak kullanımının dengelenmesine yardımcı olur."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.bosta": [
+    {
+      "metin": [
+        "Çalışabilir durumda olmasına rağmen aktif görev yapmayan ekipmanların sayısını gösterir. Kullanılmayan ekipman kapasitesinin belirlenmesini ve kaynakların daha verimli planlanmasını sağlar."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "metin": ["Kullanıma hazır durumda bulunan ekipmanların son çalışma tarihleri incelenir. Çalışmadıkları süreye göre aşağıdaki şekilde sınıflandırılır:"],
+      "tablo": {
+        "basliklar": ["Son çalışma üzerinden geçen süre", "Sınıflandırma"],
+        "satirlar": [
+          ["0–7 gün", "Boşta"],
+          ["8–30 gün", "Uzun Süredir Boşta"],
+          ["30 günden fazla", "Atıl Kapasite"]
+        ]
+      }
+    },
+    {
+      "baslik": "Değerlendirme kuralları",
+      "liste": [
+        "Bakım veya onarımda bulunan ekipmanlar bu hesaba dahil edilmez.",
+        "Pasif veya operasyon dışına alınmış ekipmanlar ayrı değerlendirilir.",
+        "Planlı bekleme ve sezonluk çalışma durumları dikkate alınır.",
+        "Eşik süreleri şirket ihtiyaçlarına göre değiştirilebilir.",
+        "Son çalışma tarihi bulunmayan ekipmanlar ayrıca belirtilir."
+      ]
+    },
+    {
+      "baslik": "Ne amaçla kullanılır?",
+      "metin": [
+        "Uzun süredir kullanılmayan ekipmanların tespit edilmesini, projeler arasında transfer edilmesini, kiralık ekipmanların iade kararlarının değerlendirilmesini ve gereksiz kapasite maliyetlerinin azaltılmasını sağlar."
+      ]
+    },
+    {
+      "baslik": "Önemli",
+      "not": true,
+      "metin": [
+        "Boşta / Atıl KPI'ında bu üç sınıfın toplam ekipman sayısı gösterilir. Detay ekranında ise Boşta, Uzun Süredir Boşta ve Atıl Kapasite ayrımı yapılır.",
+        "Böylece yönetici yalnızca kaç ekipmanın çalışmadığını değil, ne kadar süredir çalışmadığını ve hangilerinin müdahale önceliği taşıdığını da görebilir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.bakimda": [
+    { "metin": ["Arıza, periyodik bakım veya onarım nedeniyle geçici olarak operasyon dışında bulunan ekipmanlardır. Bakım kaynaklı kapasite kaybının izlenmesini sağlar."] },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "metin": [
+        "Ekipmanlara ait devam eden bakım, arıza, servis ve iş emri kayıtları incelenerek bu işlemler nedeniyle operasyon dışı kalan ekipmanların toplam sayısı hesaplanır."
+      ]
+    },
+    {
+      "baslik": "Bakım / onarım nedenine göre sınıflandırma",
+      "tablo": {
+        "basliklar": ["İşlem Nedeni", "Açıklama"],
+        "satirlar": [
+          ["Periyodik Bakım", "Planlı bakım nedeniyle operasyon dışında bulunan ekipmanlar."],
+          ["Arıza / Onarım", "Teknik arıza nedeniyle çalışamayan ve onarım gerektiren ekipmanlar."],
+          ["Revizyon", "Kapsamlı bakım, yenileme veya revizyon işlemi devam eden ekipmanlar."]
+        ]
+      }
+    },
+    {
+      "baslik": "Operasyon dışında geçen süreye göre sınıflandırma",
+      "tablo": {
+        "basliklar": ["Bakım / onarım nedeniyle duruş süresi", "Sınıflandırma"],
+        "satirlar": [
+          ["0–3 gün", "Kısa Süreli Duruş"],
+          ["4–7 gün", "Orta Süreli Duruş"],
+          ["8–15 gün", "Uzun Süreli Duruş"],
+          ["15 günden fazla", "Kritik Duruş"]
+        ]
+      }
+    },
+    {
+      "baslik": "Değerlendirme kuralları",
+      "liste": [
+        "Yalnızca bakım veya onarım nedeniyle fiilen operasyon dışında bulunan ekipmanlar değerlendirilir.",
+        "Açık iş emri bulunması tek başına ekipmanın bakımda kabul edilmesi için yeterli değildir.",
+        "Bakım veya onarım işlemi devam ederken çalışmaya devam edebilen ekipmanlar bu hesaba dahil edilmez.",
+        "Duruş süresi, ekipmanın operasyon dışına alındığı tarih ve saatten itibaren hesaplanır.",
+        "Yedek parça, teknik personel, servis veya onay bekleyen ve çalışamayan ekipmanlar da hesaba dahil edilir.",
+        "Bir ekipmanın birden fazla açık bakım veya arıza kaydı bulunsa bile ekipman yalnızca bir kez sayılır.",
+        "Bakım veya onarımı tamamlanarak kullanıma hazır hale gelen ekipmanlar bu kategoriden çıkarılır."
+      ]
+    },
+    {
+      "baslik": "Ne amaçla kullanılır?",
+      "metin": [
+        "Bakım ve arıza kaynaklı kapasite kayıplarının belirlenmesini, uzun süreli ekipman duruşlarının kontrol altına alınmasını ve bakım süreçlerinin etkinliğinin değerlendirilmesini sağlar.",
+        "Bakım kaynaklarının planlanması, yedek parça tedarik süreçlerinin hızlandırılması, operasyonel kayıpların azaltılması ve ekipmanların en kısa sürede yeniden kullanıma kazandırılması amacıyla kullanılır."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.pasif": [
+    {
+      "metin": [
+        "İdari, operasyonel veya stratejik nedenlerle geçici ya da uzun süreli olarak kullanım dışına alınmış ekipmanları gösterir.",
+        "Bu ekipmanlar, aktif operasyon kapasitesinin dışında tutulur ve yeniden görevlendirilinceye kadar çalışması beklenmeyen ekipmanlar olarak değerlendirilir."
+      ]
+    },
+    {
+      "baslik": "Nasıl hesaplanır?",
+      "metin": ["Ekipmanların güncel durum kayıtları ve operasyon dışına alınma bilgileri incelenerek pasif veya duruşta olarak tanımlanmış ekipmanların toplam sayısı hesaplanır."]
+    },
+    {
+      "baslik": "Operasyon dışı kalma nedenine göre sınıflandırma",
+      "tablo": {
+        "basliklar": ["Duruş Nedeni", "Açıklama"],
+        "satirlar": [
+          ["Planlı Duruş", "Operasyon planlaması kapsamında geçici olarak kullanım dışına alınan ekipmanlar."],
+          ["Proje Duruşu", "Projenin tamamlanması veya askıya alınması nedeniyle kullanım dışına alınan ekipmanlar."],
+          ["Sezonluk Duruş", "Mevsimsel koşullar nedeniyle belirli dönemlerde kullanılmayan ekipmanlar."],
+          ["İdari Duruş", "İzin, belge, yasal zorunluluk veya idari karar nedeniyle kullanılamayan ekipmanlar."],
+          ["Satış / İade Bekleyen", "Satılması veya kiralama firmasına iade edilmesi planlanan ekipmanlar."],
+          ["Uzun Süreli Pasif", "Belirsiz veya uzun süreli olarak operasyon dışında tutulan ekipmanlar."]
+        ]
+      }
+    },
+    {
+      "baslik": "Operasyon dışında geçen süreye göre sınıflandırma",
+      "tablo": {
+        "basliklar": ["Pasif / duruşta geçen süre", "Sınıflandırma"],
+        "satirlar": [
+          ["0–30 gün", "Kısa Süreli Duruş"],
+          ["31–90 gün", "Orta Süreli Duruş"],
+          ["91–180 gün", "Uzun Süreli Duruş"],
+          ["180 günden fazla", "Uzun Süreli Pasif Kapasite"]
+        ]
+      }
+    },
+    {
+      "baslik": "Değerlendirme kuralları",
+      "liste": [
+        "Ekipmanın pasif veya duruşta olma durumu sistemde açıkça tanımlanmış olmalıdır.",
+        "Uzun süredir çalışma kaydının bulunmaması, tek başına ekipmanın pasif kabul edilmesi için yeterli değildir.",
+        "Bakım veya onarım nedeniyle kullanılamayan ekipmanlar bu hesaba dahil edilmez.",
+        "Kullanıma hazır durumda olup iş bekleyen ekipmanlar, Kullanıma Hazır / Boşta kategorisinde değerlendirilir.",
+        "Duruş süresi, ekipmanın pasif veya duruşta durumuna alındığı tarihten itibaren hesaplanır.",
+        "Pasif / duruşta geçen süreler, planlanan çalışma kapasitesi ve Kullanım Oranı hesaplamalarına dahil edilmez.",
+        "Satılmış, iade edilmiş veya envanterden çıkarılmış ekipmanlar hesaplamaya dahil edilmez.",
+        "Yeniden operasyona alınan ekipmanlar bu kategoriden çıkarılır."
+      ]
+    },
+    {
+      "baslik": "Ne amaçla kullanılır?",
+      "metin": [
+        "Operasyon dışında tutulan ekipmanların kontrol edilmesini, uzun süreli pasif kapasitenin belirlenmesini ve ekipman parkının gerçek operasyonel ihtiyaçlara göre planlanmasını sağlar.",
+        "Kullanım dışındaki ekipmanların amortisman, kira, sigorta, depolama ve diğer sabit maliyetlerinin değerlendirilmesine yardımcı olur.",
+        "Ekipmanların yeniden operasyona kazandırılması, farklı projelere yönlendirilmesi, satılması veya kiralama firmasına iade edilmesi gibi yönetimsel kararları destekler."
+      ]
+    }
+  ],
   "yonetimPaneli.bilgi.envanterOzeti": "Lokasyon kapsamındaki toplam ekipman sayısını, ana ekipman tiplerini ve diğer tiplerin payını kompakt yatay dağılımla gösterir.",
   "yonetimPaneli.bilgi.arizaAnalizi": "Arıza tipindeki iş emirlerinin teknik sınıfını, kayıtlı nedenini, fiili onarımını, onarım giderlerini ve tekrarlarını inceler.",
   "yonetimPaneli.bilgi.durusAnalizi": "Duruş nedenlerini, olay sayısını, dönem içindeki süreyi ve ayrı maliyet etkisini inceler. Her duruş arıza değildir; her arıza duruş oluşturmaz.",

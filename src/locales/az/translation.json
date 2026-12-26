@@ -2233,7 +2233,197 @@
     }
   ],
   "yonetimPaneli.bilgi.lokasyonPerformansi": "Hər lokasiyanın (tikinti sahəsi, mədən, anbar/park) maliyyə xərc strukturunu və əməliyyat istifadə səmərəliliyini bir cədvəldə yan-yana qiymətləndirir.",
-  "yonetimPaneli.bilgi.filoVerimliligi": "İstifadə dərəcəsini, iş müddətini, boş avadanlıq sayını və parkın bir-birini istisna edən əməliyyat vəziyyəti bölgüsünü göstərir.",
+  "yonetimPaneli.bilgi.filoVerimliligi": "Park səmərəliliyi avadanlıq parkının əməliyyat vəziyyətini, istifadə səviyyəsini və iş performansını bir nöqtədən izləməyə imkan verir. Avadanlıqların nə qədərinin aktiv işlədiyini, nə qədərinin istifadəyə hazır gözlədiyini və baxım və ya dayanma səbəbindən istifadə edilə bilmədiyini göstərir.",
+  "yonetimPaneli.bilgi.filoVerimliligi.calisan": [
+    { "metin": ["Sahədə aktiv işləyən və iş fəaliyyəti olan avadanlıqlardır. Parkın istehsala və ya əməliyyata faktiki töhfə verən hissəsini göstərir."] },
+    { "baslik": "Necə hesablanır?", "metin": ["Avadanlıqların tabel, iş saatı və ya kilometr qeydləri araşdırılaraq faktiki işləmiş avadanlıqlar müəyyən edilir."] },
+    {
+      "baslik": "Son iş tarixinə görə təsnifat",
+      "tablo": {
+        "basliklar": ["Son işdən keçən müddət", "Təsnifat"],
+        "satirlar": [
+          ["Bu gün", "Aktiv işləyən"],
+          ["1–3 gün", "Yaxın vaxtda işləyən"],
+          ["4–7 gün", "Son 7 gündə işləyən"],
+          ["7 gündən çox", "İşləməyən"]
+        ]
+      }
+    },
+    {
+      "baslik": "Qiymətləndirmə qaydaları",
+      "liste": [
+        "Yalnız aktiv və əməliyyat əhatəsində olan avadanlıqlar qiymətləndirilir.",
+        "Faktiki iş məlumatı tabel, iş saatı və ya kilometr qeydlərindən götürülür.",
+        "Baxımda/təmirdə və ya passiv vəziyyətdə olan avadanlıqlar işləyən avadanlıq sayına daxil edilmir.",
+        "Avadanlıq birdən çox iş qeydi olsa da yalnız bir dəfə sayılır.",
+        "Son iş tarixi olmayan avadanlıqlar ayrıca qiymətləndirilir."
+      ]
+    },
+    {
+      "baslik": "Hansı məqsədlə istifadə olunur?",
+      "metin": [
+        "Parkın aktiv istifadə olunan hissəsini müəyyən etməyə, avadanlıqların əməliyyatlarda iştirakını izləməyə və iş intensivliyini qiymətləndirməyə imkan verir.",
+        "İşləyən avadanlıqların layihə və lokasiyalara görə bölgüsü araşdırılaraq resurs istifadəsinin tarazlaşdırılmasına kömək edir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.bosta": [
+    {
+      "metin": [
+        "İşlək vəziyyətdə olmasına baxmayaraq aktiv işləməyən avadanlıqların sayını göstərir. İstifadə olunmayan avadanlıq gücünün müəyyən edilməsini və resursların daha səmərəli planlaşdırılmasını təmin edir."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "metin": ["İstifadəyə hazır vəziyyətdə olan avadanlıqların son iş tarixləri araşdırılır. İşləmədikləri müddətə görə aşağıdakı kimi təsnif edilir:"],
+      "tablo": {
+        "basliklar": ["Son işdən keçən müddət", "Təsnifat"],
+        "satirlar": [
+          ["0–7 gün", "Boş"],
+          ["8–30 gün", "Uzun müddətdir boş"],
+          ["30 gündən çox", "Atıl güc"]
+        ]
+      }
+    },
+    {
+      "baslik": "Qiymətləndirmə qaydaları",
+      "liste": [
+        "Baxımda və ya təmirdə olan avadanlıqlar bu hesaba daxil edilmir.",
+        "Passiv və ya əməliyyatdan çıxarılmış avadanlıqlar ayrıca qiymətləndirilir.",
+        "Planlı gözləmə və mövsümi iş halları nəzərə alınır.",
+        "Hədd müddətləri şirkətin ehtiyaclarına görə dəyişdirilə bilər.",
+        "Son iş tarixi olmayan avadanlıqlar ayrıca göstərilir."
+      ]
+    },
+    {
+      "baslik": "Hansı məqsədlə istifadə olunur?",
+      "metin": [
+        "Uzun müddətdir istifadə olunmayan avadanlıqların müəyyən edilməsini, layihələr arasında ötürülməsini, icarə avadanlıqlarının qaytarılması qərarlarının qiymətləndirilməsini və lazımsız güc xərclərinin azaldılmasını təmin edir."
+      ]
+    },
+    {
+      "baslik": "Vacib",
+      "not": true,
+      "metin": [
+        "Boş avadanlıq KPI-ında bu üç sinfin ümumi avadanlıq sayı göstərilir. Təfərrüat ekranında isə Boş, Uzun müddətdir boş və Atıl güc ayrılır.",
+        "Beləliklə, rəhbər yalnız neçə avadanlığın işləmədiyini deyil, onların nə qədər müddətdir işləmədiyini və hansılarına müdaxilənin prioritet olduğunu da görə bilir."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.bakimda": [
+    {
+      "metin": ["Nasazlıq, dövri baxım və ya təmir səbəbindən müvəqqəti olaraq əməliyyatdan kənar olan avadanlıqlardır. Baxımdan qaynaqlanan güc itkisinin izlənməsini təmin edir."]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "metin": [
+        "Avadanlıqlara aid davam edən baxım, nasazlıq, servis və iş sifarişi qeydləri araşdırılaraq bu səbəblərdən əməliyyatdan kənar qalan avadanlıqların ümumi sayı hesablanır."
+      ]
+    },
+    {
+      "baslik": "Baxım / təmir səbəbinə görə təsnifat",
+      "tablo": {
+        "basliklar": ["Əməliyyat səbəbi", "Açıqlama"],
+        "satirlar": [
+          ["Dövri baxım", "Planlı baxım səbəbindən əməliyyatdan kənar olan avadanlıqlar."],
+          ["Nasazlıq / Təmir", "Texniki nasazlıq səbəbindən işləyə bilməyən və təmir tələb edən avadanlıqlar."],
+          ["Reviziya", "Əsaslı baxım, yenilənmə və ya reviziya işi davam edən avadanlıqlar."]
+        ]
+      }
+    },
+    {
+      "baslik": "Əməliyyatdan kənar keçən müddətə görə təsnifat",
+      "tablo": {
+        "basliklar": ["Baxım / təmir səbəbindən dayanma müddəti", "Təsnifat"],
+        "satirlar": [
+          ["0–3 gün", "Qısa müddətli dayanma"],
+          ["4–7 gün", "Orta müddətli dayanma"],
+          ["8–15 gün", "Uzun müddətli dayanma"],
+          ["15 gündən çox", "Kritik dayanma"]
+        ]
+      }
+    },
+    {
+      "baslik": "Qiymətləndirmə qaydaları",
+      "liste": [
+        "Yalnız baxım və ya təmir səbəbindən faktiki olaraq əməliyyatdan kənar olan avadanlıqlar qiymətləndirilir.",
+        "Açıq iş sifarişinin olması avadanlığın baxımda sayılması üçün təkbaşına yetərli deyil.",
+        "Baxım və ya təmir işi davam edərkən işləməyə davam edə bilən avadanlıqlar bu hesaba daxil edilmir.",
+        "Dayanma müddəti avadanlığın əməliyyatdan çıxarıldığı tarix və saatdan etibarən hesablanır.",
+        "Ehtiyat hissəsi, texniki heyət, servis və ya təsdiq gözləyən və işləyə bilməyən avadanlıqlar da hesaba daxil edilir.",
+        "Avadanlığın birdən çox açıq baxım və ya nasazlıq qeydi olsa belə, avadanlıq yalnız bir dəfə sayılır.",
+        "Baxımı və ya təmiri tamamlanaraq istifadəyə hazır vəziyyətə gələn avadanlıqlar bu kateqoriyadan çıxarılır."
+      ]
+    },
+    {
+      "baslik": "Hansı məqsədlə istifadə olunur?",
+      "metin": [
+        "Baxım və nasazlıqdan qaynaqlanan güc itkilərinin müəyyən edilməsini, uzun müddətli avadanlıq dayanmalarının nəzarətə alınmasını və baxım proseslərinin effektivliyinin qiymətləndirilməsini təmin edir.",
+        "Baxım resurslarının planlaşdırılması, ehtiyat hissəsi təchizatının sürətləndirilməsi, əməliyyat itkilərinin azaldılması və avadanlıqların ən qısa müddətdə yenidən istifadəyə qaytarılması məqsədilə istifadə olunur."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.pasif": [
+    {
+      "metin": [
+        "İnzibati, əməliyyat və ya strateji səbəblərdən müvəqqəti və ya uzun müddətli olaraq istifadədən çıxarılmış avadanlıqları göstərir.",
+        "Bu avadanlıqlar aktiv əməliyyat gücündən kənarda saxlanılır və yenidən təyin edilənə qədər işləməsi gözlənilməyən avadanlıqlar kimi qiymətləndirilir."
+      ]
+    },
+    {
+      "baslik": "Necə hesablanır?",
+      "metin": [
+        "Avadanlıqların cari vəziyyət qeydləri və əməliyyatdan çıxarılma məlumatları araşdırılaraq passiv və ya dayanmada kimi təyin edilmiş avadanlıqların ümumi sayı hesablanır."
+      ]
+    },
+    {
+      "baslik": "Əməliyyatdan kənar qalma səbəbinə görə təsnifat",
+      "tablo": {
+        "basliklar": ["Dayanma səbəbi", "Açıqlama"],
+        "satirlar": [
+          ["Planlı dayanma", "Əməliyyat planlaşdırması çərçivəsində müvəqqəti olaraq istifadədən çıxarılan avadanlıqlar."],
+          ["Layihə dayanması", "Layihənin tamamlanması və ya dayandırılması səbəbindən istifadədən çıxarılan avadanlıqlar."],
+          ["Mövsümi dayanma", "Mövsüm şəraiti səbəbindən müəyyən dövrlərdə istifadə olunmayan avadanlıqlar."],
+          ["İnzibati dayanma", "İcazə, sənəd, qanuni tələb və ya inzibati qərar səbəbindən istifadə edilə bilməyən avadanlıqlar."],
+          ["Satış / Qaytarma gözləyən", "Satılması və ya icarə şirkətinə qaytarılması planlaşdırılan avadanlıqlar."],
+          ["Uzun müddətli passiv", "Qeyri-müəyyən və ya uzun müddətli olaraq əməliyyatdan kənarda saxlanılan avadanlıqlar."]
+        ]
+      }
+    },
+    {
+      "baslik": "Əməliyyatdan kənar keçən müddətə görə təsnifat",
+      "tablo": {
+        "basliklar": ["Passiv / dayanmada keçən müddət", "Təsnifat"],
+        "satirlar": [
+          ["0–30 gün", "Qısa müddətli dayanma"],
+          ["31–90 gün", "Orta müddətli dayanma"],
+          ["91–180 gün", "Uzun müddətli dayanma"],
+          ["180 gündən çox", "Uzun müddətli passiv güc"]
+        ]
+      }
+    },
+    {
+      "baslik": "Qiymətləndirmə qaydaları",
+      "liste": [
+        "Avadanlığın passiv və ya dayanmada olması sistemdə açıq şəkildə təyin edilmiş olmalıdır.",
+        "Uzun müddətdir iş qeydinin olmaması avadanlığın passiv sayılması üçün təkbaşına yetərli deyil.",
+        "Baxım və ya təmir səbəbindən istifadə edilə bilməyən avadanlıqlar bu hesaba daxil edilmir.",
+        "İstifadəyə hazır olub iş gözləyən avadanlıqlar İstifadəyə hazır / Boş kateqoriyasında qiymətləndirilir.",
+        "Dayanma müddəti avadanlığın passiv və ya dayanmada vəziyyətinə keçirildiyi tarixdən etibarən hesablanır.",
+        "Passiv / dayanmada keçən müddətlər planlaşdırılmış iş gücü və İstifadə dərəcəsi hesablamalarına daxil edilmir.",
+        "Satılmış, qaytarılmış və ya inventardan çıxarılmış avadanlıqlar hesablamaya daxil edilmir.",
+        "Yenidən əməliyyata qaytarılan avadanlıqlar bu kateqoriyadan çıxarılır."
+      ]
+    },
+    {
+      "baslik": "Hansı məqsədlə istifadə olunur?",
+      "metin": [
+        "Əməliyyatdan kənarda saxlanılan avadanlıqların yoxlanılmasını, uzun müddətli passiv gücün müəyyən edilməsini və avadanlıq parkının real əməliyyat ehtiyaclarına görə planlaşdırılmasını təmin edir.",
+        "İstifadədən kənar avadanlıqların amortizasiya, icarə, sığorta, saxlama və digər sabit xərclərinin qiymətləndirilməsinə kömək edir.",
+        "Avadanlıqların yenidən əməliyyata qaytarılması, başqa layihələrə yönəldilməsi, satılması və ya icarə şirkətinə qaytarılması kimi idarəetmə qərarlarını dəstəkləyir."
+      ]
+    }
+  ],
   "yonetimPaneli.bilgi.envanterOzeti": "Lokasiyalardakı ümumi avadanlıq sayını, əsas avadanlıq növlərini və digər növlərin payını yığcam üfüqi bölgü ilə göstərir.",
   "yonetimPaneli.bilgi.arizaAnalizi": "Nasazlıq tipli iş sifarişlərinin texniki sinfini, qeydə alınmış səbəbini, faktiki təmirini, təmir xərclərini və təkrarlarını araşdırır.",
   "yonetimPaneli.bilgi.durusAnalizi": "Dayanma səbəblərini, hadisə sayını, dövr ərzindəki müddəti və ayrıca xərc təsirini araşdırır. Hər dayanma nasazlıq deyil; hər nasazlıq dayanma yaratmır.",

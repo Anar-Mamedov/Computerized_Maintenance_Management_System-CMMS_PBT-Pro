@@ -2317,7 +2317,199 @@
     }
   ],
   "yonetimPaneli.bilgi.lokasyonPerformansi": "Compares each location's (site, mine, depot/yard) cost structure and operational utilization side by side in a single table.",
-  "yonetimPaneli.bilgi.filoVerimliligi": "Shows the utilization rate, working hours, the number of idle equipment and the fleet's mutually exclusive operational status distribution.",
+  "yonetimPaneli.bilgi.filoVerimliligi": "Fleet Efficiency lets you monitor the operational status, utilization level and working performance of the equipment fleet from a single point. It shows how much of the equipment is actively working, how much is waiting ready for use and how much is unavailable due to maintenance or downtime.",
+  "yonetimPaneli.bilgi.filoVerimliligi.calisan": [
+    { "metin": ["Equipment that is on active duty in the field and has working activity. It shows the part of the fleet that actually contributes to production or operations."] },
+    { "baslik": "How is it calculated?", "metin": ["Equipment that has actually worked is determined by examining its timesheet, working hour or kilometre records."] },
+    {
+      "baslik": "Classification by last working date",
+      "tablo": {
+        "basliklar": ["Time since last work", "Classification"],
+        "satirlar": [
+          ["Today", "Actively Working"],
+          ["1–3 days", "Worked Recently"],
+          ["4–7 days", "Worked in the Last 7 Days"],
+          ["More than 7 days", "Not Working"]
+        ]
+      }
+    },
+    {
+      "baslik": "Evaluation rules",
+      "liste": [
+        "Only equipment that is active and within the scope of operations is evaluated.",
+        "Actual working information is taken from timesheet, working hour or kilometre records.",
+        "Equipment in maintenance/repair or in passive status is not included in the number of working equipment.",
+        "An equipment is counted only once even if it has more than one working record.",
+        "Equipment without a last working date is evaluated separately."
+      ]
+    },
+    {
+      "baslik": "What is it used for?",
+      "metin": [
+        "It makes it possible to determine the part of the fleet that is actively used, monitor the participation of equipment in operations and evaluate the intensity of work.",
+        "It helps balance the use of resources by examining the distribution of working equipment by project and location."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.bosta": [
+    {
+      "metin": [
+        "Shows the number of equipment that is not on active duty although it is in working condition. It makes it possible to identify unused equipment capacity and plan resources more efficiently."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "metin": ["The last working dates of equipment that is ready for use are examined. It is classified as follows according to how long it has not worked:"],
+      "tablo": {
+        "basliklar": ["Time since last work", "Classification"],
+        "satirlar": [
+          ["0–7 days", "Idle"],
+          ["8–30 days", "Idle for a Long Time"],
+          ["More than 30 days", "Unused Capacity"]
+        ]
+      }
+    },
+    {
+      "baslik": "Evaluation rules",
+      "liste": [
+        "Equipment in maintenance or repair is not included in this calculation.",
+        "Equipment that is passive or has been taken out of operation is evaluated separately.",
+        "Planned waiting and seasonal working situations are taken into account.",
+        "The threshold periods can be changed according to the needs of the company.",
+        "Equipment without a last working date is indicated separately."
+      ]
+    },
+    {
+      "baslik": "What is it used for?",
+      "metin": [
+        "It makes it possible to identify equipment that has not been used for a long time, transfer it between projects, evaluate decisions on returning rented equipment and reduce unnecessary capacity costs."
+      ]
+    },
+    {
+      "baslik": "Important",
+      "not": true,
+      "metin": [
+        "The Idle KPI shows the total number of equipment in these three classes. The detail screen separates Idle, Idle for a Long Time and Unused Capacity.",
+        "This way the manager can see not only how many equipment are not working, but also how long they have not been working and which ones have priority for intervention."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.bakimda": [
+    {
+      "metin": [
+        "Equipment that is temporarily out of operation due to failure, periodic maintenance or repair. It makes it possible to monitor the capacity loss caused by maintenance."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "metin": [
+        "The ongoing maintenance, failure, service and work order records of the equipment are examined and the total number of equipment out of operation because of them is calculated."
+      ]
+    },
+    {
+      "baslik": "Classification by maintenance / repair reason",
+      "tablo": {
+        "basliklar": ["Reason", "Description"],
+        "satirlar": [
+          ["Periodic Maintenance", "Equipment out of operation due to planned maintenance."],
+          ["Failure / Repair", "Equipment that cannot work due to a technical failure and requires repair."],
+          ["Overhaul", "Equipment undergoing comprehensive maintenance, renewal or overhaul."]
+        ]
+      }
+    },
+    {
+      "baslik": "Classification by time out of operation",
+      "tablo": {
+        "basliklar": ["Downtime due to maintenance / repair", "Classification"],
+        "satirlar": [
+          ["0–3 days", "Short Downtime"],
+          ["4–7 days", "Medium Downtime"],
+          ["8–15 days", "Long Downtime"],
+          ["More than 15 days", "Critical Downtime"]
+        ]
+      }
+    },
+    {
+      "baslik": "Evaluation rules",
+      "liste": [
+        "Only equipment that is actually out of operation due to maintenance or repair is evaluated.",
+        "Having an open work order is not sufficient on its own for equipment to be considered in maintenance.",
+        "Equipment that can continue to work while its maintenance or repair is in progress is not included in this calculation.",
+        "Downtime is calculated from the date and time the equipment was taken out of operation.",
+        "Equipment that cannot work because it is waiting for spare parts, technical personnel, service or approval is also included.",
+        "Even if an equipment has more than one open maintenance or failure record, it is counted only once.",
+        "Equipment whose maintenance or repair is completed and which is ready for use again is removed from this category."
+      ]
+    },
+    {
+      "baslik": "What is it used for?",
+      "metin": [
+        "It makes it possible to identify capacity losses caused by maintenance and failures, keep long equipment downtime under control and evaluate the effectiveness of maintenance processes.",
+        "It is used to plan maintenance resources, speed up spare part supply, reduce operational losses and bring equipment back into use as soon as possible."
+      ]
+    }
+  ],
+  "yonetimPaneli.bilgi.filoVerimliligi.pasif": [
+    {
+      "metin": [
+        "Shows equipment that has been taken out of use temporarily or for a long time for administrative, operational or strategic reasons.",
+        "This equipment is kept outside the active operational capacity and is not expected to work until it is reassigned."
+      ]
+    },
+    {
+      "baslik": "How is it calculated?",
+      "metin": [
+        "The current status records of the equipment and the information on its removal from operation are examined, and the total number of equipment defined as passive or stopped is calculated."
+      ]
+    },
+    {
+      "baslik": "Classification by reason for being out of operation",
+      "tablo": {
+        "basliklar": ["Reason for Stoppage", "Description"],
+        "satirlar": [
+          ["Planned Stoppage", "Equipment temporarily taken out of use as part of operation planning."],
+          ["Project Stoppage", "Equipment taken out of use because the project has been completed or suspended."],
+          ["Seasonal Stoppage", "Equipment not used in certain periods due to seasonal conditions."],
+          ["Administrative Stoppage", "Equipment that cannot be used due to a permit, document, legal requirement or administrative decision."],
+          ["Awaiting Sale / Return", "Equipment planned to be sold or returned to the rental company."],
+          ["Long-Term Passive", "Equipment kept out of operation indefinitely or for a long time."]
+        ]
+      }
+    },
+    {
+      "baslik": "Classification by time out of operation",
+      "tablo": {
+        "basliklar": ["Time passive / stopped", "Classification"],
+        "satirlar": [
+          ["0–30 days", "Short Stoppage"],
+          ["31–90 days", "Medium Stoppage"],
+          ["91–180 days", "Long Stoppage"],
+          ["More than 180 days", "Long-Term Passive Capacity"]
+        ]
+      }
+    },
+    {
+      "baslik": "Evaluation rules",
+      "liste": [
+        "The passive or stopped status of the equipment must be explicitly defined in the system.",
+        "Having no working record for a long time is not sufficient on its own for equipment to be considered passive.",
+        "Equipment that cannot be used due to maintenance or repair is not included in this calculation.",
+        "Equipment that is ready for use and waiting for work is evaluated in the Ready / Idle category.",
+        "The stoppage time is calculated from the date the equipment was set to passive or stopped status.",
+        "Time spent passive / stopped is not included in the planned working capacity and Utilization Rate calculations.",
+        "Equipment that has been sold, returned or removed from the inventory is not included in the calculation.",
+        "Equipment that is put back into operation is removed from this category."
+      ]
+    },
+    {
+      "baslik": "What is it used for?",
+      "metin": [
+        "It makes it possible to check equipment kept out of operation, identify long-term passive capacity and plan the equipment fleet according to actual operational needs.",
+        "It helps evaluate the depreciation, rental, insurance, storage and other fixed costs of equipment that is not in use.",
+        "It supports management decisions such as bringing equipment back into operation, directing it to other projects, selling it or returning it to the rental company."
+      ]
+    }
+  ],
   "yonetimPaneli.bilgi.envanterOzeti": "Shows the total equipment count, the main equipment types and the share of other types in the selected locations as a compact horizontal distribution.",
   "yonetimPaneli.bilgi.arizaAnalizi": "Examines the technical class, recorded cause, actual repair, repair costs and recurrences of breakdown work orders.",
   "yonetimPaneli.bilgi.durusAnalizi": "Examines downtime causes, event counts, duration within the period and the separate cost impact. Not every downtime is a breakdown, and not every breakdown causes downtime.",

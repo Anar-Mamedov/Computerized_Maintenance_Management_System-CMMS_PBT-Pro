@@ -11,6 +11,7 @@ const BOLUMLU_BILGILER = {
     baslikOneki: "yonetimPaneli.kontrol",
     adlar: ["calismayanEkipman", "tekrarlayanAriza", "bakimiGeciken", "yuksekYakitTuketimi", "kritikStok", "sayaciGuncellenmeyen", "acikIsEmri"],
   },
+  filoVerimliligi: { baslikOneki: "yonetimPaneli.filo", adlar: ["calisan", "bosta", "bakimda", "pasif"] },
 };
 
 /** Panelin ne gosterdigini anlatan bilgi penceresi ("Panel Rehberi"). */
