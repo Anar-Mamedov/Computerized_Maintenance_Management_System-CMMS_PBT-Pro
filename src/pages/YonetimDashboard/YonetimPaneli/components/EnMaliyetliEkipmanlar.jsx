@@ -1,8 +1,7 @@
 import React, { useMemo, useState } from "react";
 import PropTypes from "prop-types";
-import { Checkbox, Popover } from "antd";
 import { useTranslation } from "react-i18next";
-import { LuChevronRight, LuColumns, LuListFilter, LuRotateCcw } from "react-icons/lu";
+import { LuChevronRight, LuColumns, LuRotateCcw } from "react-icons/lu";
 import useParaBirimi from "../../../../hooks/useParaBirimi";
 import useKolonAyarlari from "../../../../utils/components/KolonAyarlari/useKolonAyarlari";
 import { sabitOndalik, sayi } from "../formatlayicilar";
@@ -10,6 +9,7 @@ import useHucreBicimleri from "../useHucreBicimleri";
 import { enMaliyetliEkipmanlarExcelGetir } from "../yonetimPaneliServisi";
 import Panel from "./Panel";
 import SiraliBaslik from "./SiraliBaslik";
+import SutunSecici from "./SutunSecici";
 import { useDetay } from "./detay/DetayYoneticisi";
 
 const KOLON_AYARLARI_ANAHTARI = "yonetimPaneli.enMaliyetliEkipmanlar.kolonlar";
@@ -98,20 +98,6 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
   const aktarim = (bicim) => tabloyaCevir(veri.Rows, bicim);
   const excelAktarimi = (bicim) => enMaliyetliEkipmanlarExcelGetir(istek).then((yanit) => tabloyaCevir(yanit.Rows, bicim));
 
-  const kolonSecici = (
-    <div className="yp-tokenlar w-56 p-2">
-      <p className="border-b border-(--yp-cizgi) px-2 pt-1 pb-1.5 text-xs font-semibold text-(--yp-on)">{t("yonetimPaneli.ekipman.gorunurSutunlar")}</p>
-      <div className="mt-1 flex flex-col">
-        {kolonAyarlari.kolonlar.map((kolon) => (
-          <label key={kolon.key} className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-(--yp-muted)">
-            <Checkbox checked={kolon.gorunur} onChange={(event) => kolonAyarlari.gorunurlukDegistir(kolon.key, event.target.checked)} />
-            <span className="text-(--yp-on)">{kolon.baslik}</span>
-          </label>
-        ))}
-      </div>
-    </div>
-  );
-
   const ekMenu = [
     { key: "sutunlar", icon: <LuColumns size={14} className="text-(--yp-soluk)" />, label: t("yonetimPaneli.menu.sutunlariDuzenle"), onClick: () => setKolonSeciciAcik(true) },
     {
@@ -125,18 +111,6 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
     },
   ];
 
-  const sutunlarDugmesi = (
-    <Popover content={kolonSecici} trigger="click" placement="bottomRight" open={kolonSeciciAcik} onOpenChange={setKolonSeciciAcik} rootClassName="yp-acilir" arrow={false}>
-      <button
-        type="button"
-        className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-(--yp-cizgi) bg-(--yp-yuzey) px-2 py-1 text-[11px] font-medium text-(--yp-soluk) hover:text-(--yp-on)"
-      >
-        <LuListFilter size={12} />
-        <span>{t("yonetimPaneli.ekipman.sutunlar")}</span>
-      </button>
-    </Popover>
-  );
-
   return (
     <Panel
       baslik={t("yonetimPaneli.ekipman.baslik")}
@@ -145,7 +119,7 @@ export default function EnMaliyetliEkipmanlar({ veri, istek, onSirala, onSiralam
       aktarim={aktarim}
       excelAktarimi={excelAktarimi}
       ekMenu={ekMenu}
-      ekAlan={sutunlarDugmesi}
+      ekAlan={<SutunSecici kolonAyarlari={kolonAyarlari} acik={kolonSeciciAcik} onAcikDegisti={setKolonSeciciAcik} />}
     >
       <div className="space-y-3">
         <div className="-mx-5 overflow-x-auto px-5">
