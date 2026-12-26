@@ -2708,6 +2708,7 @@
   "yonetimPaneli.lokasyon.kullanimOrani": "Kullanım Oranı",
   "yonetimPaneli.lokasyon.donemDegisimi": "Dönem Değişimi",
   "yonetimPaneli.lokasyon.toplamSatiri": "Toplam ({{adet}} Lokasyon)",
+  "yonetimPaneli.lokasyon.tumunuIncele": "Tüm Lokasyonları İncele →",
   "yonetimPaneli.filo.baslik": "Filo Verimliliği",
   "yonetimPaneli.filo.altBaslik": "Kullanım, çalışma süresi ve operasyonel durum",
   "yonetimPaneli.filo.durum": "Durum",

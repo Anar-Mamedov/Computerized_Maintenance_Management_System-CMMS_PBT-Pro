@@ -29,6 +29,7 @@ import GrupMaliyetleri from "./GrupMaliyetleri";
 import GrupKullanimPerformansi from "./GrupKullanimPerformansi";
 
 const GOSTERILEN_EKIPMAN = 5;
+const LOKASYON_VARSAYILAN_SIRASI = { sortField: "ekipmanSayisi", sortDir: "DESC" };
 
 /** Tek uctan gelen KPI kartlari; `alan` GetKpiCards yanitindaki bolumdur. */
 const KPI_KARTLARI = {
@@ -47,7 +48,7 @@ export default function YonetimPerspektifi({ filtre, kpi, maliyetYili, onMaliyet
   const { t } = useTranslation();
   const [arizaModu, setArizaModu] = useState("TIP");
   const [durusModu, setDurusModu] = useState("SURE");
-  const lokasyonSiralamasi = useSiralama();
+  const lokasyonSiralamasi = useSiralama(LOKASYON_VARSAYILAN_SIRASI);
   const ekipmanSiralamasi = useSiralama();
 
   const lokasyonIstegi = { ...filtre, ...lokasyonSiralamasi.siralama };

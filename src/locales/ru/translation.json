@@ -2022,6 +2022,7 @@
   "yonetimPaneli.lokasyon.kullanimOrani": "Коэфф. использования",
   "yonetimPaneli.lokasyon.donemDegisimi": "Изменение за период",
   "yonetimPaneli.lokasyon.toplamSatiri": "Итого ({{adet}} локаций)",
+  "yonetimPaneli.lokasyon.tumunuIncele": "Все локации →",
   "yonetimPaneli.filo.baslik": "Эффективность автопарка",
   "yonetimPaneli.filo.altBaslik": "Использование, наработка и операционный статус",
   "yonetimPaneli.filo.durum": "Статус",

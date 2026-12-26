@@ -2,10 +2,11 @@ import { useCallback, useState } from "react";
 
 /**
  * Sunucuda siralanan panel tablolarinin siralamasi ({ sortField, sortDir }); istege eklenir. Ilk tiklamada sayilar buyukten
- * kucuge, metinler A-Z siralanir; ayni kolona tekrar tiklamak yonu cevirir. Secim yoksa null: API'nin varsayilan sirasi.
+ * kucuge, metinler A-Z siralanir; ayni kolona tekrar tiklamak yonu cevirir. Secim yoksa `varsayilan` gecerlidir; o da null ise
+ * API'nin varsayilan sirasi.
  */
-export default function useSiralama() {
-  const [siralama, setSiralama] = useState(null);
+export default function useSiralama(varsayilan = null) {
+  const [siralama, setSiralama] = useState(varsayilan);
 
   const sirala = useCallback(
     (alan, metin = false) =>
@@ -15,7 +16,7 @@ export default function useSiralama() {
       }),
     []
   );
-  const sifirla = useCallback(() => setSiralama(null), []);
+  const sifirla = useCallback(() => setSiralama(varsayilan), [varsayilan]);
 
   return { siralama, sirala, sifirla };
 }

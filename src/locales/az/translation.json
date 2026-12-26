@@ -2026,6 +2026,7 @@
   "yonetimPaneli.lokasyon.kullanimOrani": "İstifadə dərəcəsi",
   "yonetimPaneli.lokasyon.donemDegisimi": "Dövr dəyişikliyi",
   "yonetimPaneli.lokasyon.toplamSatiri": "Cəmi ({{adet}} lokasiya)",
+  "yonetimPaneli.lokasyon.tumunuIncele": "Bütün lokasiyalara bax →",
   "yonetimPaneli.filo.baslik": "Park səmərəliliyi",
   "yonetimPaneli.filo.altBaslik": "İstifadə, iş müddəti və əməliyyat vəziyyəti",
   "yonetimPaneli.filo.durum": "Vəziyyət",

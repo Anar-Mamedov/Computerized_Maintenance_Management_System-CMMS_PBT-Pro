@@ -2108,6 +2108,7 @@
   "yonetimPaneli.lokasyon.kullanimOrani": "Utilization Rate",
   "yonetimPaneli.lokasyon.donemDegisimi": "Period Change",
   "yonetimPaneli.lokasyon.toplamSatiri": "Total ({{adet}} Locations)",
+  "yonetimPaneli.lokasyon.tumunuIncele": "Review All Locations →",
   "yonetimPaneli.filo.baslik": "Fleet Efficiency",
   "yonetimPaneli.filo.altBaslik": "Utilization, working hours and operational status",
   "yonetimPaneli.filo.durum": "Status",
