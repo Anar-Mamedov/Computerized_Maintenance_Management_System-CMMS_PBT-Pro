@@ -2661,7 +2661,7 @@
   "yonetimPaneli.kpi.yakitTuketimi": "Yakıt Tüketimi",
   "yonetimPaneli.kpi.yakitTuketimiAciklama": "Litre hacim · {{adet}} ikmal hareketi",
   "yonetimPaneli.kpi.calismaSuresi": "Toplam Çalışma Süresi",
-  "yonetimPaneli.kpi.calismaSuresiAciklama": "{{adet}} saat sayacı olan makine",
+  "yonetimPaneli.kpi.calismaSuresiAciklama": "{{adet}} saat sayacı olan ekipman",
   "yonetimPaneli.kpi.aktifEkipmanPersonel": "Aktif Ekipman / Personel",
   "yonetimPaneli.kpi.aktifEkipmanPersonelAciklama": "Aktif ekipman ve personel sayıları",
   "yonetimPaneli.kpi.ekipman": "Ekipman",

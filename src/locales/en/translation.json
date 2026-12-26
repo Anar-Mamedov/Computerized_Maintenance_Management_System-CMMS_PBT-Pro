@@ -2061,7 +2061,7 @@
   "yonetimPaneli.kpi.yakitTuketimi": "Fuel Consumption",
   "yonetimPaneli.kpi.yakitTuketimiAciklama": "Volume in liters · {{adet}} refuelings",
   "yonetimPaneli.kpi.calismaSuresi": "Total Working Hours",
-  "yonetimPaneli.kpi.calismaSuresiAciklama": "{{adet}} machines with hour meters",
+  "yonetimPaneli.kpi.calismaSuresiAciklama": "{{adet}} equipment with hour meters",
   "yonetimPaneli.kpi.aktifEkipmanPersonel": "Active Equipment / Personnel",
   "yonetimPaneli.kpi.aktifEkipmanPersonelAciklama": "Active equipment and personnel counts",
   "yonetimPaneli.kpi.ekipman": "Equipment",

@@ -1975,7 +1975,7 @@
   "yonetimPaneli.kpi.yakitTuketimi": "Расход топлива",
   "yonetimPaneli.kpi.yakitTuketimiAciklama": "Объём в литрах · {{adet}} заправок",
   "yonetimPaneli.kpi.calismaSuresi": "Общая наработка",
-  "yonetimPaneli.kpi.calismaSuresiAciklama": "{{adet}} машин со счётчиком моточасов",
+  "yonetimPaneli.kpi.calismaSuresiAciklama": "{{adet}} ед. техники со счётчиком моточасов",
   "yonetimPaneli.kpi.aktifEkipmanPersonel": "Активная техника / Персонал",
   "yonetimPaneli.kpi.aktifEkipmanPersonelAciklama": "Количество активной техники и персонала",
   "yonetimPaneli.kpi.ekipman": "Техника",
